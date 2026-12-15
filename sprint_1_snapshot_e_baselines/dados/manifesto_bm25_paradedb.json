@@ -1,0 +1,23 @@
+{
+  "gerado_em_utc": "2026-12-15T22:42:26.168230+00:00",
+  "seed": 19372,
+  "n_rics_snapshot": 20166,
+  "top_n_grafo": 80,
+  "max_concurrency": 20,
+  "tempo_1n_segundos": 0.62,
+  "tempo_nn_segundos": 227.21,
+  "arquivos_sha256": {
+    "consultas_trec_30.json": {
+      "bytes": 481,
+      "sha256": "cc5b5514694e9a65f1a11d6ffb5a9acb539e181d2083fe07037ca8d0453ff4a0"
+    },
+    "bm25_consultas_1n_completo.jsonl.gz": {
+      "bytes": 317850,
+      "sha256": "da105990661a7619a9db2c5139c8357dd67b8450dd631326ef772d55c11ece1f"
+    },
+    "bm25_paradedb_top80.jsonl.gz": {
+      "bytes": 6884209,
+      "sha256": "f7cdf763ec59ba0a8dd3a0e431cdbcbc77fc861a0f410b58689a2413bd60cfb1"
+    }
+  }
+}

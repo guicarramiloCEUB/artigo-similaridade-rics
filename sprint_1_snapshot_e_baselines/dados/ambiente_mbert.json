@@ -1,0 +1,26 @@
+{
+  "gerado_em_utc": "2026-12-15T22:37:44.721879+00:00",
+  "modelo": "bert-base-multilingual-cased",
+  "n_documentos": 20166,
+  "shape": [
+    20166,
+    768
+  ],
+  "dtype": "float32",
+  "sha256": "cdad27e471d963e487b976cf920bb34e710101fac2793c9b04c30975b1937905",
+  "python_version": "3.13.12",
+  "sistema": "Linux-7.0.0-48-generic-x86_64-desconhecido-with-glibc2.43",
+  "execucao": {
+    "modo": "sentence_transformers_direto",
+    "device": "cpu",
+    "gpu_nome": null,
+    "torch_version": "2.12.0+cpu",
+    "batch_size": 64,
+    "tempo_segundos": 1487.8
+  },
+  "paridade_legal_bert": {
+    "n_amostra": 100,
+    "min_cosseno": 0.9999998807907104,
+    "max_erro_cosseno": 1.1920928955078125e-07
+  }
+}

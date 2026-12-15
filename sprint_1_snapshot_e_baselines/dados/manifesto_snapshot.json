@@ -1,0 +1,69 @@
+{
+  "gerado_em_utc": "2026-12-15T22:05:01.791681+00:00",
+  "seed_global": 19372,
+  "regras_higienizacao": {
+    "flg_ativo": true,
+    "ano_min": 2000,
+    "ano_max": 2026,
+    "min_chars_ementa": 15,
+    "exclui_url": true,
+    "exclui_prefixo_teste": true,
+    "exige_embedding_ementa": true,
+    "exige_embedding_assunto": true
+  },
+  "funil_elegibilidade": {
+    "total_bruto": 20338,
+    "ativos_flg_ativo_true": 20196,
+    "excluidos_ano_anomalo": 5,
+    "excluidos_ementa_curta_ou_vazia": 1,
+    "excluidos_url_ou_prefixo_teste": 1,
+    "excluidos_sem_embedding_ementa": 23,
+    "excluidos_sem_embedding_assunto": 0,
+    "total_congelado_final": 20166
+  },
+  "estatisticas_corpus": {
+    "n_final": 20166,
+    "ano_min_efetivo": 2023,
+    "ano_max_efetivo": 2026,
+    "com_prefixo_regex": 19343,
+    "cobertura_regex_pct": 95.92,
+    "com_keywords_nao_vazia": 20139,
+    "keywords_vazias_pos_entropia": 27,
+    "com_siorg": 18033,
+    "sem_siorg": 2133,
+    "media_chars_ementa": 238.15,
+    "media_chars_prefixo": 76.5,
+    "media_chars_assunto": 153.7,
+    "media_chars_keywords": 95.74
+  },
+  "arquivos_sha256": {
+    "snapshot_rics.csv": {
+      "bytes": 12686217,
+      "sha256": "49ab5a0553bdf78f93db4892778c6bde798edc221ed0265c2564b0900b27dd86"
+    },
+    "snapshot_rics.jsonl": {
+      "bytes": 15553568,
+      "sha256": "792e13147248f14cbf796d93110bd3c331434c5c5f88526ed65347a559455980"
+    },
+    "ids.npy": {
+      "bytes": 161456,
+      "sha256": "2b78cdb7f90e7ba469c52d75ded9194cc30574dbaad3d0993b702d785ad3f9ef"
+    },
+    "emb_legal_ementa.npy": {
+      "bytes": 61950080,
+      "sha256": "34bc96f1e533fd9b977b5d89f548cfa6b165d5c8763af554fe9c0ec46c947413"
+    },
+    "emb_legal_assunto.npy": {
+      "bytes": 61950080,
+      "sha256": "39d8eb07da46c6845528add806c09a1b44d8205bf4ce4efa48fd32b162306b7f"
+    },
+    "stopwords_entropia_80.json": {
+      "bytes": 1296,
+      "sha256": "6f95c2bd2e9d08e83bdc2526ae97f9065fe7619fed40f0dff6ab77d087678afb"
+    },
+    "registros_excluidos_funil.json": {
+      "bytes": 5240,
+      "sha256": "f7e93c149aeadc69b27273cc28a0daa5cbff9741e08624fc7e76cde3aa9815f6"
+    }
+  }
+}

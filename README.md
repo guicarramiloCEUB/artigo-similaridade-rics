@@ -7,8 +7,11 @@ Repositório de organização do artigo científico, histórico cronológico, pr
 ```text
 artigo-similaridade-rics/
 ├── README.md                                        # Este mapa geral
+├── duvidas/
+│   └── duvidas_e_decisoes.md                        # Log vivo de dúvidas e decisões metodológicas
 ├── historico/
-│   └── historico_cronologico_projeto.md             # Linha do tempo oficial (Abr–Dez/2026)
+│   ├── historico_cronologico_projeto.md             # Linha do tempo oficial do sistema (Abr–Dez/2026)
+│   └── diario_execucao_experimentos.md              # Caderno de laboratório das Sprints 1–4 (a partir de 15/12)
 ├── esqueletos_e_templates/
 │   ├── roteiro_artigo_academico.md                  # Esqueleto IMRaD/SBC + lacunas
 │   └── draft_v0_artigo_cientifico_rics.md           # Rascunho inicial de referência
@@ -33,7 +36,7 @@ artigo-similaridade-rics/
 
 | Sprint | Foco | Status |
 | :--- | :--- | :--- |
-| **Sprint 1** | Higienização, congelamento do *snapshot* (`N ≈ 20.191`) e geração de embeddings em GPU (`mBERT` + nivelamento `v0`/`v1`) | Em planejamento / pronto para executar |
-| **Sprint 2** | Execução dos experimentos automáticos (Exps. 1, 2, 3 e 5) com `--dry-run` e estatística | Aguardando Sprint 1 |
+| **Sprint 1** | Higienização, congelamento do *snapshot* (`N = 20.166`), baseline `mBERT` e cache `ParadeDB` | **Concluída (`APROVADO — 0 erros`)** |
+| **Sprint 2** | Execução dos experimentos automáticos (Exps. 1, 2, 3 e 5) com estatística | **Liberada (Exps. 1, 2, 3 e 5B 100% offline!)** |
 | **Sprint 3** | Avaliação humana cega com 2 avaliadores (Precisão, `COLISAO_FORMULA`, Rotulagem A/B e $\kappa$ de Cohen) | Aguardando Sprint 1/2 |
 | **Sprint 4** | Figuras vetoriais finais, redação definitiva (SBC/IEEE) e auditoria de citações | Aguardando Sprints 2 e 3 |

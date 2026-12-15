@@ -17,7 +17,7 @@ Auditoria realizada em 15/12/2026 diretamente sobre a base local antes de inicia
 | **Ativos sem `keywords_ementa`** | **`1.511`** (`1.484` não processados + **`27`** esvaziados pelas 80 *stop words*) | Gerar `keywords_ementa` para os `1.484` faltantes com exatamente o mesmo código de `KeywordsService` (`spaCy pt_core_news_md` + 80 *stop words* congeladas). **Preservar os 27 esvaziados** como achado real do método (não preencher manualmente!) |
 | **Embeddings `mBERT` (`bert-base-multilingual-cased`)** | **`0`** | **Gerar em GPU** para 100% dos `N` docs sobre `dsc_ementa` com exatamente o mesmo pipeline (`SentenceTransformer`, 768d, *mean pooling*) |
 | **Ativos sem `siorg_orgao_destinatario`** | **`2.163`** (10,7%) | Documentar explicitamente na Seção 4.1 (e comparar cobertura do SIORG vs. destinatário extraído por regex) |
-| **Grupos manuais (`origem_grupo = 'manual'`)** | `20` grupos (`1` lixo de teste: Grupo `5` com URL `ant.design`; `3` com `<2` ativos; **`16`** grupos reais com `2–51` ativos) | **Decisão em aberto** (ver Seção 4 abaixo): descartar como *ground truth* e substituir por *pooling* estilo TREC + adjudicação cega, ou manter apenas como métrica auxiliar secundária |
+| **Grupos manuais (`origem_grupo = 'manual'`)** | `20` grupos em DEV | **Decisão fechada (Opção A):** **ignorados como *ground truth*** por terem sido criados informalmente em DEV (e enviesados pela v1). Substituídos por ***TREC Pooling* + Adjudicação Cega** (2 avaliadores + $\kappa$ de Cohen) na Sprint 3 |
 
 ---
 
@@ -68,14 +68,20 @@ Auditoria realizada em 15/12/2026 diretamente sobre a base local antes de inicia
 
 ---
 
-## 4. Decisão Pendente sobre os Grupos Manuais (`origem_grupo = 'manual'`)
+## 4. Decisão Fechada sobre os Grupos Manuais (`Opção A`)
 
-Na auditoria de `dbInfocoLocal`, existem **16 grupos manuais reais** (`2` a `51` membros, além do Grupo `5` que é lixo de teste com URL `ant.design`). Contudo, se esses grupos foram criados informalmente em ambiente DEV (e enviesados pelo retorno da v1), há duas opções metodológicas limpas:
+Os grupos manuais existentes em DEV (`origem_grupo = 'manual'`) serão **ignorados como *ground truth*** por risco de viés de seleção da v1 e origem informal de testes. Em seu lugar, o artigo adota o padrão ouro de avaliação em Recuperação de Informação:
 
-- **Opção A — Ignorar os grupos manuais como *ground truth* e usar *TREC Pooling* + Adjudicação Cega (mais rigoroso cientificamente!):**
-  - **Para Busca 1-N (Exp. 1B):** sorteamos **25–30 consultas reais** (estratificadas por órgão/tema) e montamos um *pool* cego com o *top*-5 de cada sistema (`mBERT`, `v0`, `v1`, `v2-Lin`, `v2-RRF`) — após desduplicação dá ~250–300 pares julgados cegamente pelos 2 avaliadores, gerando **nDCG@10, MRR, MAP e Precisão@5 100% livres de viés da v1**!
-  - **Para Agrupamento N-N (Exp. 3/4):** avaliamos estrutura de grafo + **Precisão estratificada cega (100 pares)** + `COLISAO_FORMULA` (18 grupos) + **séries de coesão / pares positivos verificados**.
-- **Opção B — Manter os grupos manuais congelados apenas como métrica secundária auxiliar (com ressalva explícita de viés) + Avaliação Cega como métrica principal:**
-  - Permite manter a demonstração histórica da inversão de *ranking* (`79,7%` aparente → `19,9%` real vs. `63,4%`) **sem** depender deles como única verdade de campo.
+- **Para Busca 1-N (Exp. 1B — *TREC Pooling* Cego):** sorteamos **25–30 consultas reais** (estratificadas por órgão/tema) e montamos um *pool* cego com o *top*-5 de cada sistema (`mBERT`, `v0`, `v1`, `v2-Lin`, `v2-RRF`) — após desduplicação (~250–300 pares), os 2 avaliadores julgam cegamente com rubrica 0/1/2, gerando **nDCG@10, MRR, MAP e Precisão@5 100% livres de viés da v1** + **$\kappa$ de Cohen**.
+- **Para Agrupamento N-N (Exp. 3 e 4):** avaliação estrutural/topológica completa do grafo (curva do Penhasco do RRF, distribuição de tamanhos, cobertura, `TEMATICO_ESTOURADO`) combinada à **Precisão estratificada cega (100 pares novos)** + auditoria cega dos **18 grupos `COLISAO_FORMULA`** + avaliação A/B cega da **rotulagem v1 vs. v2.1 (40 clusters)**.
 
-*(Definiremos entre Opção A e Opção B antes de congelar a Sprint 2/3 — a Sprint 1 funciona igualmente bem para ambas!)*
+## 5. Formato Físico do *Snapshot* (sem criar colunas no banco para `mBERT`)
+
+O banco `dbInfocoLocal` **não** recebe coluna nova para `mBERT` (zero migrations descartáveis). Os artefatos congelados vivem em `sprint_1_snapshot_e_baselines/dados/`:
+
+- `snapshot_rics.parquet` e `snapshot_rics.csv` (~10 MB — apenas textos e metadados, sem vetores, fácil de inspecionar)
+- `ids.npy` — vetor `int64` de tamanho `N` garantindo alinhamento posicional exato
+- `emb_mbert_ementa.npy` — matriz `(N, 768)` `float32` (~62 MB, `bert-base-multilingual-cased` via `service-nlp`)
+- `emb_legal_ementa.npy` — matriz `(N, 768)` `float32` (~62 MB, `dominguesm/legal-bert-base-cased-ptbr` em `dsc_ementa`)
+- `emb_legal_assunto.npy` — matriz `(N, 768)` `float32` (~62 MB, `dominguesm/legal-bert-base-cased-ptbr` em `dsc_assunto`)
+- `stopwords_entropia_80.json` e `manifesto_snapshot.json` (funil de higienização, `SEED = 19372`, versões e `SHA-256`)
