@@ -1,0 +1,356 @@
+{
+  "gerado_em_utc": "2026-12-17T19:09:02.993205+00:00",
+  "n_snapshot": 20166,
+  "seed": 19372,
+  "alpha_v1": 0.6,
+  "anisotropia": {
+    "n_pares": 10000,
+    "seed": 19372,
+    "S0_mBERT_ementa": {
+      "n": 10000,
+      "media": 0.8,
+      "desvio_padrao": 0.0574,
+      "minimo": 0.4216,
+      "p25": 0.7668,
+      "p50_mediana": 0.7993,
+      "p75": 0.8312,
+      "iqr": 0.0644,
+      "p90": 0.86,
+      "p95": 0.889,
+      "p99": 0.9838,
+      "maximo": 0.9978
+    },
+    "S0_Legal_ementa_v0": {
+      "n": 10000,
+      "media": 0.838,
+      "desvio_padrao": 0.0605,
+      "minimo": 0.3441,
+      "p25": 0.8076,
+      "p50_mediana": 0.8431,
+      "p75": 0.8737,
+      "iqr": 0.066,
+      "p90": 0.8994,
+      "p95": 0.9206,
+      "p99": 0.9885,
+      "maximo": 0.9961
+    },
+    "delta_media_legal_menos_mbert": 0.038,
+    "wilcoxon_mbert_vs_legal": {
+      "estatistica": 6816802.0,
+      "p_valor": 0.0
+    }
+  },
+  "auditoria_entropia": {
+    "qtd_stopwords_entropia": 80,
+    "lista_stopwords": [
+      "2023",
+      "2024",
+      "2025",
+      "abastecimento",
+      "adotadas",
+      "agricultura",
+      "agrário",
+      "alexandre",
+      "alimentos",
+      "amazonas",
+      "amazônia",
+      "ambiente",
+      "aquisição",
+      "ações",
+      "bahia",
+      "brasil",
+      "casa",
+      "civil",
+      "clima",
+      "combate",
+      "companhia",
+      "comunicações",
+      "conab",
+      "cultura",
+      "defesa",
+      "desenvolvimento",
+      "educação",
+      "energia",
+      "excelentíssimo",
+      "execução",
+      "familiar",
+      "fazenda",
+      "federal",
+      "filho",
+      "fundação",
+      "gerais",
+      "goiás",
+      "governo",
+      "indigenas",
+      "indígenas",
+      "informação",
+      "informações",
+      "justiça",
+      "lei",
+      "medidas",
+      "minas",
+      "ministra",
+      "ministro",
+      "ministério",
+      "mudança",
+      "município",
+      "nacional",
+      "nº",
+      "paa",
+      "pará",
+      "políticas",
+      "povos",
+      "presidência",
+      "programa",
+      "providências",
+      "pública",
+      "públicas",
+      "recursos",
+      "repassou",
+      "república",
+      "requer",
+      "respeito",
+      "rio",
+      "saúde",
+      "segurança",
+      "sejam",
+      "senhor",
+      "senhora",
+      "serviços",
+      "social",
+      "solicita",
+      "sr",
+      "sra",
+      "união",
+      "âmbito"
+    ],
+    "total_keywords_vazias": 27,
+    "vazias_sem_marcador_assunto_provavel_boilerplate_puro": 13,
+    "vazias_com_marcador_assunto_apagadas_por_stopwords": 14,
+    "amostra_vazias_com_assunto": [
+      {
+        "id": 950,
+        "ano": 2023,
+        "dsc_ementa": "Requer informações à Senhora Ministra de Estado da Cultura acerca dos Pontos de Cultura do Estado da Bahia."
+      },
+      {
+        "id": 952,
+        "ano": 2023,
+        "dsc_ementa": "Requer informações à Senhora Ministra de Estado da Cultura acerca dos Pontos de Cultura do Estado do Amazonas."
+      },
+      {
+        "id": 962,
+        "ano": 2023,
+        "dsc_ementa": "Requer informações à Senhora Ministra de Estado da Cultura acerca dos Pontos de Cultura no Estado de Minas Gerais."
+      },
+      {
+        "id": 963,
+        "ano": 2023,
+        "dsc_ementa": "Requer informações à Senhora Ministra de Estado da Cultura acerca dos Pontos de Cultura no Estado de Goiás."
+      },
+      {
+        "id": 965,
+        "ano": 2023,
+        "dsc_ementa": "Requer informações à Senhora Ministra de Estado da Cultura acerca dos Pontos de Cultura no Estado do Pará."
+      },
+      {
+        "id": 7604,
+        "ano": 2025,
+        "dsc_ementa": "Solicita informações a Ministra dos Povos Indigenas, de quanto que a Fundação Nacional dos Povos Indígenas, repassou do Programa de Aquisição de Alimentos - PAA, para os povos indígenas no Município de Boa Nova, no Estado da Bahia."
+      },
+      {
+        "id": 7654,
+        "ano": 2025,
+        "dsc_ementa": "Solicita informações a Ministra dos Povos Indigenas, de quanto que a Fundação Nacional dos Povos Indígenas, repassou do Programa de Aquisição de Alimentos - PAA, para os povos indígenas no Município de Casa Nova, no Estado da Bahia."
+      },
+      {
+        "id": 7958,
+        "ano": 2025,
+        "dsc_ementa": "Solicita informações a Ministra dos Povos Indigenas, de quanto que a Fundação Nacional dos Povos Indígenas, repassou do Programa de Aquisição de Alimentos - PAA, para os povos indígenas no Município de Ponto Novo, no Estado da Bahia."
+      },
+      {
+        "id": 8016,
+        "ano": 2025,
+        "dsc_ementa": "Solicita informações a Ministra dos Povos Indigenas, de quanto que a Fundação Nacional dos Povos Indígenas, repassou do Programa de Aquisição de Alimentos - PAA, para os povos indígenas no Município de Saúde, no Estado da Bahia."
+      },
+      {
+        "id": 8135,
+        "ano": 2025,
+        "dsc_ementa": "Solicita informações ao Ministro do Desenvolvimento Agrário e Agricultura Familiar, de quanto que a Companhia Nacional de Abastecimento CONAB, repassou do Programa de Aquisição de Alimentos - PAA, para o Município de Boa Nova, no Estado da Bahia."
+      }
+    ],
+    "amostra_vazias_sem_assunto": [
+      {
+        "id": 5748,
+        "ano": 2023,
+        "dsc_ementa": "Requer informações ao Ministro de Estado da Defesa"
+      },
+      {
+        "id": 5844,
+        "ano": 2023,
+        "dsc_ementa": "Requer informações ao Ministro de Estado da Saúde."
+      },
+      {
+        "id": 5917,
+        "ano": 2023,
+        "dsc_ementa": "Requer informações ao Ministro de Estado das Comunicações ."
+      },
+      {
+        "id": 5927,
+        "ano": 2023,
+        "dsc_ementa": "Requer informações ao Ministro de Estado da Fazenda."
+      },
+      {
+        "id": 5934,
+        "ano": 2023,
+        "dsc_ementa": "Requer informações ao Ministro de Estado do Desenvolvimento Agrário."
+      }
+    ]
+  },
+  "caso_diagnostico": {
+    "id_consulta": 17252,
+    "tabela_candidatos": [
+      {
+        "id": 17334,
+        "categoria": "VP — Série idêntica (outro órgão)",
+        "cos_mbert": 0.9641,
+        "rank_mbert": 2,
+        "cos_v0_legal": 0.9785,
+        "rank_v0_legal": 1,
+        "bm25_norm": 1.0,
+        "score_v1": 0.9871,
+        "rank_v1": 1
+      },
+      {
+        "id": 17254,
+        "categoria": "VP — Série idêntica (outro órgão)",
+        "cos_mbert": 0.9606,
+        "rank_mbert": 4,
+        "cos_v0_legal": 0.9623,
+        "rank_v0_legal": 6,
+        "bm25_norm": 0.9678,
+        "score_v1": 0.9645,
+        "rank_v1": 2
+      },
+      {
+        "id": 17330,
+        "categoria": "VP — Série idêntica (outro órgão)",
+        "cos_mbert": 0.9604,
+        "rank_mbert": 5,
+        "cos_v0_legal": 0.9696,
+        "rank_v0_legal": 2,
+        "bm25_norm": 0.9376,
+        "score_v1": 0.9568,
+        "rank_v1": 3
+      },
+      {
+        "id": 17339,
+        "categoria": "VP — Série idêntica (outro órgão)",
+        "cos_mbert": 0.956,
+        "rank_mbert": 6,
+        "cos_v0_legal": 0.968,
+        "rank_v0_legal": 4,
+        "bm25_norm": 0.9376,
+        "score_v1": 0.9559,
+        "rank_v1": 4
+      },
+      {
+        "id": 17255,
+        "categoria": "VP — Série idêntica (outro órgão)",
+        "cos_mbert": 0.9609,
+        "rank_mbert": 3,
+        "cos_v0_legal": 0.9682,
+        "rank_v0_legal": 3,
+        "bm25_norm": 0.9093,
+        "score_v1": 0.9446,
+        "rank_v1": 5
+      },
+      {
+        "id": 13257,
+        "categoria": "VP — Viagem Janja a Roma (mesmo min.)",
+        "cos_mbert": 0.8727,
+        "rank_mbert": 678,
+        "cos_v0_legal": 0.92,
+        "rank_v0_legal": 133,
+        "bm25_norm": 0.6062,
+        "score_v1": 0.7945,
+        "rank_v1": 9
+      },
+      {
+        "id": 6494,
+        "categoria": "VP — Convite Primeira-Dama Roma (mesmo min.)",
+        "cos_mbert": 0.9107,
+        "rank_mbert": 16,
+        "cos_v0_legal": 0.9389,
+        "rank_v0_legal": 9,
+        "bm25_norm": 0.4972,
+        "score_v1": 0.7622,
+        "rank_v1": 11
+      },
+      {
+        "id": 5613,
+        "categoria": "FP — Projeto Cozinha Solidária (mesmo min.)",
+        "cos_mbert": 0.9121,
+        "rank_mbert": 13,
+        "cos_v0_legal": 0.9381,
+        "rank_v0_legal": 10,
+        "bm25_norm": 0.4203,
+        "score_v1": 0.731,
+        "rank_v1": 26
+      },
+      {
+        "id": 14105,
+        "categoria": "FP — Programa Cozinha Solidária (mesmo min.)",
+        "cos_mbert": 0.8885,
+        "rank_mbert": 160,
+        "cos_v0_legal": 0.9162,
+        "rank_v0_legal": 211,
+        "bm25_norm": 0.4394,
+        "score_v1": 0.7255,
+        "rank_v1": 44
+      },
+      {
+        "id": 5514,
+        "categoria": "FP — Execução Cozinha Solidária (mesmo min.)",
+        "cos_mbert": 0.9082,
+        "rank_mbert": 20,
+        "cos_v0_legal": 0.9135,
+        "rank_v0_legal": 283,
+        "bm25_norm": 0.3582,
+        "score_v1": 0.6914,
+        "rank_v1": 117
+      }
+    ],
+    "separabilidade_mbert": {
+      "media_vp_janja": 0.8863,
+      "media_fp_janja_cozinha": 0.8735,
+      "margem_vp_menos_fp": 0.0129
+    },
+    "separabilidade_v0_legal": {
+      "media_vp_janja": 0.9309,
+      "media_fp_janja_cozinha": 0.9102,
+      "margem_vp_menos_fp": 0.0207
+    }
+  },
+  "trec30_metricas_automaticas": {
+    "n_consultas_total": 30,
+    "n_consultas_com_siorg": 29,
+    "concentracao_mesmo_ministerio_at10": {
+      "S0_mBERT": 0.6724,
+      "S0_Legal_v0": 0.6517,
+      "S1_Hibrido_v1": 0.8034,
+      "wilcoxon_mbert_vs_v0": {
+        "estatistica": 51.5,
+        "p_valor": 0.6266061585691213
+      },
+      "wilcoxon_v0_vs_v1": {
+        "estatistica": 28.0,
+        "p_valor": 0.0119065949003539
+      }
+    },
+    "sobreposicao_jaccard_at10": {
+      "mBERT_vs_v0": 0.1814,
+      "v0_vs_v1": 0.2433
+    }
+  }
+}

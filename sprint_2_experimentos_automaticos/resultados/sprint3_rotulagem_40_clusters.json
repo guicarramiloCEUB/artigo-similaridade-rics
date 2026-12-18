@@ -1,0 +1,1222 @@
+[
+  {
+    "estrato": "pequeno_2_4",
+    "cluster_idx": 253,
+    "tamanho": 4,
+    "titulo_v1": "banda · larga · escolas · norte · nas",
+    "titulo_v21": "Banda larga nas escolas no municipio / programa banda",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 1240,
+        "ano": 2023,
+        "dsc_assunto": "Programa Banda Larga nas Escolas no município de Garrafão do Norte, no Estado do Pará."
+      },
+      {
+        "id": 6803,
+        "ano": 2023,
+        "dsc_assunto": "Programa Banda Larga nas Escolas no município de Água Azul do Norte, no Estado do Pará."
+      },
+      {
+        "id": 9564,
+        "ano": 2023,
+        "dsc_assunto": "Programa Banda Larga nas Escolas no município de Ourilândia do Norte, no Estado do Pará."
+      },
+      {
+        "id": 11514,
+        "ano": 2023,
+        "dsc_assunto": "Programa Banda Larga nas Escolas no município de Cumaru do Norte, no Estado do Pará."
+      }
+    ]
+  },
+  {
+    "estrato": "pequeno_2_4",
+    "cluster_idx": 256,
+    "tamanho": 4,
+    "titulo_v1": "desenvolvidos · investimento · projetos · fundo · amazonia",
+    "titulo_v21": "Desenvolvidos fundo amazonia municipio / investimento projetos desenvolvidos",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 1572,
+        "ano": 2023,
+        "dsc_assunto": "o valor de investimento e projetos desenvolvidos do Fundo Amazônia para o município de Anajás, no Estado do Pará."
+      },
+      {
+        "id": 1705,
+        "ano": 2023,
+        "dsc_assunto": "o valor de investimento e projetos desenvolvidos do Fundo Amazônia para o município de Bagre, no Estado do Pará."
+      },
+      {
+        "id": 6383,
+        "ano": 2023,
+        "dsc_assunto": "o valor de investimento e projetos desenvolvidos do Fundo Amazônia para o município de Bonito, no Estado do Pará."
+      },
+      {
+        "id": 6392,
+        "ano": 2023,
+        "dsc_assunto": "o valor de investimento e projetos desenvolvidos do Fundo Amazônia para o município de Bragança, no Estado do Pará."
+      }
+    ]
+  },
+  {
+    "estrato": "pequeno_2_4",
+    "cluster_idx": 327,
+    "tamanho": 4,
+    "titulo_v1": "agora · especialistas · tem · implementacao · breves",
+    "titulo_v21": "Especialistas no municipio / implementacao programa agora tem especialistas",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 19426,
+        "ano": 2026,
+        "dsc_assunto": "implementação do Programa “Agora Tem Especialistas” no Município de Concórdia do Pará, no Estado do Pará."
+      },
+      {
+        "id": 19431,
+        "ano": 2026,
+        "dsc_assunto": "implementação do Programa “Agora Tem Especialistas” no Município de Breves, no Estado do Pará."
+      },
+      {
+        "id": 19777,
+        "ano": 2026,
+        "dsc_assunto": "implementação do Programa “Agora Tem Especialistas” no Município de Rondon do Pará, no Estado do Pará."
+      },
+      {
+        "id": 19850,
+        "ano": 2026,
+        "dsc_assunto": "implementação do Programa “Agora Tem Especialistas” no Município de São Francisco do Pará, no Estado do Pará."
+      }
+    ]
+  },
+  {
+    "estrato": "pequeno_2_4",
+    "cluster_idx": 368,
+    "tamanho": 3,
+    "titulo_v1": "tratar · ocupacoes · irregulares · manaus · localizado",
+    "titulo_v21": "Municipio manaus / aumento das ocupacoes irregulares no municipio",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 1773,
+        "ano": 2024,
+        "dsc_assunto": "medidas implementadas para abordar e tratar o aumento das ocupações irregulares no município de Manaus, localizado no Amazonas."
+      },
+      {
+        "id": 1775,
+        "ano": 2024,
+        "dsc_assunto": "execução das políticas habitacionais para tratar o aumento das ocupações irregulares no município de Manaus, localizado no Amazonas."
+      },
+      {
+        "id": 3205,
+        "ano": 2024,
+        "dsc_assunto": "medidas e providências adotadas para combater e tratar os crescentes casos de “febre Oropouche” no município de Manaus, no Estado do Amazonas."
+      }
+    ]
+  },
+  {
+    "estrato": "pequeno_2_4",
+    "cluster_idx": 384,
+    "tamanho": 3,
+    "titulo_v1": "capes · aperfeicoamento · bloqueio · pessoal · superior",
+    "titulo_v21": "Bloqueio 116 / aperfeicoamento pessoal nivel",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 2960,
+        "ano": 2023,
+        "dsc_assunto": "o bloqueio de R$116.000.000 milhões da Fundação Coordenação de Aperfeiçoamento de Pessoal de Nível Superior (CAPES)."
+      },
+      {
+        "id": 9113,
+        "ano": 2023,
+        "dsc_assunto": "bloqueio de R$ 116 milhões do orçamento da Capes - Coordenação de Aperfeiçoamento de Pessoal de Nível Superior."
+      },
+      {
+        "id": 11956,
+        "ano": 2023,
+        "dsc_assunto": "bloqueio de R$ 116 milhões no orçamento da Coordenação de Aperfeiçoamento de Pessoal de Nível Superior (Capes)."
+      }
+    ]
+  },
+  {
+    "estrato": "pequeno_2_4",
+    "cluster_idx": 448,
+    "tamanho": 3,
+    "titulo_v1": "ibict · minerva · ciencia · concepcao · tecnologia",
+    "titulo_v21": "Ciencia tecnologia / brasileiro informacao",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 8765,
+        "ano": 2025,
+        "dsc_assunto": "eventual participação institucional, técnica ou informal na concepção, articulação ou apoio ao projeto Rede Minerva, executado pelo Instituto Brasileiro de Informação em Ciência e Tecnologia (Ibict), vinculado ao Ministério da Ciência, Tecnologia e Inovação (MCTI), e financiado com recursos públicos."
+      },
+      {
+        "id": 8768,
+        "ano": 2025,
+        "dsc_assunto": "a concepção, estruturação, execução e fiscalização do projeto Rede Minerva, desenvolvido pelo Instituto Brasileiro de Informação em Ciência e Tecnologia (Ibict), vinculado ao MCTI, com financiamento superior a R$ 54 milhões."
+      },
+      {
+        "id": 10566,
+        "ano": 2025,
+        "dsc_assunto": "a Rede Minerva de combate à desinformação, coordenada pelo Instituto Brasileiro de Informação em Ciência e Tecnologia (Ibict)."
+      }
+    ]
+  },
+  {
+    "estrato": "pequeno_2_4",
+    "cluster_idx": 572,
+    "tamanho": 2,
+    "titulo_v1": "territorios · interministerial · integracao · tecnico · popular",
+    "titulo_v21": "Educacao popular / grupo tecnico trabalho interministerial sobre integracao",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 1042,
+        "ano": 2024,
+        "dsc_assunto": "a participação da sua pasta no âmbito do Grupo Técnico de Trabalho Interministerial sobre a Integração das Políticas Públicas com Participação Social e Educação Popular nos Territórios e sobre o desenvolvimento de programas para formação de agentes populares."
+      },
+      {
+        "id": 1044,
+        "ano": 2024,
+        "dsc_assunto": "o funcionamento do Grupo Técnico de Trabalho Interministerial sobre a Integração das Políticas Públicas com Participação Social e Educação Popular nos Territórios."
+      }
+    ]
+  },
+  {
+    "estrato": "pequeno_2_4",
+    "cluster_idx": 641,
+    "tamanho": 2,
+    "titulo_v1": "repassados · respectivos · orcamento · valores · geral",
+    "titulo_v21": "Ambito orcamento / geral da uniao estado",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 2047,
+        "ano": 2024,
+        "dsc_assunto": "políticas públicas e dos respectivos valores repassados no âmbito do Orçamento Geral da União para o Estado do Rio de Janeiro"
+      },
+      {
+        "id": 2053,
+        "ano": 2024,
+        "dsc_assunto": "políticas públicas e dos respectivos valores repassados no âmbito do Orçamento Geral da União para o Estado do Rio de Janeiro"
+      }
+    ]
+  },
+  {
+    "estrato": "pequeno_2_4",
+    "cluster_idx": 782,
+    "tamanho": 2,
+    "titulo_v1": "reside · quantitativo · indigena · populacao · ano",
+    "titulo_v21": "Ano 2024 da populacao / populacao indigena que reside",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 4824,
+        "ano": 2024,
+        "dsc_assunto": "quantitativo no ano de 2024, da população indígena que reside no município de Humaitá."
+      },
+      {
+        "id": 4880,
+        "ano": 2024,
+        "dsc_assunto": "quantitativo no ano de 2024, da população indígena que reside no município de Ipixuna."
+      }
+    ]
+  },
+  {
+    "estrato": "pequeno_2_4",
+    "cluster_idx": 890,
+    "tamanho": 2,
+    "titulo_v1": "gerador · parque · operacional · tecnica · situacao",
+    "titulo_v21": "Gerador municipio / operacional tecnica parque gerador",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 6707,
+        "ano": 2025,
+        "dsc_assunto": "situação operacional e técnica do parque gerador do Município de Fonte Boa, no Estado do Amazonas."
+      },
+      {
+        "id": 6719,
+        "ano": 2025,
+        "dsc_assunto": "situação operacional e técnica do parque gerador do Município de Juruá, no Estado do Amazonas."
+      }
+    ]
+  },
+  {
+    "estrato": "pequeno_2_4",
+    "cluster_idx": 895,
+    "tamanho": 2,
+    "titulo_v1": "distribuicao · rede · energia · norte · olinda",
+    "titulo_v21": "Distribuicao energia municipio / rede distribuicao",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 6772,
+        "ano": 2025,
+        "dsc_assunto": "rede de distribuição de energia do Município de Atalaia do Norte, no Estado do Amazonas."
+      },
+      {
+        "id": 6812,
+        "ano": 2025,
+        "dsc_assunto": "rede de distribuição de energia do Município de Nova Olinda do Norte, no Estado do Amazonas."
+      }
+    ]
+  },
+  {
+    "estrato": "pequeno_2_4",
+    "cluster_idx": 911,
+    "tamanho": 2,
+    "titulo_v1": "terapeuticos · diagnosticos · radiofarmacos · nuclear · medicina",
+    "titulo_v21": "Diagnosticos terapeuticos / medicina nuclear no brasil",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 7597,
+        "ano": 2025,
+        "dsc_assunto": "o fornecimento de radiofármacos diagnósticos e terapêuticos para medicina nuclear no Brasil."
+      },
+      {
+        "id": 7731,
+        "ano": 2025,
+        "dsc_assunto": "fornecimento e abastecimento, de radiofármacos diagnósticos e terapêuticos para medicina nuclear no Brasil."
+      }
+    ]
+  },
+  {
+    "estrato": "pequeno_2_4",
+    "cluster_idx": 931,
+    "tamanho": 2,
+    "titulo_v1": "eolicas · offshore · usinas · tarifario · regulamentacao",
+    "titulo_v21": "Lei da regulamentacao / regulamentacao das usinas",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 9336,
+        "ano": 2025,
+        "dsc_assunto": "supostas articulações políticas para a inserção de dispositivos com impacto tarifário no Projeto de Lei da regulamentação das usinas eólicas offshore, conforme denúncia do ex-presidente da Petrobras, Jean Paul Prates."
+      },
+      {
+        "id": 14153,
+        "ano": 2025,
+        "dsc_assunto": "sua atuação na tramitação e articulação política do Projeto de Lei da regulamentação das usinas eólicas offshore, que resultou em aumento tarifário na conta de energia elétrica dos brasileiros."
+      }
+    ]
+  },
+  {
+    "estrato": "pequeno_2_4",
+    "cluster_idx": 1073,
+    "tamanho": 2,
+    "titulo_v1": "chefia · vies · publicacoes · estatistica · geografia",
+    "titulo_v21": "Areas contas / cargos chefia no instituto brasileiro",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 16386,
+        "ano": 2026,
+        "dsc_assunto": "a governança, os critérios de gestão de pessoas e as providências adotadas em relação às recentes mudanças em cargos de chefia no Instituto Brasileiro de Geografia e Estatística (IBGE), especialmente nas áreas de Contas Nacionais e de publicações oficiais, à luz de notícias de exonerações e denúncias de uso de publicações institucionais com possível viés político."
+      },
+      {
+        "id": 16387,
+        "ano": 2026,
+        "dsc_assunto": "auditorias, apurações, recomendações e demais ações de controle interno relacionadas às recentes mudanças em cargos de chefia no Instituto Brasileiro de Geografia e Estatística (IBGE), especialmente nas áreas de Contas Nacionais e de publicações oficiais, bem como ao tratamento dado às denúncias de uso de publicações institucionais com possível viés político e de eventual retaliação a servidores."
+      }
+    ]
+  },
+  {
+    "estrato": "pequeno_2_4",
+    "cluster_idx": 1240,
+    "tamanho": 2,
+    "titulo_v1": "overclean · indiciamento · dnocs · autarquia · departamento",
+    "titulo_v21": "Indiciamento pessoas / operacao overclean",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 20383,
+        "ano": 2026,
+        "dsc_assunto": "as medidas de supervisão, controle e responsabilização adotadas em relação ao Departamento Nacional de Obras Contra as Secas (DNOCS), diante do recente indiciamento de pessoas, entre elas ex-dirigentes da Autarquia, no âmbito da Operação Overclean deflagrada pela Polícia Federal, e das fragilidades de controles internos identificadas."
+      },
+      {
+        "id": 20432,
+        "ano": 2026,
+        "dsc_assunto": "providências administrativas, financeiras, correicionais e de controle adotadas pelo Ministério e pelo Departamento Nacional de Obras Contra as Secas — DNOCS após a deflagração da Operação Overclean, especialmente diante do indiciamento de pessoas ligadas à Autarquia e das deficiências apontadas em documentos de auditoria interna."
+      }
+    ]
+  },
+  {
+    "estrato": "medio_5_15",
+    "cluster_idx": 92,
+    "tamanho": 12,
+    "titulo_v1": "empregadas · deficiencia · pessoas · quantidade · unilaterais",
+    "titulo_v21": "Pessoas com deficiencia / deficiencia empregadas",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 1529,
+        "ano": 2024,
+        "dsc_assunto": "os cancelamentos unilaterais de planos de saúde de pessoas com deficiência."
+      },
+      {
+        "id": 1586,
+        "ano": 2024,
+        "dsc_assunto": "cancelamentos unilaterais de plano de saúde para idosos e pessoas com deficiência."
+      },
+      {
+        "id": 12595,
+        "ano": 2024,
+        "dsc_assunto": "a quantidade de pessoas com deficiência empregadas nas principais operadoras de planos de saúde."
+      },
+      {
+        "id": 13473,
+        "ano": 2025,
+        "dsc_assunto": "a quantidade de pessoas com deficiência empregadas nas maiores redes de hospitais no país."
+      },
+      {
+        "id": 13635,
+        "ano": 2025,
+        "dsc_assunto": "a quantidade de pessoas com deficiência empregadas nas maiores montadoras de veículos do país."
+      }
+    ]
+  },
+  {
+    "estrato": "medio_5_15",
+    "cluster_idx": 100,
+    "tamanho": 11,
+    "titulo_v1": "sonora · frequencia · modulada · permissao · explorar",
+    "titulo_v21": "Radiodifusao sonora / sonora em frequencia modulada",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 16951,
+        "ano": 2024,
+        "dsc_assunto": "autorização outorgada à Empresa de Comunicação do Sul Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de São Lourenço do Sul, Estado do Rio Grande do Sul, de que trata o Projeto de Decreto Legislativo nº 64, de 2024."
+      },
+      {
+        "id": 18497,
+        "ano": 2026,
+        "dsc_assunto": "renovação da permissão outorgada à Rádio Som da Terra Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no município de Poxoréu, estado do Mato Grosso, de que trata o Projeto de Decreto Legislativo nº 473, de 2024."
+      },
+      {
+        "id": 18498,
+        "ano": 2026,
+        "dsc_assunto": "ato que renova a permissão outorgada a IAPPE & CIA LTDA. para executar serviço de radiodifusão sonora em frequência modulada no Município de Água Boa, Estado do Mato Grosso, de que trata o Projeto de Decreto Legislativo nº 499, de 2024."
+      },
+      {
+        "id": 18519,
+        "ano": 2026,
+        "dsc_assunto": "renovação da permissão outorgada à Rádio e TV Difusora do Maranhão Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no município de São Luís, estado do Maranhão, de que trata o Projeto de Decreto Legislativo nº 537, de 2024."
+      },
+      {
+        "id": 20702,
+        "ano": 2026,
+        "dsc_assunto": "permissão outorgada à RÁDIO RIO VERDE LTDA. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Baependi, Estado de Minas Gerais, de que trata o Projeto de Decreto Legislativo nº 214, de 2024."
+      }
+    ]
+  },
+  {
+    "estrato": "medio_5_15",
+    "cluster_idx": 106,
+    "tamanho": 10,
+    "titulo_v1": "camacari · byd · trabalhadores · condicoes · estrangeiros",
+    "titulo_v21": "Byd no municipio camacari ba / empresa byd",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 4988,
+        "ano": 2024,
+        "dsc_assunto": "condições de trabalho inadequadas e insalubres, bem como agressões envolvendo funcionários vinculados à nova planta da montadora BYD, em Camaçari, na Bahia."
+      },
+      {
+        "id": 7107,
+        "ano": 2025,
+        "dsc_assunto": "as condições de trabalho na fábrica da empresa BYD em Camaçari, Bahia, diante de denúncias de tratamento degradante e condições análogas à escravidão impostas a trabalhadores, especialmente operários chineses contratados por empresas terceirizadas."
+      },
+      {
+        "id": 18006,
+        "ano": 2026,
+        "dsc_assunto": "concessão de vistos, do controle migratório e de eventuais irregularidades relacionadas à entrada e permanência de trabalhadores estrangeiros no âmbito das obras vinculadas à instalação da empresa BYD no município de Camaçari/BA."
+      },
+      {
+        "id": 18007,
+        "ano": 2026,
+        "dsc_assunto": "eventuais acordos internacionais, cooperação bilateral e participação diplomática na instalação do empreendimento da empresa BYD no município de Camaçari/BA, especialmente no que se refere à entrada de trabalhadores estrangeiros no Brasil."
+      },
+      {
+        "id": 18009,
+        "ano": 2026,
+        "dsc_assunto": "condições de trabalho, da fiscalização laboral e da contratação de trabalhadores estrangeiros no âmbito das obras e atividades relacionadas à instalação da empresa BYD no município de Camaçari/BA."
+      }
+    ]
+  },
+  {
+    "estrato": "medio_5_15",
+    "cluster_idx": 126,
+    "tamanho": 8,
+    "titulo_v1": "florestais · incendios · queimadas · combate · prevencao",
+    "titulo_v21": "Incendios florestais / prevencao combate",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 4125,
+        "ano": 2024,
+        "dsc_assunto": "o cancelamento de projetos relacionados a prevenção e combate a incêndios florestais de Corpo de Bombeiros de Estados da Amazônia Legal, que recebem recursos do Fundo Amazônia."
+      },
+      {
+        "id": 20028,
+        "ano": 2026,
+        "dsc_assunto": "ações federais de prevenção e combate às queimadas e incêndios florestais no Estado do Amazonas diante da previsão de estiagem severa e do risco de agravamento da poluição atmosférica durante o ano de 2026."
+      },
+      {
+        "id": 20089,
+        "ano": 2026,
+        "dsc_assunto": "preparação do Sistema Único de Saúde para o possível agravamento de doenças respiratórias decorrentes de fumaça, queimadas e estiagem no Estado do Amazonas durante o ano de 2026."
+      },
+      {
+        "id": 20459,
+        "ano": 2026,
+        "dsc_assunto": "aumento expressivo das queimadas e incêndios florestais no Estado do Amazonas em 2026, as ações federais de prevenção e combate, os recursos empregados e as medidas adotadas para mitigar os impactos ambientais e à saúde da população."
+      },
+      {
+        "id": 20492,
+        "ano": 2026,
+        "dsc_assunto": "impactos da exposição à fumaça de queimadas e incêndios florestais sobre a saúde da população de Manaus/AM, das ações de vigilância em saúde relacionadas à poluição atmosférica e do acompanhamento realizado pelo Sistema Único de Saúde no Estado do Amazonas."
+      }
+    ]
+  },
+  {
+    "estrato": "medio_5_15",
+    "cluster_idx": 135,
+    "tamanho": 7,
+    "titulo_v1": "despendido · corrente · ser · atividades · orcamento",
+    "titulo_v21": "Despendido com as atividades / orcamento ser",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 663,
+        "ano": 2023,
+        "dsc_assunto": "orçamento a ser despendido com as atividades do Conselho Nacional de Educação vinculado à Pasta no corrente ano."
+      },
+      {
+        "id": 685,
+        "ano": 2023,
+        "dsc_assunto": "orçamento a ser despendido com as atividades do Conselho Nacional dos Direitos das Mulheres – CNDM vinculado à Pasta no corrente ano."
+      },
+      {
+        "id": 687,
+        "ano": 2023,
+        "dsc_assunto": "orçamento a ser despendido com as atividades dos Conselhos de Direitos vinculados à Pasta no corrente ano."
+      },
+      {
+        "id": 688,
+        "ano": 2023,
+        "dsc_assunto": "orçamento a ser despendido com as atividades do Conselho Nacional de Promoção da Igualdade Racial vinculado à Pasta no corrente ano."
+      },
+      {
+        "id": 776,
+        "ano": 2023,
+        "dsc_assunto": "orçamento a ser despendido com as atividades dos órgãos colegiados vinculados à Pasta no corrente ano."
+      }
+    ]
+  },
+  {
+    "estrato": "medio_5_15",
+    "cluster_idx": 145,
+    "tamanho": 7,
+    "titulo_v1": "cgu · controladoria · geral · apontadas · demonstracoes",
+    "titulo_v21": "Controladoria geral da uniao cgu / apontadas pela controladoria",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 10465,
+        "ano": 2025,
+        "dsc_assunto": "distorções contábeis e irregularidades fiscais apontadas pela Controladoria-Geral da União (CGU) nas demonstrações financeiras do Ministério da Educação referentes ao exercício de 2024."
+      },
+      {
+        "id": 12879,
+        "ano": 2024,
+        "dsc_assunto": "informação no qual a Controladoria-Geral da União (CGU) apontou rombo de R$ 44,2 bilhões nas contas do Ministério da Saúde referentes a 2023."
+      },
+      {
+        "id": 13921,
+        "ano": 2025,
+        "dsc_assunto": "a recente auditoria da CGU, que apontou distorção de R$ 44 bilhões no Ministério da Saúde."
+      },
+      {
+        "id": 18641,
+        "ano": 2026,
+        "dsc_assunto": "falhas apontadas pela Controladoria-Geral da União (CGU) no pregão eletrônico nº 90105/2024, destinado à aquisição de Unidades Odontológicas Móveis, no valor de R$ 227,9 milhões."
+      },
+      {
+        "id": 18755,
+        "ano": 2026,
+        "dsc_assunto": "falhas e fragilidades apontadas pela Controladoria-Geral da União (CGU) no pregão eletrônico nº 90105/2024, que resultou na contratação de 600 Unidades Odontológicas Móveis (UOMs) no valor total de R$ 227,9 milhões junto à empresa IVG Brasil Ltda."
+      }
+    ]
+  },
+  {
+    "estrato": "medio_5_15",
+    "cluster_idx": 166,
+    "tamanho": 6,
+    "titulo_v1": "gravidez · adolescencia · implementadas · prevencao · publicas",
+    "titulo_v21": "Adolescencia implementadas / prevencao gravidez na adolescencia",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 4035,
+        "ano": 2024,
+        "dsc_assunto": "as políticas públicas de prevenção à gravidez na adolescência implementadas no Estado de Minas Gerais."
+      },
+      {
+        "id": 4048,
+        "ano": 2024,
+        "dsc_assunto": "as políticas públicas de prevenção à gravidez na adolescência implementadas no Estado do Acre."
+      },
+      {
+        "id": 4049,
+        "ano": 2024,
+        "dsc_assunto": "as políticas públicas de prevenção à gravidez na adolescência implementadas no Distrito Federal."
+      },
+      {
+        "id": 4055,
+        "ano": 2024,
+        "dsc_assunto": "as políticas públicas de prevenção à gravidez na adolescência implementadas no Estado de Tocantins."
+      },
+      {
+        "id": 13057,
+        "ano": 2024,
+        "dsc_assunto": "as políticas públicas de prevenção à gravidez na adolescência implementadas no Estado da Bahia."
+      }
+    ]
+  },
+  {
+    "estrato": "medio_5_15",
+    "cluster_idx": 180,
+    "tamanho": 6,
+    "titulo_v1": "diplomaticas · unidos · estados · governo · autoridades",
+    "titulo_v21": "Adotadas pelo governo / governo brasileiro diante",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 17774,
+        "ano": 2026,
+        "dsc_assunto": "manifestações diplomáticas e comunicações institucionais realizadas pela Pasta, relacionadas à visita ao Brasil do representante do governo dos Estados Unidos Darren Beattie, bem como sobre os procedimentos adotados em relação à agenda oficial de autoridades estrangeiras no país."
+      },
+      {
+        "id": 18614,
+        "ano": 2026,
+        "dsc_assunto": "as comunicações diplomáticas e as providências adotadas pelo Governo brasileiro diante de medida de autoridades dos Estados Unidos envolvendo agente da Polícia Federal, com possíveis reflexos nas relações bilaterais."
+      },
+      {
+        "id": 20160,
+        "ano": 2026,
+        "dsc_assunto": "medidas diplomáticas adotadas pelo Governo Federal em resposta à imposição de tarifas adicionais pelos Estados Unidos sobre produtos brasileiros, das tratativas mantidas com autoridades norte-americanas e da estratégia brasileira perante os mecanismos internacionais de solução de controvérsias."
+      },
+      {
+        "id": 20590,
+        "ano": 2026,
+        "dsc_assunto": "providências adotadas pelo Governo Federal em relação ao ato de vandalismo praticado contra a Embaixada dos Estados Unidos da América em Brasília, bem como das medidas de segurança e prevenção destinadas à proteção de representações diplomáticas estrangeiras no Brasil."
+      },
+      {
+        "id": 20593,
+        "ano": 2026,
+        "dsc_assunto": "providências diplomáticas adotadas pelo Governo brasileiro diante do ato de vandalismo praticado contra as dependências da Embaixada dos Estados Unidos da América em Brasília."
+      }
+    ]
+  },
+  {
+    "estrato": "medio_5_15",
+    "cluster_idx": 188,
+    "tamanho": 5,
+    "titulo_v1": "trabalhadoras · equidade · raca · genero · valorizacao",
+    "titulo_v21": "Portaria gm ms / equidade genero raca",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 401,
+        "ano": 2023,
+        "dsc_assunto": "instituição do Programa Nacional de Equidade de Gênero, Raça e Valorização das Trabalhadoras no Sistema Único de Saúde - SUS."
+      },
+      {
+        "id": 419,
+        "ano": 2023,
+        "dsc_assunto": "publicação da Portaria GM/MS n° 230, de 07/03/2023, por meio da qual foi instituído o “Programa Nacional de Equidade de Gênero, Raça e Valorização das Trabalhadoras no Sistema Único de Saúde – SUS."
+      },
+      {
+        "id": 523,
+        "ano": 2023,
+        "dsc_assunto": "Requer informações adicionais à Ministra da Saúde acerca PORTARIA GM/MS Nº 230, DE 7 DE MARÇO DE 2023, que institui o Programa Nacional de Equidade de Gênero, Raça e Valorização das Trabalhadoras no Sistema Único de Saúde - SUS."
+      },
+      {
+        "id": 11079,
+        "ano": 2023,
+        "dsc_assunto": "Programa Nacional de Redução das Filas de Cirurgias Eletivas, instituído pela Portaria GM/MS nº 90, de 3 de fevereiro de 2023, no âmbito do Sistema Único de Saúde (SUS)."
+      },
+      {
+        "id": 18904,
+        "ano": 2026,
+        "dsc_assunto": "critérios de seleção e da comprovação de representatividade das entidades integrantes do Comitê Técnico Nacional de Saúde LGBTIA+, instituído pela Portaria GM/MS nº 10.719/2026."
+      }
+    ]
+  },
+  {
+    "estrato": "medio_5_15",
+    "cluster_idx": 194,
+    "tamanho": 5,
+    "titulo_v1": "caderneta · chat · crianca · tea · instrumento",
+    "titulo_v21": "Caderneta da crianca / espectro autismo",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 1110,
+        "ano": 2024,
+        "dsc_assunto": "alterações efetuadas na Caderneta da Criança, em sua mais recente edição, mormente no que tange às Diretrizes de Atenção à Reabilitação da Pessoa com Transtornos do Espectro do Autismo (TEA) e a remoção do questionário (checklist) do protocolo M-CHAT-R/F do instrumento."
+      },
+      {
+        "id": 1187,
+        "ano": 2024,
+        "dsc_assunto": "exclusão do “Checklist Modificado para Autismo em Crianças Pequenas: versão revisada e consulta de seguimento (M-CHAT-R/F)” da Caderneta da Criança – Passaporte da Cidadania, publicação produzida pela pasta."
+      },
+      {
+        "id": 1277,
+        "ano": 2024,
+        "dsc_assunto": "exclusão do instrumento de rastreio precoce do Transtorno do Espectro Autista – TEA, na nova edição da Caderneta da Criança, em descumprimento à Lei n° 13.438/2017."
+      },
+      {
+        "id": 1281,
+        "ano": 2024,
+        "dsc_assunto": "a recente remoção do instrumento M-CHAT-R/F da 6ª edição da Caderneta de Vacinas das crianças, uma ferramenta essencial para a triagem do Transtorno do Espectro do Autismo (TEA)."
+      },
+      {
+        "id": 11782,
+        "ano": 2024,
+        "dsc_assunto": "supressão do Protocolo de Rastreamento para avaliação precoce de possíveis sintomas do Transtorno do Espectro Autista (TEA), conhecido como M-CHAT-R/F, da 6ª Edição da Caderneta da Criança."
+      }
+    ]
+  },
+  {
+    "estrato": "medio_5_15",
+    "cluster_idx": 205,
+    "tamanho": 5,
+    "titulo_v1": "precisamente · inseguranca · alimentar · combater · assim",
+    "titulo_v21": "Alimentar no mais / adotadas combater inseguranca",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 3138,
+        "ano": 2024,
+        "dsc_assunto": "medidas adotadas para combater a insegurança alimentar no Amazonas, mais precisamente em Parintins, assim como outras providências."
+      },
+      {
+        "id": 3202,
+        "ano": 2024,
+        "dsc_assunto": "medidas adotadas para combater a insegurança alimentar no Amazonas, mais precisamente em Autazes, assim como outras providências."
+      },
+      {
+        "id": 3223,
+        "ano": 2024,
+        "dsc_assunto": "medidas adotadas para combater a insegurança alimentar no Amazonas, mais precisamente em Guajará, assim como outras providências."
+      },
+      {
+        "id": 3229,
+        "ano": 2024,
+        "dsc_assunto": "medidas adotadas para combater a insegurança alimentar no Amazonas, mais precisamente em Itapiranga, assim como outras providências."
+      },
+      {
+        "id": 3235,
+        "ano": 2024,
+        "dsc_assunto": "medidas adotadas para combater a insegurança alimentar no Amazonas, mais precisamente em Manicoré, assim como outras providências."
+      }
+    ]
+  },
+  {
+    "estrato": "medio_5_15",
+    "cluster_idx": 213,
+    "tamanho": 5,
+    "titulo_v1": "cvm · mobiliarios · valores · comissao · sistemicos",
+    "titulo_v21": "Comissao valores mobiliarios cvm / riscos sistemicos",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 5200,
+        "ano": 2024,
+        "dsc_assunto": "notícia que o Ministério da Verdade, através da Procuradoria Nacional da União de Defesa da Democracia (PNDD), enviou ofícios à Polícia Federal e à Comissão de Valores Mobiliários (CVM), para que sejam instaurados procedimentos policial e administrativo, respectivamente, para apuração de possíveis crimes contra o mercado de capitais."
+      },
+      {
+        "id": 6262,
+        "ano": 2025,
+        "dsc_assunto": "operações envolvendo Caixa Econômica Federal, Banco Master e Banco de Brasília (BRB), com foco em riscos sistêmicos, interferências na governança, uso de recursos públicos e impactos no mercado de capitais sob supervisão da Comissão de Valores Mobiliários (CVM)."
+      },
+      {
+        "id": 19533,
+        "ano": 2026,
+        "dsc_assunto": "custos públicos, riscos sistêmicos, impactos concorrenciais, vulnerabilidades cibernéticas e conformidade jurídico-regulatória do projeto Drex – Real Digital, desenvolvido em cooperação com o Banco Central do Brasil."
+      },
+      {
+        "id": 19696,
+        "ano": 2026,
+        "dsc_assunto": "Requer ao TCU o encaminhamento de relatórios de auditorias, resultados de inspeções, de representações, de relatórios técnicos e demais documentos relacionados à atuação da Comissão de Valores Mobiliários – CVM em procedimentos envolvendo o caso Ambipar, o Banco Master S.A. e a atuação do então Diretor e Presidente Interino da CVM, Otto Lobo"
+      },
+      {
+        "id": 20073,
+        "ano": 2026,
+        "dsc_assunto": "atuação do Ministério da Fazenda, por meio da Secretaria de Prêmios e Apostas, bem como da coordenação com a Comissão de Valores Mobiliários – CVM, no que se refere à oferta, acesso, fiscalização e eventual regulação de mercados de predição operados por plataformas digitais estrangeiras, tais como Polymarket, Kalshi e outras similares, acessíveis a usuários situados no Brasil."
+      }
+    ]
+  },
+  {
+    "estrato": "medio_5_15",
+    "cluster_idx": 221,
+    "tamanho": 5,
+    "titulo_v1": "fiocruz · biotecnologia · cibs · cruz · figueira",
+    "titulo_v21": "Biotecnologia em saude cibs / complexo industrial biotecnologia",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 7036,
+        "ano": 2025,
+        "dsc_assunto": "os recursos públicos aplicados, os contratos firmados, o cronograma de execução e os motivos dos atrasos e paralisações nas obras do Complexo Industrial de Biotecnologia em Saúde (CIBS), localizado em Santa Cruz, no Rio de Janeiro."
+      },
+      {
+        "id": 15638,
+        "ano": 2025,
+        "dsc_assunto": "a aplicação de recursos públicos, a execução orçamentária, os contratos celebrados, as obras em andamento, o cronograma físico-financeiro e as metas operacionais referentes aos Hospitais e Institutos Federais localizados no Estado do Rio de Janeiro."
+      },
+      {
+        "id": 17272,
+        "ano": 2025,
+        "dsc_assunto": "o andamento, gastos e futuro do Complexo Industrial de Biotecnologia em Saúde (CIBS/NCPFI) da Fundação Oswaldo Cruz (Fiocruz) em Santa Cruz, Rio de Janeiro, tendo em vista denúncias veiculadas."
+      },
+      {
+        "id": 18515,
+        "ano": 2026,
+        "dsc_assunto": "os fatos noticiados envolvendo o armazenamento de restos mortais fetais nas dependências do Instituto Nacional de Saúde da Mulher, da Criança e do Adolescente Fernandes Figueira (IFF/Fiocruz/MS)."
+      },
+      {
+        "id": 18936,
+        "ano": 2026,
+        "dsc_assunto": "graves irregularidades encontradas no armazenamento de fetos humanos no Instituto Nacional de Saúde da Mulher, da Criança e do Adolescente Fernandes Figueira (IFF), unidade da Fundação Oswaldo Cruz (Fiocruz) no Rio de Janeiro."
+      }
+    ]
+  },
+  {
+    "estrato": "medio_5_15",
+    "cluster_idx": 227,
+    "tamanho": 5,
+    "titulo_v1": "fuel · sol · distribuidora · contratos · organizado",
+    "titulo_v21": "Sol fuel distribuidora / rede sol",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 11562,
+        "ano": 2025,
+        "dsc_assunto": "contratos firmados pelo governo federal com a empresa Rede Sol Fuel Distribuidora S.A., investigada por supostos vínculos com o crime organizado no âmbito da Operação Carbono Oculto."
+      },
+      {
+        "id": 14377,
+        "ano": 2025,
+        "dsc_assunto": "contratos de fornecimento de combustível para veículos e residências oficiais da Presidência da República, firmados com a Rede Sol Fuel Distribuidora."
+      },
+      {
+        "id": 14394,
+        "ano": 2025,
+        "dsc_assunto": "contratos firmados com a empresa Rede Sol Fuel Distribuidora, investigada na Operação Carbono Oculto por suposta ligação com o crime organizado (PCC)."
+      },
+      {
+        "id": 14403,
+        "ano": 2025,
+        "dsc_assunto": "as medidas adotadas pela pasta a respeito das suspeitas de vínculo da empresa Rede Sol Fuel Distribuidora com o crime organizado, em especial com o PCC, e seus contratos com a Administração Pública Federal."
+      },
+      {
+        "id": 14408,
+        "ano": 2025,
+        "dsc_assunto": "contratos firmados com a empresa Rede Sol Fuel Distribuidora, especialmente no fornecimento de querosene de aviação, diante das suspeitas de vínculo da empresa com o crime organizado."
+      }
+    ]
+  },
+  {
+    "estrato": "medio_5_15",
+    "cluster_idx": 234,
+    "tamanho": 5,
+    "titulo_v1": "biomm · insulinas · fornecimento · contratos · unico",
+    "titulo_v21": "Empresa biomm / unico saude",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 16176,
+        "ano": 2026,
+        "dsc_assunto": "os processos administrativos, critérios técnicos, fundamentos jurídicos e condições contratuais relativas aos contratos celebrados com a empresa Biomm S.A. para fornecimento de insulina ao Sistema Único de Saúde (SUS), no exercício de 2025."
+      },
+      {
+        "id": 16177,
+        "ano": 2026,
+        "dsc_assunto": "atuação institucional, registros de interlocução e eventuais análises administrativas, relacionadas aos contratos firmados entre o Ministério da Saúde e a empresa Biomm S.A."
+      },
+      {
+        "id": 19244,
+        "ano": 2026,
+        "dsc_assunto": "contratos, parcerias, procedimentos administrativos, entregas, notificações, medidas de fiscalização, riscos de abastecimento e eventuais vínculos societários, financeiros ou institucionais relacionados ao fornecimento de insulinas ao Sistema Único de Saúde, especialmente no âmbito de instrumentos envolvendo a Fundação Ezequiel Dias — Funed, a empresa Biomm S.A., a empresa Wockhardt, a empresa Gerais Comércio e Importação de Materiais e Equipamentos Médicos Ltda., Bio-Manguinhos/Fiocruz e demais entes públicos ou privados participantes."
+      },
+      {
+        "id": 19292,
+        "ano": 2026,
+        "dsc_assunto": "contratos, atrasos de execução contratual, fiscalização administrativa, processos sancionatórios, agendas institucionais e tratativas envolvendo a empresa Biomm S.A. e contratos relacionados ao fornecimento de insulinas ao Sistema Único de Saúde – SUS"
+      },
+      {
+        "id": 20071,
+        "ano": 2026,
+        "dsc_assunto": "planejamento, aquisição, fornecimento e controle de qualidade de insulinas, canetas aplicadoras e demais insumos necessários à insulinoterapia no âmbito do Sistema Único de Saúde (SUS)."
+      }
+    ]
+  },
+  {
+    "estrato": "grande_16_50",
+    "cluster_idx": 1,
+    "tamanho": 47,
+    "titulo_v1": "dama · primeira · heredia · nadine · aerea",
+    "titulo_v21": "Primeira dama / nadine heredia",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 6608,
+        "ano": 2025,
+        "dsc_assunto": "a concessão de asilo à ex-primeira-dama do Peru Nadine Heredia."
+      },
+      {
+        "id": 6612,
+        "ano": 2025,
+        "dsc_assunto": "a concessão de asilo diplomático à Nadine Heredia esposa do ex-presidente peruano Ollanta Humala."
+      },
+      {
+        "id": 6624,
+        "ano": 2025,
+        "dsc_assunto": "asilo político concedido à ex-primeira dama do Peru, Nadine Heredia."
+      },
+      {
+        "id": 9205,
+        "ano": 2025,
+        "dsc_assunto": "decretação de sigilo sobre os custos operacionais dos voos realizados pelo governo Lula para trazer a ex-primeira-dama do Peru ao Brasil."
+      },
+      {
+        "id": 17154,
+        "ano": 2025,
+        "dsc_assunto": "lista de passageiros de voo realizado pela Força Aérea Brasileira."
+      }
+    ]
+  },
+  {
+    "estrato": "grande_16_50",
+    "cluster_idx": 6,
+    "tamanho": 34,
+    "titulo_v1": "distribuicao · rede · energia · amazonas · municipio",
+    "titulo_v21": "Distribuicao energia municipio / rede distribuicao",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 6769,
+        "ano": 2025,
+        "dsc_assunto": "rede de distribuição de energia do Município de Anori, no Estado do Amazonas."
+      },
+      {
+        "id": 6794,
+        "ano": 2025,
+        "dsc_assunto": "rede de distribuição de energia do Município de Ipixuna, no Estado do Amazonas."
+      },
+      {
+        "id": 6809,
+        "ano": 2025,
+        "dsc_assunto": "rede de distribuição de energia do Município de Manaus, no Estado do Amazonas."
+      },
+      {
+        "id": 6834,
+        "ano": 2025,
+        "dsc_assunto": "rede de distribuição de energia do Município de Tefé, no Estado do Amazonas."
+      },
+      {
+        "id": 6837,
+        "ano": 2025,
+        "dsc_assunto": "rede de distribuição de energia do Município de Urucurituba, no Estado do Amazonas."
+      }
+    ]
+  },
+  {
+    "estrato": "grande_16_50",
+    "cluster_idx": 21,
+    "tamanho": 24,
+    "titulo_v1": "ano · 2024 · 2023 · ppa · alimentos",
+    "titulo_v21": "Ano 2023 2024 / alimentos paa no estado",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 1843,
+        "ano": 2024,
+        "dsc_assunto": "Programa de Aquisição de Alimentos (PPA) no Estado do Amapá no ano de 2023 e de 2024."
+      },
+      {
+        "id": 1857,
+        "ano": 2024,
+        "dsc_assunto": "Programa de Aquisição de Alimentos (PPA) no Estado de Goiás no ano de 2023 e de 2024"
+      },
+      {
+        "id": 1869,
+        "ano": 2024,
+        "dsc_assunto": "Programa de Aquisição de Alimentos (PAA) no Estado de Roraima no ano de 2023 e de 2024"
+      },
+      {
+        "id": 1870,
+        "ano": 2024,
+        "dsc_assunto": "Programa de Aquisição de Alimentos (PAA) no Estado do Paraná no ano de 2023 e de 2024."
+      },
+      {
+        "id": 1876,
+        "ano": 2024,
+        "dsc_assunto": "Programa de Aquisição de Alimentos (PAA) no Estado do Piauí no ano de 2023 e de 2024."
+      }
+    ]
+  },
+  {
+    "estrato": "grande_16_50",
+    "cluster_idx": 23,
+    "tamanho": 23,
+    "titulo_v1": "rouanet · captacao · aprovados · via · ano",
+    "titulo_v21": "Aprovados captacao via lei / projetos estado",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 905,
+        "ano": 2023,
+        "dsc_assunto": "Projetos do Estado da Paraíba aprovados para captação via Lei Rouanet no ano de 2023."
+      },
+      {
+        "id": 908,
+        "ano": 2023,
+        "dsc_assunto": "Projetos do Estado do Piauí aprovados para captação via Lei Rouanet no ano de 2023."
+      },
+      {
+        "id": 910,
+        "ano": 2023,
+        "dsc_assunto": "Projetos do Estado do Pará aprovados para captação via Lei Rouanet no ano de 2023."
+      },
+      {
+        "id": 932,
+        "ano": 2023,
+        "dsc_assunto": "Projetos do Estado de Roraima aprovados para captação via Lei Rouanet no ano de 2023."
+      },
+      {
+        "id": 935,
+        "ano": 2023,
+        "dsc_assunto": "Projetos do Estado de Sergipe aprovados para captação via Lei Rouanet no ano de 2023."
+      }
+    ]
+  },
+  {
+    "estrato": "grande_16_50",
+    "cluster_idx": 24,
+    "tamanho": 23,
+    "titulo_v1": "bolsa · familia · ano · 2023 · programa",
+    "titulo_v21": "Programa bolsa familia / ano 2023",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 2252,
+        "ano": 2024,
+        "dsc_assunto": "Programa Bolsa Família, no Estado de Rondônia, no ano de 2023."
+      },
+      {
+        "id": 6284,
+        "ano": 2024,
+        "dsc_assunto": "Programa Bolsa Família, no Estado de Minas Gerais, no ano de 2023."
+      },
+      {
+        "id": 6355,
+        "ano": 2024,
+        "dsc_assunto": "Programa Bolsa Família, no Estado do Maranhão, no ano de 2023."
+      },
+      {
+        "id": 6425,
+        "ano": 2024,
+        "dsc_assunto": "Programa Bolsa Família, no Estado do Ceará, no ano de 2023."
+      },
+      {
+        "id": 6737,
+        "ano": 2024,
+        "dsc_assunto": "Programa Bolsa Família, no Estado do Mato Grosso, no ano de 2023."
+      }
+    ]
+  },
+  {
+    "estrato": "grande_16_50",
+    "cluster_idx": 30,
+    "tamanho": 22,
+    "titulo_v1": "brasil · araguaia · programa · santa · sao",
+    "titulo_v21": "Programa wi fi brasil municipio / araguaia no estado",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 1502,
+        "ano": 2024,
+        "dsc_assunto": "o Programa Wi-Fi Brasil para o município de Santana do Araguaia, no Estado do Pará."
+      },
+      {
+        "id": 1594,
+        "ano": 2024,
+        "dsc_assunto": "o Programa Wi-Fi Brasil para o município de São Geraldo do Araguaia, no Estado do Pará."
+      },
+      {
+        "id": 4002,
+        "ano": 2024,
+        "dsc_assunto": "o Programa Wi-Fi Brasil para o município de Brejo Grande do Araguaia, no Estado do Pará."
+      },
+      {
+        "id": 12084,
+        "ano": 2024,
+        "dsc_assunto": "o Programa Wi-Fi Brasil para o município de São João de Pirabas, no Estado do Pará."
+      },
+      {
+        "id": 12392,
+        "ano": 2024,
+        "dsc_assunto": "o Programa Wi-Fi Brasil para o município de Santa Maria das Barreiras, no Estado do Pará."
+      }
+    ]
+  },
+  {
+    "estrato": "grande_16_50",
+    "cluster_idx": 33,
+    "tamanho": 22,
+    "titulo_v1": "minha · vida · casa · acre · programa",
+    "titulo_v21": "Casa minha vida no municipio / programa minha",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 11379,
+        "ano": 2025,
+        "dsc_assunto": "o programa MINHA CASA, MINHA VIDA no município de BUJARI, no Estado do Acre."
+      },
+      {
+        "id": 11380,
+        "ano": 2025,
+        "dsc_assunto": "o programa MINHA CASA, MINHA VIDA no município de CAPIXABA, no Estado do Acre."
+      },
+      {
+        "id": 11382,
+        "ano": 2025,
+        "dsc_assunto": "o programa MINHA CASA, MINHA VIDA no município de CRUZEIRO DO SUL, no Estado do Acre."
+      },
+      {
+        "id": 11390,
+        "ano": 2025,
+        "dsc_assunto": "o programa MINHA CASA, MINHA VIDA no município de PORTO ACRE, no Estado do Acre."
+      },
+      {
+        "id": 14424,
+        "ano": 2025,
+        "dsc_assunto": "o programa MINHA CASA, MINHA VIDA no município de TARAUACÁ, no Estado do Acre."
+      }
+    ]
+  },
+  {
+    "estrato": "grande_16_50",
+    "cluster_idx": 41,
+    "tamanho": 21,
+    "titulo_v1": "terroristas · criminosas · organizacoes · faccoes · classificacao",
+    "titulo_v21": "Organizacoes terroristas / faccoes criminosas",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 17695,
+        "ano": 2026,
+        "dsc_assunto": "a posição do Governo Federal sobre a possível classificação de facções criminosas brasileiras como organizações terroristas por parte do governo dos Estados Unidos, bem como sobre as medidas adotadas pelo Brasil no enfrentamento dessas organizações."
+      },
+      {
+        "id": 17705,
+        "ano": 2026,
+        "dsc_assunto": "eventual atuação do Governo Federal para impedir que os Estados Unidos classifiquem as facções criminosas Primeiro Comando da Capital (PCC) e Comando Vermelho (CV) como organizações terroristas."
+      },
+      {
+        "id": 17829,
+        "ano": 2026,
+        "dsc_assunto": "posição do Governo Federal quanto à cooperação internacional no combate ao crime organizado transnacional, especialmente em relação à classificação de facções criminosas brasileiras como organizações terroristas."
+      },
+      {
+        "id": 18772,
+        "ano": 2026,
+        "dsc_assunto": "a posição do governo brasileiro contrária à classificação de facções criminosas como organizações terroristas e seus impactos na cooperação internacional de segurança."
+      },
+      {
+        "id": 20098,
+        "ano": 2026,
+        "dsc_assunto": "Requer informações ao Senhor Mauro Vieira, Ministro de Estado das Relações Exteriores, acercada afirmação de que a classificação, pelo governo norte-americano, das organizações criminosas PCC e Comando Vermelho como organizações terroristas transnacionais autorizaria operações militares dos EUA em território brasileiro."
+      }
+    ]
+  },
+  {
+    "estrato": "grande_16_50",
+    "cluster_idx": 55,
+    "tamanho": 19,
+    "titulo_v1": "precisamente · inseguranca · alimentar · combater · assim",
+    "titulo_v21": "Alimentar no mais / adotadas combater inseguranca",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 3207,
+        "ano": 2024,
+        "dsc_assunto": "medidas adotadas para combater a insegurança alimentar no Amazonas, mais precisamente em Beruri, assim como outras providências."
+      },
+      {
+        "id": 3211,
+        "ano": 2024,
+        "dsc_assunto": "medidas adotadas para combater a insegurança alimentar no Amazonas, mais precisamente em Alvarães, assim como outras providências."
+      },
+      {
+        "id": 3221,
+        "ano": 2024,
+        "dsc_assunto": "medidas adotadas para combater a insegurança alimentar no Amazonas, mais precisamente em Fonte Boa, assim como outras providências."
+      },
+      {
+        "id": 3225,
+        "ano": 2024,
+        "dsc_assunto": "medidas adotadas para combater a insegurança alimentar no Amazonas, mais precisamente em Ipixuna, assim como outras providências."
+      },
+      {
+        "id": 3254,
+        "ano": 2024,
+        "dsc_assunto": "medidas adotadas para combater a insegurança alimentar no Amazonas, mais precisamente em Urucurituba, assim como outras providências."
+      }
+    ]
+  },
+  {
+    "estrato": "grande_16_50",
+    "cluster_idx": 57,
+    "tamanho": 18,
+    "titulo_v1": "internet · escolas · nas · amazonas · programa",
+    "titulo_v21": "Internet nas escolas no municipio / programa internet",
+    "origem_v21": "global_pos",
+    "exemplos_assunto": [
+      {
+        "id": 216,
+        "ano": 2023,
+        "dsc_assunto": "Programa de Internet nas Escolas no Município de Tabatinga, no Estado do Amazonas."
+      },
+      {
+        "id": 260,
+        "ano": 2023,
+        "dsc_assunto": "Programa de Internet nas Escolas no Município de Alvarães, no Estado do Amazonas."
+      },
+      {
+        "id": 5933,
+        "ano": 2023,
+        "dsc_assunto": "Programa de Internet nas Escolas no Município de Barcelos, no Estado do Amazonas."
+      },
+      {
+        "id": 8463,
+        "ano": 2023,
+        "dsc_assunto": "Programa de Internet nas Escolas no Município de Humaitá, no Estado do Amazonas."
+      },
+      {
+        "id": 8579,
+        "ano": 2023,
+        "dsc_assunto": "Programa de Internet nas Escolas no Município de Itacoatiara, no Estado do Amazonas."
+      }
+    ]
+  }
+]

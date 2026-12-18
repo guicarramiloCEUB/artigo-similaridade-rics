@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Avaliação Cega 04 — Rotulagem A/B (40 clusters)</title>
+  <style>
+:root {
+  color-scheme: light dark;
+  --bg-light: #f6f7f9;
+  --bg-dark: #111317;
+  --card-light: #ffffff;
+  --card-dark: #1a1d24;
+  --text-light: #1a1f29;
+  --text-dark: #eceff4;
+  --muted-light: #525d70;
+  --muted-dark: #9aa5b8;
+  --border-light: #d0d7e2;
+  --border-dark: #303746;
+  --brand-light: #0b57d0;
+  --brand-dark: #7cacf8;
+  --brand-text-light: #ffffff;
+  --brand-text-dark: #081c3a;
+  --ok-light: #137333;
+  --ok-dark: #81c995;
+  --warn-light: #b06000;
+  --warn-dark: #fdd663;
+  --bg: var(--bg-light);
+  --card: var(--card-light);
+  --text: var(--text-light);
+  --muted: var(--muted-light);
+  --border: var(--border-light);
+  --brand: var(--brand-light);
+  --brand-text: var(--brand-text-light);
+  --ok: var(--ok-light);
+  --warn: var(--warn-light);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--bg-dark);
+    --card: var(--card-dark);
+    --text: var(--text-dark);
+    --muted: var(--muted-dark);
+    --border: var(--border-dark);
+    --brand: var(--brand-dark);
+    --brand-text: var(--brand-text-dark);
+    --ok: var(--ok-dark);
+    --warn: var(--warn-dark);
+  }
+}
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --card: light-dark(var(--card-light), var(--card-dark));
+    --text: light-dark(var(--text-light), var(--text-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --brand: light-dark(var(--brand-light), var(--brand-dark));
+    --brand-text: light-dark(var(--brand-text-light), var(--brand-text-dark));
+    --ok: light-dark(var(--ok-light), var(--ok-dark));
+    --warn: light-dark(var(--warn-light), var(--warn-dark));
+  }
+}
+html { accent-color: var(--brand); }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+}
+.skip-link:where(:not(:focus-within, :active)) {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 0.9rem 1.25rem;
+}
+.header-inner, main {
+  max-width: 980px;
+  margin-inline: auto;
+}
+main { padding: 1.25rem; }
+h1 { font-size: 1.25rem; margin: 0 0 0.4rem 0; }
+h2 { font-size: 1.05rem; margin: 0 0 0.5rem 0; }
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-block-start: 0.6rem;
+}
+label { font-weight: 600; font-size: 0.92rem; }
+input[type="text"], select {
+  font: inherit;
+  font-size: max(1rem, 0.95em);
+  padding: 0.45rem 0.65rem;
+  min-block-size: 40px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+button {
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  min-block-size: 40px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+}
+button.primary {
+  background: var(--brand);
+  color: var(--brand-text);
+  border-color: var(--brand);
+}
+:where(button, input, select, a):focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+progress {
+  inline-size: 100%;
+  block-size: 10px;
+  margin-block-start: 0.5rem;
+}
+.rubrica, .card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+  margin-block-end: 1rem;
+}
+.rubrica { font-size: 0.9rem; }
+.rubrica ul { margin: 0.35rem 0 0 1.2rem; padding: 0; }
+.doc-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  margin-block-end: 0.85rem;
+}
+.doc-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  margin-block-end: 0.25rem;
+}
+.doc-text { margin: 0; white-space: pre-wrap; font-size: 0.98rem; }
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-block: 0.75rem;
+}
+legend { font-weight: 700; padding-inline: 0.35rem; font-size: 0.92rem; }
+.radio-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-start: 0.35rem;
+}
+.radio-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 44px;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--bg);
+}
+.radio-opt:has(input:checked) {
+  border-color: var(--brand);
+  box-shadow: inset 0 0 0 1px var(--brand);
+}
+.nav-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-block-start: 1rem;
+}
+.status-banner {
+  font-size: 0.88rem;
+  color: var(--ok);
+  min-block-size: 1.3rem;
+}
+.kbd {
+  display: inline-block;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.05rem 0.35rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.82rem;
+}
+.list-ementas { margin: 0.4rem 0 0 1.1rem; padding: 0; }
+.list-ementas li { margin-block-end: 0.45rem; font-size: 0.94rem; }
+.ab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.85rem;
+  margin-block: 0.75rem;
+}
+.ab-title { font-size: 1.05rem; font-weight: 700; margin: 0.25rem 0 0 0; }
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Ir para o formulário</a>
+  <header>
+    <div class="header-inner">
+      <div class="meta-row">
+        <h1>04 · Avaliação Cega A/B — Rotulagem Automática</h1>
+        <span id="contador-progresso" aria-live="off">0 / 0</span>
+      </div>
+      <progress id="barra-progresso" max="1" value="0" aria-label="Progresso da avaliação"></progress>
+      <div class="controls-bar">
+        <label for="input-avaliador">Avaliador:</label>
+        <input id="input-avaliador" name="avaliador" type="text" placeholder="ex.: avaliador_1" autocomplete="name" autocorrect="off" spellcheck="false">
+        <button id="btn-proximo-pendente" type="button">Ir para próximo pendente</button>
+        <button id="btn-exportar" type="button" class="primary">Exportar JSON</button>
+        <button id="btn-importar" type="button">Importar JSON</button>
+        <input id="input-importar-arquivo" type="file" accept="application/json" hidden>
+        <span id="status-msg" class="status-banner" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </header>
+  <main id="conteudo-principal" tabindex="-1">
+    <section class="rubrica" aria-label="Rubrica de avaliação">
+      
+      <strong>Rubrica (Exp. 4B — Comparação A/B Cega de Títulos, 40 clusters):</strong>
+      Compare os assuntos do cluster com os dois títulos gerados (A e B em ordem aleatória):
+      <ul>
+        <li><strong>Preferência:</strong> qual título você preferiria ver no painel da Casa Civil?</li>
+        <li><strong>Fidelidade Temática (1–5):</strong> representa com precisão o tema comum dos RICs?</li>
+        <li><strong>Legibilidade / Fluidez (1–5):</strong> faz sentido imediato sem precisar abrir as ementas?</li>
+      </ul>
+    
+    </section>
+    <form id="form-avaliacao" novalidate>
+      <div id="area-item"></div>
+      <nav class="nav-footer" aria-label="Navegação entre itens">
+        <div>
+          <button id="btn-anterior" type="button">← Anterior</button>
+          <button id="btn-proximo" type="button">Próximo →</button>
+        </div>
+        <span id="indice-atual"></span>
+      </nav>
+    </form>
+  </main>
+  <script id="dados-formulario" type="application/json">{"tarefa": "exp4b_rotulagem_ab_40", "seed": 19372, "itens": [{"item_id": "R01", "tamanho": 6, "titulo_a": "diplomaticas · unidos · estados · governo · autoridades", "titulo_b": "Adotadas pelo governo / governo brasileiro diante", "assuntos": ["(2026) manifestações diplomáticas e comunicações institucionais realizadas pela Pasta, relacionadas à visita ao Brasil do representante do governo dos Estados Unidos Darren Beattie, bem como sobre os procedimentos adotados em relação à agenda oficial de autoridades estrangeiras no país.", "(2026) as comunicações diplomáticas e as providências adotadas pelo Governo brasileiro diante de medida de autoridades dos Estados Unidos envolvendo agente da Polícia Federal, com possíveis reflexos nas relações bilaterais.", "(2026) medidas diplomáticas adotadas pelo Governo Federal em resposta à imposição de tarifas adicionais pelos Estados Unidos sobre produtos brasileiros, das tratativas mantidas com autoridades norte-americanas e da estratégia brasileira perante os mecanismos internacionais de solução de controvérsias.", "(2026) providências adotadas pelo Governo Federal em relação ao ato de vandalismo praticado contra a Embaixada dos Estados Unidos da América em Brasília, bem como das medidas de segurança e prevenção destinadas à proteção de representações diplomáticas estrangeiras no Brasil.", "(2026) providências diplomáticas adotadas pelo Governo brasileiro diante do ato de vandalismo praticado contra as dependências da Embaixada dos Estados Unidos da América em Brasília."]}, {"item_id": "R02", "tamanho": 3, "titulo_a": "tratar · ocupacoes · irregulares · manaus · localizado", "titulo_b": "Municipio manaus / aumento das ocupacoes irregulares no municipio", "assuntos": ["(2024) medidas implementadas para abordar e tratar o aumento das ocupações irregulares no município de Manaus, localizado no Amazonas.", "(2024) execução das políticas habitacionais para tratar o aumento das ocupações irregulares no município de Manaus, localizado no Amazonas.", "(2024) medidas e providências adotadas para combater e tratar os crescentes casos de “febre Oropouche” no município de Manaus, no Estado do Amazonas."]}, {"item_id": "R03", "tamanho": 22, "titulo_a": "minha · vida · casa · acre · programa", "titulo_b": "Casa minha vida no municipio / programa minha", "assuntos": ["(2025) o programa MINHA CASA, MINHA VIDA no município de BUJARI, no Estado do Acre.", "(2025) o programa MINHA CASA, MINHA VIDA no município de CAPIXABA, no Estado do Acre.", "(2025) o programa MINHA CASA, MINHA VIDA no município de CRUZEIRO DO SUL, no Estado do Acre.", "(2025) o programa MINHA CASA, MINHA VIDA no município de PORTO ACRE, no Estado do Acre.", "(2025) o programa MINHA CASA, MINHA VIDA no município de TARAUACÁ, no Estado do Acre."]}, {"item_id": "R04", "tamanho": 11, "titulo_a": "Radiodifusao sonora / sonora em frequencia modulada", "titulo_b": "sonora · frequencia · modulada · permissao · explorar", "assuntos": ["(2024) autorização outorgada à Empresa de Comunicação do Sul Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no Município de São Lourenço do Sul, Estado do Rio Grande do Sul, de que trata o Projeto de Decreto Legislativo nº 64, de 2024.", "(2026) renovação da permissão outorgada à Rádio Som da Terra Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no município de Poxoréu, estado do Mato Grosso, de que trata o Projeto de Decreto Legislativo nº 473, de 2024.", "(2026) ato que renova a permissão outorgada a IAPPE & CIA LTDA. para executar serviço de radiodifusão sonora em frequência modulada no Município de Água Boa, Estado do Mato Grosso, de que trata o Projeto de Decreto Legislativo nº 499, de 2024.", "(2026) renovação da permissão outorgada à Rádio e TV Difusora do Maranhão Ltda. para explorar serviço de radiodifusão sonora em frequência modulada no município de São Luís, estado do Maranhão, de que trata o Projeto de Decreto Legislativo nº 537, de 2024.", "(2026) permissão outorgada à RÁDIO RIO VERDE LTDA. para explorar serviço de radiodifusão sonora em frequência modulada no Município de Baependi, Estado de Minas Gerais, de que trata o Projeto de Decreto Legislativo nº 214, de 2024."]}, {"item_id": "R05", "tamanho": 6, "titulo_a": "Adolescencia implementadas / prevencao gravidez na adolescencia", "titulo_b": "gravidez · adolescencia · implementadas · prevencao · publicas", "assuntos": ["(2024) as políticas públicas de prevenção à gravidez na adolescência implementadas no Estado de Minas Gerais.", "(2024) as políticas públicas de prevenção à gravidez na adolescência implementadas no Estado do Acre.", "(2024) as políticas públicas de prevenção à gravidez na adolescência implementadas no Distrito Federal.", "(2024) as políticas públicas de prevenção à gravidez na adolescência implementadas no Estado de Tocantins.", "(2024) as políticas públicas de prevenção à gravidez na adolescência implementadas no Estado da Bahia."]}, {"item_id": "R06", "tamanho": 19, "titulo_a": "precisamente · inseguranca · alimentar · combater · assim", "titulo_b": "Alimentar no mais / adotadas combater inseguranca", "assuntos": ["(2024) medidas adotadas para combater a insegurança alimentar no Amazonas, mais precisamente em Beruri, assim como outras providências.", "(2024) medidas adotadas para combater a insegurança alimentar no Amazonas, mais precisamente em Alvarães, assim como outras providências.", "(2024) medidas adotadas para combater a insegurança alimentar no Amazonas, mais precisamente em Fonte Boa, assim como outras providências.", "(2024) medidas adotadas para combater a insegurança alimentar no Amazonas, mais precisamente em Ipixuna, assim como outras providências.", "(2024) medidas adotadas para combater a insegurança alimentar no Amazonas, mais precisamente em Urucurituba, assim como outras providências."]}, {"item_id": "R07", "tamanho": 8, "titulo_a": "Incendios florestais / prevencao combate", "titulo_b": "florestais · incendios · queimadas · combate · prevencao", "assuntos": ["(2024) o cancelamento de projetos relacionados a prevenção e combate a incêndios florestais de Corpo de Bombeiros de Estados da Amazônia Legal, que recebem recursos do Fundo Amazônia.", "(2026) ações federais de prevenção e combate às queimadas e incêndios florestais no Estado do Amazonas diante da previsão de estiagem severa e do risco de agravamento da poluição atmosférica durante o ano de 2026.", "(2026) preparação do Sistema Único de Saúde para o possível agravamento de doenças respiratórias decorrentes de fumaça, queimadas e estiagem no Estado do Amazonas durante o ano de 2026.", "(2026) aumento expressivo das queimadas e incêndios florestais no Estado do Amazonas em 2026, as ações federais de prevenção e combate, os recursos empregados e as medidas adotadas para mitigar os impactos ambientais e à saúde da população.", "(2026) impactos da exposição à fumaça de queimadas e incêndios florestais sobre a saúde da população de Manaus/AM, das ações de vigilância em saúde relacionadas à poluição atmosférica e do acompanhamento realizado pelo Sistema Único de Saúde no Estado do Amazonas."]}, {"item_id": "R08", "tamanho": 10, "titulo_a": "camacari · byd · trabalhadores · condicoes · estrangeiros", "titulo_b": "Byd no municipio camacari ba / empresa byd", "assuntos": ["(2024) condições de trabalho inadequadas e insalubres, bem como agressões envolvendo funcionários vinculados à nova planta da montadora BYD, em Camaçari, na Bahia.", "(2025) as condições de trabalho na fábrica da empresa BYD em Camaçari, Bahia, diante de denúncias de tratamento degradante e condições análogas à escravidão impostas a trabalhadores, especialmente operários chineses contratados por empresas terceirizadas.", "(2026) concessão de vistos, do controle migratório e de eventuais irregularidades relacionadas à entrada e permanência de trabalhadores estrangeiros no âmbito das obras vinculadas à instalação da empresa BYD no município de Camaçari/BA.", "(2026) eventuais acordos internacionais, cooperação bilateral e participação diplomática na instalação do empreendimento da empresa BYD no município de Camaçari/BA, especialmente no que se refere à entrada de trabalhadores estrangeiros no Brasil.", "(2026) condições de trabalho, da fiscalização laboral e da contratação de trabalhadores estrangeiros no âmbito das obras e atividades relacionadas à instalação da empresa BYD no município de Camaçari/BA."]}, {"item_id": "R09", "tamanho": 23, "titulo_a": "Programa bolsa familia / ano 2023", "titulo_b": "bolsa · familia · ano · 2023 · programa", "assuntos": ["(2024) Programa Bolsa Família, no Estado de Rondônia, no ano de 2023.", "(2024) Programa Bolsa Família, no Estado de Minas Gerais, no ano de 2023.", "(2024) Programa Bolsa Família, no Estado do Maranhão, no ano de 2023.", "(2024) Programa Bolsa Família, no Estado do Ceará, no ano de 2023.", "(2024) Programa Bolsa Família, no Estado do Mato Grosso, no ano de 2023."]}, {"item_id": "R10", "tamanho": 2, "titulo_a": "Lei da regulamentacao / regulamentacao das usinas", "titulo_b": "eolicas · offshore · usinas · tarifario · regulamentacao", "assuntos": ["(2025) supostas articulações políticas para a inserção de dispositivos com impacto tarifário no Projeto de Lei da regulamentação das usinas eólicas offshore, conforme denúncia do ex-presidente da Petrobras, Jean Paul Prates.", "(2025) sua atuação na tramitação e articulação política do Projeto de Lei da regulamentação das usinas eólicas offshore, que resultou em aumento tarifário na conta de energia elétrica dos brasileiros."]}, {"item_id": "R11", "tamanho": 23, "titulo_a": "Aprovados captacao via lei / projetos estado", "titulo_b": "rouanet · captacao · aprovados · via · ano", "assuntos": ["(2023) Projetos do Estado da Paraíba aprovados para captação via Lei Rouanet no ano de 2023.", "(2023) Projetos do Estado do Piauí aprovados para captação via Lei Rouanet no ano de 2023.", "(2023) Projetos do Estado do Pará aprovados para captação via Lei Rouanet no ano de 2023.", "(2023) Projetos do Estado de Roraima aprovados para captação via Lei Rouanet no ano de 2023.", "(2023) Projetos do Estado de Sergipe aprovados para captação via Lei Rouanet no ano de 2023."]}, {"item_id": "R12", "tamanho": 2, "titulo_a": "territorios · interministerial · integracao · tecnico · popular", "titulo_b": "Educacao popular / grupo tecnico trabalho interministerial sobre integracao", "assuntos": ["(2024) a participação da sua pasta no âmbito do Grupo Técnico de Trabalho Interministerial sobre a Integração das Políticas Públicas com Participação Social e Educação Popular nos Territórios e sobre o desenvolvimento de programas para formação de agentes populares.", "(2024) o funcionamento do Grupo Técnico de Trabalho Interministerial sobre a Integração das Políticas Públicas com Participação Social e Educação Popular nos Territórios."]}, {"item_id": "R13", "tamanho": 18, "titulo_a": "internet · escolas · nas · amazonas · programa", "titulo_b": "Internet nas escolas no municipio / programa internet", "assuntos": ["(2023) Programa de Internet nas Escolas no Município de Tabatinga, no Estado do Amazonas.", "(2023) Programa de Internet nas Escolas no Município de Alvarães, no Estado do Amazonas.", "(2023) Programa de Internet nas Escolas no Município de Barcelos, no Estado do Amazonas.", "(2023) Programa de Internet nas Escolas no Município de Humaitá, no Estado do Amazonas.", "(2023) Programa de Internet nas Escolas no Município de Itacoatiara, no Estado do Amazonas."]}, {"item_id": "R14", "tamanho": 3, "titulo_a": "Bloqueio 116 / aperfeicoamento pessoal nivel", "titulo_b": "capes · aperfeicoamento · bloqueio · pessoal · superior", "assuntos": ["(2023) o bloqueio de R$116.000.000 milhões da Fundação Coordenação de Aperfeiçoamento de Pessoal de Nível Superior (CAPES).", "(2023) bloqueio de R$ 116 milhões do orçamento da Capes - Coordenação de Aperfeiçoamento de Pessoal de Nível Superior.", "(2023) bloqueio de R$ 116 milhões no orçamento da Coordenação de Aperfeiçoamento de Pessoal de Nível Superior (Capes)."]}, {"item_id": "R15", "tamanho": 24, "titulo_a": "ano · 2024 · 2023 · ppa · alimentos", "titulo_b": "Ano 2023 2024 / alimentos paa no estado", "assuntos": ["(2024) Programa de Aquisição de Alimentos (PPA) no Estado do Amapá no ano de 2023 e de 2024.", "(2024) Programa de Aquisição de Alimentos (PPA) no Estado de Goiás no ano de 2023 e de 2024", "(2024) Programa de Aquisição de Alimentos (PAA) no Estado de Roraima no ano de 2023 e de 2024", "(2024) Programa de Aquisição de Alimentos (PAA) no Estado do Paraná no ano de 2023 e de 2024.", "(2024) Programa de Aquisição de Alimentos (PAA) no Estado do Piauí no ano de 2023 e de 2024."]}, {"item_id": "R16", "tamanho": 4, "titulo_a": "Banda larga nas escolas no municipio / programa banda", "titulo_b": "banda · larga · escolas · norte · nas", "assuntos": ["(2023) Programa Banda Larga nas Escolas no município de Garrafão do Norte, no Estado do Pará.", "(2023) Programa Banda Larga nas Escolas no município de Água Azul do Norte, no Estado do Pará.", "(2023) Programa Banda Larga nas Escolas no município de Ourilândia do Norte, no Estado do Pará.", "(2023) Programa Banda Larga nas Escolas no município de Cumaru do Norte, no Estado do Pará."]}, {"item_id": "R17", "tamanho": 5, "titulo_a": "biomm · insulinas · fornecimento · contratos · unico", "titulo_b": "Empresa biomm / unico saude", "assuntos": ["(2026) os processos administrativos, critérios técnicos, fundamentos jurídicos e condições contratuais relativas aos contratos celebrados com a empresa Biomm S.A. para fornecimento de insulina ao Sistema Único de Saúde (SUS), no exercício de 2025.", "(2026) atuação institucional, registros de interlocução e eventuais análises administrativas, relacionadas aos contratos firmados entre o Ministério da Saúde e a empresa Biomm S.A.", "(2026) contratos, parcerias, procedimentos administrativos, entregas, notificações, medidas de fiscalização, riscos de abastecimento e eventuais vínculos societários, financeiros ou institucionais relacionados ao fornecimento de insulinas ao Sistema Único de Saúde, especialmente no âmbito de instrumentos envolvendo a Fundação Ezequiel Dias — Funed, a empresa Biomm S.A., a empresa Wockhardt, a empresa Gerais Comércio e Importação de Materiais e Equipamentos Médicos Ltda., Bio-Manguinhos/Fiocruz e demais entes públicos ou privados participantes.", "(2026) contratos, atrasos de execução contratual, fiscalização administrativa, processos sancionatórios, agendas institucionais e tratativas envolvendo a empresa Biomm S.A. e contratos relacionados ao fornecimento de insulinas ao Sistema Único de Saúde – SUS", "(2026) planejamento, aquisição, fornecimento e controle de qualidade de insulinas, canetas aplicadoras e demais insumos necessários à insulinoterapia no âmbito do Sistema Único de Saúde (SUS)."]}, {"item_id": "R18", "tamanho": 3, "titulo_a": "ibict · minerva · ciencia · concepcao · tecnologia", "titulo_b": "Ciencia tecnologia / brasileiro informacao", "assuntos": ["(2025) eventual participação institucional, técnica ou informal na concepção, articulação ou apoio ao projeto Rede Minerva, executado pelo Instituto Brasileiro de Informação em Ciência e Tecnologia (Ibict), vinculado ao Ministério da Ciência, Tecnologia e Inovação (MCTI), e financiado com recursos públicos.", "(2025) a concepção, estruturação, execução e fiscalização do projeto Rede Minerva, desenvolvido pelo Instituto Brasileiro de Informação em Ciência e Tecnologia (Ibict), vinculado ao MCTI, com financiamento superior a R$ 54 milhões.", "(2025) a Rede Minerva de combate à desinformação, coordenada pelo Instituto Brasileiro de Informação em Ciência e Tecnologia (Ibict)."]}, {"item_id": "R19", "tamanho": 2, "titulo_a": "repassados · respectivos · orcamento · valores · geral", "titulo_b": "Ambito orcamento / geral da uniao estado", "assuntos": ["(2024) políticas públicas e dos respectivos valores repassados no âmbito do Orçamento Geral da União para o Estado do Rio de Janeiro", "(2024) políticas públicas e dos respectivos valores repassados no âmbito do Orçamento Geral da União para o Estado do Rio de Janeiro"]}, {"item_id": "R20", "tamanho": 7, "titulo_a": "despendido · corrente · ser · atividades · orcamento", "titulo_b": "Despendido com as atividades / orcamento ser", "assuntos": ["(2023) orçamento a ser despendido com as atividades do Conselho Nacional de Educação vinculado à Pasta no corrente ano.", "(2023) orçamento a ser despendido com as atividades do Conselho Nacional dos Direitos das Mulheres – CNDM vinculado à Pasta no corrente ano.", "(2023) orçamento a ser despendido com as atividades dos Conselhos de Direitos vinculados à Pasta no corrente ano.", "(2023) orçamento a ser despendido com as atividades do Conselho Nacional de Promoção da Igualdade Racial vinculado à Pasta no corrente ano.", "(2023) orçamento a ser despendido com as atividades dos órgãos colegiados vinculados à Pasta no corrente ano."]}, {"item_id": "R21", "tamanho": 22, "titulo_a": "Programa wi fi brasil municipio / araguaia no estado", "titulo_b": "brasil · araguaia · programa · santa · sao", "assuntos": ["(2024) o Programa Wi-Fi Brasil para o município de Santana do Araguaia, no Estado do Pará.", "(2024) o Programa Wi-Fi Brasil para o município de São Geraldo do Araguaia, no Estado do Pará.", "(2024) o Programa Wi-Fi Brasil para o município de Brejo Grande do Araguaia, no Estado do Pará.", "(2024) o Programa Wi-Fi Brasil para o município de São João de Pirabas, no Estado do Pará.", "(2024) o Programa Wi-Fi Brasil para o município de Santa Maria das Barreiras, no Estado do Pará."]}, {"item_id": "R22", "tamanho": 2, "titulo_a": "chefia · vies · publicacoes · estatistica · geografia", "titulo_b": "Areas contas / cargos chefia no instituto brasileiro", "assuntos": ["(2026) a governança, os critérios de gestão de pessoas e as providências adotadas em relação às recentes mudanças em cargos de chefia no Instituto Brasileiro de Geografia e Estatística (IBGE), especialmente nas áreas de Contas Nacionais e de publicações oficiais, à luz de notícias de exonerações e denúncias de uso de publicações institucionais com possível viés político.", "(2026) auditorias, apurações, recomendações e demais ações de controle interno relacionadas às recentes mudanças em cargos de chefia no Instituto Brasileiro de Geografia e Estatística (IBGE), especialmente nas áreas de Contas Nacionais e de publicações oficiais, bem como ao tratamento dado às denúncias de uso de publicações institucionais com possível viés político e de eventual retaliação a servidores."]}, {"item_id": "R23", "tamanho": 5, "titulo_a": "cvm · mobiliarios · valores · comissao · sistemicos", "titulo_b": "Comissao valores mobiliarios cvm / riscos sistemicos", "assuntos": ["(2024) notícia que o Ministério da Verdade, através da Procuradoria Nacional da União de Defesa da Democracia (PNDD), enviou ofícios à Polícia Federal e à Comissão de Valores Mobiliários (CVM), para que sejam instaurados procedimentos policial e administrativo, respectivamente, para apuração de possíveis crimes contra o mercado de capitais.", "(2025) operações envolvendo Caixa Econômica Federal, Banco Master e Banco de Brasília (BRB), com foco em riscos sistêmicos, interferências na governança, uso de recursos públicos e impactos no mercado de capitais sob supervisão da Comissão de Valores Mobiliários (CVM).", "(2026) custos públicos, riscos sistêmicos, impactos concorrenciais, vulnerabilidades cibernéticas e conformidade jurídico-regulatória do projeto Drex – Real Digital, desenvolvido em cooperação com o Banco Central do Brasil.", "(2026) Requer ao TCU o encaminhamento de relatórios de auditorias, resultados de inspeções, de representações, de relatórios técnicos e demais documentos relacionados à atuação da Comissão de Valores Mobiliários – CVM em procedimentos envolvendo o caso Ambipar, o Banco Master S.A. e a atuação do então Diretor e Presidente Interino da CVM, Otto Lobo", "(2026) atuação do Ministério da Fazenda, por meio da Secretaria de Prêmios e Apostas, bem como da coordenação com a Comissão de Valores Mobiliários – CVM, no que se refere à oferta, acesso, fiscalização e eventual regulação de mercados de predição operados por plataformas digitais estrangeiras, tais como Polymarket, Kalshi e outras similares, acessíveis a usuários situados no Brasil."]}, {"item_id": "R24", "tamanho": 4, "titulo_a": "Especialistas no municipio / implementacao programa agora tem especialistas", "titulo_b": "agora · especialistas · tem · implementacao · breves", "assuntos": ["(2026) implementação do Programa “Agora Tem Especialistas” no Município de Concórdia do Pará, no Estado do Pará.", "(2026) implementação do Programa “Agora Tem Especialistas” no Município de Breves, no Estado do Pará.", "(2026) implementação do Programa “Agora Tem Especialistas” no Município de Rondon do Pará, no Estado do Pará.", "(2026) implementação do Programa “Agora Tem Especialistas” no Município de São Francisco do Pará, no Estado do Pará."]}, {"item_id": "R25", "tamanho": 2, "titulo_a": "terapeuticos · diagnosticos · radiofarmacos · nuclear · medicina", "titulo_b": "Diagnosticos terapeuticos / medicina nuclear no brasil", "assuntos": ["(2025) o fornecimento de radiofármacos diagnósticos e terapêuticos para medicina nuclear no Brasil.", "(2025) fornecimento e abastecimento, de radiofármacos diagnósticos e terapêuticos para medicina nuclear no Brasil."]}, {"item_id": "R26", "tamanho": 34, "titulo_a": "distribuicao · rede · energia · amazonas · municipio", "titulo_b": "Distribuicao energia municipio / rede distribuicao", "assuntos": ["(2025) rede de distribuição de energia do Município de Anori, no Estado do Amazonas.", "(2025) rede de distribuição de energia do Município de Ipixuna, no Estado do Amazonas.", "(2025) rede de distribuição de energia do Município de Manaus, no Estado do Amazonas.", "(2025) rede de distribuição de energia do Município de Tefé, no Estado do Amazonas.", "(2025) rede de distribuição de energia do Município de Urucurituba, no Estado do Amazonas."]}, {"item_id": "R27", "tamanho": 2, "titulo_a": "Gerador municipio / operacional tecnica parque gerador", "titulo_b": "gerador · parque · operacional · tecnica · situacao", "assuntos": ["(2025) situação operacional e técnica do parque gerador do Município de Fonte Boa, no Estado do Amazonas.", "(2025) situação operacional e técnica do parque gerador do Município de Juruá, no Estado do Amazonas."]}, {"item_id": "R28", "tamanho": 2, "titulo_a": "reside · quantitativo · indigena · populacao · ano", "titulo_b": "Ano 2024 da populacao / populacao indigena que reside", "assuntos": ["(2024) quantitativo no ano de 2024, da população indígena que reside no município de Humaitá.", "(2024) quantitativo no ano de 2024, da população indígena que reside no município de Ipixuna."]}, {"item_id": "R29", "tamanho": 47, "titulo_a": "Primeira dama / nadine heredia", "titulo_b": "dama · primeira · heredia · nadine · aerea", "assuntos": ["(2025) a concessão de asilo à ex-primeira-dama do Peru Nadine Heredia.", "(2025) a concessão de asilo diplomático à Nadine Heredia esposa do ex-presidente peruano Ollanta Humala.", "(2025) asilo político concedido à ex-primeira dama do Peru, Nadine Heredia.", "(2025) decretação de sigilo sobre os custos operacionais dos voos realizados pelo governo Lula para trazer a ex-primeira-dama do Peru ao Brasil.", "(2025) lista de passageiros de voo realizado pela Força Aérea Brasileira."]}, {"item_id": "R30", "tamanho": 5, "titulo_a": "trabalhadoras · equidade · raca · genero · valorizacao", "titulo_b": "Portaria gm ms / equidade genero raca", "assuntos": ["(2023) instituição do Programa Nacional de Equidade de Gênero, Raça e Valorização das Trabalhadoras no Sistema Único de Saúde - SUS.", "(2023) publicação da Portaria GM/MS n° 230, de 07/03/2023, por meio da qual foi instituído o “Programa Nacional de Equidade de Gênero, Raça e Valorização das Trabalhadoras no Sistema Único de Saúde – SUS.", "(2023) Requer informações adicionais à Ministra da Saúde acerca PORTARIA GM/MS Nº 230, DE 7 DE MARÇO DE 2023, que institui o Programa Nacional de Equidade de Gênero, Raça e Valorização das Trabalhadoras no Sistema Único de Saúde - SUS.", "(2023) Programa Nacional de Redução das Filas de Cirurgias Eletivas, instituído pela Portaria GM/MS nº 90, de 3 de fevereiro de 2023, no âmbito do Sistema Único de Saúde (SUS).", "(2026) critérios de seleção e da comprovação de representatividade das entidades integrantes do Comitê Técnico Nacional de Saúde LGBTIA+, instituído pela Portaria GM/MS nº 10.719/2026."]}, {"item_id": "R31", "tamanho": 5, "titulo_a": "Alimentar no mais / adotadas combater inseguranca", "titulo_b": "precisamente · inseguranca · alimentar · combater · assim", "assuntos": ["(2024) medidas adotadas para combater a insegurança alimentar no Amazonas, mais precisamente em Parintins, assim como outras providências.", "(2024) medidas adotadas para combater a insegurança alimentar no Amazonas, mais precisamente em Autazes, assim como outras providências.", "(2024) medidas adotadas para combater a insegurança alimentar no Amazonas, mais precisamente em Guajará, assim como outras providências.", "(2024) medidas adotadas para combater a insegurança alimentar no Amazonas, mais precisamente em Itapiranga, assim como outras providências.", "(2024) medidas adotadas para combater a insegurança alimentar no Amazonas, mais precisamente em Manicoré, assim como outras providências."]}, {"item_id": "R32", "tamanho": 4, "titulo_a": "desenvolvidos · investimento · projetos · fundo · amazonia", "titulo_b": "Desenvolvidos fundo amazonia municipio / investimento projetos desenvolvidos", "assuntos": ["(2023) o valor de investimento e projetos desenvolvidos do Fundo Amazônia para o município de Anajás, no Estado do Pará.", "(2023) o valor de investimento e projetos desenvolvidos do Fundo Amazônia para o município de Bagre, no Estado do Pará.", "(2023) o valor de investimento e projetos desenvolvidos do Fundo Amazônia para o município de Bonito, no Estado do Pará.", "(2023) o valor de investimento e projetos desenvolvidos do Fundo Amazônia para o município de Bragança, no Estado do Pará."]}, {"item_id": "R33", "tamanho": 5, "titulo_a": "Caderneta da crianca / espectro autismo", "titulo_b": "caderneta · chat · crianca · tea · instrumento", "assuntos": ["(2024) alterações efetuadas na Caderneta da Criança, em sua mais recente edição, mormente no que tange às Diretrizes de Atenção à Reabilitação da Pessoa com Transtornos do Espectro do Autismo (TEA) e a remoção do questionário (checklist) do protocolo M-CHAT-R/F do instrumento.", "(2024) exclusão do “Checklist Modificado para Autismo em Crianças Pequenas: versão revisada e consulta de seguimento (M-CHAT-R/F)” da Caderneta da Criança – Passaporte da Cidadania, publicação produzida pela pasta.", "(2024) exclusão do instrumento de rastreio precoce do Transtorno do Espectro Autista – TEA, na nova edição da Caderneta da Criança, em descumprimento à Lei n° 13.438/2017.", "(2024) a recente remoção do instrumento M-CHAT-R/F da 6ª edição da Caderneta de Vacinas das crianças, uma ferramenta essencial para a triagem do Transtorno do Espectro do Autismo (TEA).", "(2024) supressão do Protocolo de Rastreamento para avaliação precoce de possíveis sintomas do Transtorno do Espectro Autista (TEA), conhecido como M-CHAT-R/F, da 6ª Edição da Caderneta da Criança."]}, {"item_id": "R34", "tamanho": 21, "titulo_a": "Organizacoes terroristas / faccoes criminosas", "titulo_b": "terroristas · criminosas · organizacoes · faccoes · classificacao", "assuntos": ["(2026) a posição do Governo Federal sobre a possível classificação de facções criminosas brasileiras como organizações terroristas por parte do governo dos Estados Unidos, bem como sobre as medidas adotadas pelo Brasil no enfrentamento dessas organizações.", "(2026) eventual atuação do Governo Federal para impedir que os Estados Unidos classifiquem as facções criminosas Primeiro Comando da Capital (PCC) e Comando Vermelho (CV) como organizações terroristas.", "(2026) posição do Governo Federal quanto à cooperação internacional no combate ao crime organizado transnacional, especialmente em relação à classificação de facções criminosas brasileiras como organizações terroristas.", "(2026) a posição do governo brasileiro contrária à classificação de facções criminosas como organizações terroristas e seus impactos na cooperação internacional de segurança.", "(2026) Requer informações ao Senhor Mauro Vieira, Ministro de Estado das Relações Exteriores, acercada afirmação de que a classificação, pelo governo norte-americano, das organizações criminosas PCC e Comando Vermelho como organizações terroristas transnacionais autorizaria operações militares dos EUA em território brasileiro."]}, {"item_id": "R35", "tamanho": 2, "titulo_a": "Distribuicao energia municipio / rede distribuicao", "titulo_b": "distribuicao · rede · energia · norte · olinda", "assuntos": ["(2025) rede de distribuição de energia do Município de Atalaia do Norte, no Estado do Amazonas.", "(2025) rede de distribuição de energia do Município de Nova Olinda do Norte, no Estado do Amazonas."]}, {"item_id": "R36", "tamanho": 7, "titulo_a": "cgu · controladoria · geral · apontadas · demonstracoes", "titulo_b": "Controladoria geral da uniao cgu / apontadas pela controladoria", "assuntos": ["(2025) distorções contábeis e irregularidades fiscais apontadas pela Controladoria-Geral da União (CGU) nas demonstrações financeiras do Ministério da Educação referentes ao exercício de 2024.", "(2024) informação no qual a Controladoria-Geral da União (CGU) apontou rombo de R$ 44,2 bilhões nas contas do Ministério da Saúde referentes a 2023.", "(2025) a recente auditoria da CGU, que apontou distorção de R$ 44 bilhões no Ministério da Saúde.", "(2026) falhas apontadas pela Controladoria-Geral da União (CGU) no pregão eletrônico nº 90105/2024, destinado à aquisição de Unidades Odontológicas Móveis, no valor de R$ 227,9 milhões.", "(2026) falhas e fragilidades apontadas pela Controladoria-Geral da União (CGU) no pregão eletrônico nº 90105/2024, que resultou na contratação de 600 Unidades Odontológicas Móveis (UOMs) no valor total de R$ 227,9 milhões junto à empresa IVG Brasil Ltda."]}, {"item_id": "R37", "tamanho": 2, "titulo_a": "overclean · indiciamento · dnocs · autarquia · departamento", "titulo_b": "Indiciamento pessoas / operacao overclean", "assuntos": ["(2026) as medidas de supervisão, controle e responsabilização adotadas em relação ao Departamento Nacional de Obras Contra as Secas (DNOCS), diante do recente indiciamento de pessoas, entre elas ex-dirigentes da Autarquia, no âmbito da Operação Overclean deflagrada pela Polícia Federal, e das fragilidades de controles internos identificadas.", "(2026) providências administrativas, financeiras, correicionais e de controle adotadas pelo Ministério e pelo Departamento Nacional de Obras Contra as Secas — DNOCS após a deflagração da Operação Overclean, especialmente diante do indiciamento de pessoas ligadas à Autarquia e das deficiências apontadas em documentos de auditoria interna."]}, {"item_id": "R38", "tamanho": 5, "titulo_a": "Sol fuel distribuidora / rede sol", "titulo_b": "fuel · sol · distribuidora · contratos · organizado", "assuntos": ["(2025) contratos firmados pelo governo federal com a empresa Rede Sol Fuel Distribuidora S.A., investigada por supostos vínculos com o crime organizado no âmbito da Operação Carbono Oculto.", "(2025) contratos de fornecimento de combustível para veículos e residências oficiais da Presidência da República, firmados com a Rede Sol Fuel Distribuidora.", "(2025) contratos firmados com a empresa Rede Sol Fuel Distribuidora, investigada na Operação Carbono Oculto por suposta ligação com o crime organizado (PCC).", "(2025) as medidas adotadas pela pasta a respeito das suspeitas de vínculo da empresa Rede Sol Fuel Distribuidora com o crime organizado, em especial com o PCC, e seus contratos com a Administração Pública Federal.", "(2025) contratos firmados com a empresa Rede Sol Fuel Distribuidora, especialmente no fornecimento de querosene de aviação, diante das suspeitas de vínculo da empresa com o crime organizado."]}, {"item_id": "R39", "tamanho": 5, "titulo_a": "Biotecnologia em saude cibs / complexo industrial biotecnologia", "titulo_b": "fiocruz · biotecnologia · cibs · cruz · figueira", "assuntos": ["(2025) os recursos públicos aplicados, os contratos firmados, o cronograma de execução e os motivos dos atrasos e paralisações nas obras do Complexo Industrial de Biotecnologia em Saúde (CIBS), localizado em Santa Cruz, no Rio de Janeiro.", "(2025) a aplicação de recursos públicos, a execução orçamentária, os contratos celebrados, as obras em andamento, o cronograma físico-financeiro e as metas operacionais referentes aos Hospitais e Institutos Federais localizados no Estado do Rio de Janeiro.", "(2025) o andamento, gastos e futuro do Complexo Industrial de Biotecnologia em Saúde (CIBS/NCPFI) da Fundação Oswaldo Cruz (Fiocruz) em Santa Cruz, Rio de Janeiro, tendo em vista denúncias veiculadas.", "(2026) os fatos noticiados envolvendo o armazenamento de restos mortais fetais nas dependências do Instituto Nacional de Saúde da Mulher, da Criança e do Adolescente Fernandes Figueira (IFF/Fiocruz/MS).", "(2026) graves irregularidades encontradas no armazenamento de fetos humanos no Instituto Nacional de Saúde da Mulher, da Criança e do Adolescente Fernandes Figueira (IFF), unidade da Fundação Oswaldo Cruz (Fiocruz) no Rio de Janeiro."]}, {"item_id": "R40", "tamanho": 12, "titulo_a": "Pessoas com deficiencia / deficiencia empregadas", "titulo_b": "empregadas · deficiencia · pessoas · quantidade · unilaterais", "assuntos": ["(2024) os cancelamentos unilaterais de planos de saúde de pessoas com deficiência.", "(2024) cancelamentos unilaterais de plano de saúde para idosos e pessoas com deficiência.", "(2024) a quantidade de pessoas com deficiência empregadas nas principais operadoras de planos de saúde.", "(2025) a quantidade de pessoas com deficiência empregadas nas maiores redes de hospitais no país.", "(2025) a quantidade de pessoas com deficiência empregadas nas maiores montadoras de veículos do país."]}]}</script>
+  <script>
+    (() => {
+      const STORAGE_KEY = "s3_rotulagem_40_v1";
+      const PREFIXO_ARQ = "resp_04_rotulagem_40";
+      const PAYLOAD = JSON.parse(document.getElementById('dados-formulario').textContent);
+
+      const elAval = document.getElementById('input-avaliador');
+      const elArea = document.getElementById('area-item');
+      const elProg = document.getElementById('barra-progresso');
+      const elCont = document.getElementById('contador-progresso');
+      const elIdx = document.getElementById('indice-atual');
+      const elStatus = document.getElementById('status-msg');
+      const elImportFile = document.getElementById('input-importar-arquivo');
+
+      let estado = { avaliador: '', respostas: {}, indice: 0 };
+      try {
+        const salvo = localStorage.getItem(STORAGE_KEY);
+        if (salvo) estado = Object.assign(estado, JSON.parse(salvo));
+      } catch (_) {}
+      elAval.value = estado.avaliador || '';
+
+      function salvar(msg) {
+        estado.avaliador = elAval.value.trim();
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(estado)); } catch (_) {}
+        atualizarProgresso();
+        if (msg) { elStatus.textContent = msg; }
+      }
+
+      function el(tag, attrs, text) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) {
+            if (k === 'className') node.className = v;
+            else node.setAttribute(k, v);
+          }
+        }
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      
+      function itemCompleto(it) {
+        const r = estado.respostas[it.item_id];
+        return Boolean(r && r.preferencia && r.fid_a && r.leg_a && r.fid_b && r.leg_b);
+      }
+      function atualizarProgresso() {
+        const done = PAYLOAD.itens.filter(itemCompleto).length;
+        elProg.max = PAYLOAD.itens.length;
+        elProg.value = done;
+        elCont.textContent = `${done} / ${PAYLOAD.itens.length} respondidos`;
+      }
+      function setCampo(itemId, campo, valor) {
+        if (!estado.respostas[itemId]) estado.respostas[itemId] = {};
+        estado.respostas[itemId][campo] = valor;
+        salvar(`Salvo ${itemId}`);
+      }
+      function criarEscala15(itemId, campo, legenda, valorAtual) {
+        const fs = el('fieldset');
+        fs.appendChild(el('legend', null, legenda));
+        const row = el('div', { className: 'radio-row' });
+        for (let v = 1; v <= 5; v++) {
+          const rid = `${itemId}-${campo}-${v}`;
+          const lbl = el('label', { className: 'radio-opt', for: rid });
+          const inp = el('input', { type: 'radio', id: rid, name: `${itemId}-${campo}`, value: String(v) });
+          if (valorAtual === v) inp.checked = true;
+          inp.addEventListener('change', () => setCampo(itemId, campo, v));
+          lbl.appendChild(inp);
+          lbl.appendChild(document.createTextNode(String(v)));
+          row.appendChild(lbl);
+        }
+        fs.appendChild(row);
+        return fs;
+      }
+      function renderizar() {
+        const it = PAYLOAD.itens[estado.indice];
+        elIdx.textContent = `Cluster ${estado.indice + 1} de ${PAYLOAD.itens.length} (${it.item_id})`;
+        elArea.textContent = '';
+        const r = estado.respostas[it.item_id] || {};
+
+        const card = el('section', { className: 'card' });
+        card.appendChild(el('h2', null, `Cluster ${it.item_id} (${it.tamanho} RICs · amostra de ${it.assuntos.length} assuntos)`));
+        const ul = el('ul', { className: 'list-ementas' });
+        for (const txt of it.assuntos) ul.appendChild(el('li', null, txt));
+        card.appendChild(ul);
+
+        const grid = el('div', { className: 'ab-grid' });
+        const boxA = el('div', { className: 'doc-box' });
+        boxA.appendChild(el('span', { className: 'doc-tag' }, 'Título A'));
+        boxA.appendChild(el('p', { className: 'ab-title' }, it.titulo_a));
+        boxA.appendChild(criarEscala15(it.item_id, 'fid_a', 'Fidelidade A (1–5)', r.fid_a));
+        boxA.appendChild(criarEscala15(it.item_id, 'leg_a', 'Legibilidade A (1–5)', r.leg_a));
+        grid.appendChild(boxA);
+
+        const boxB = el('div', { className: 'doc-box' });
+        boxB.appendChild(el('span', { className: 'doc-tag' }, 'Título B'));
+        boxB.appendChild(el('p', { className: 'ab-title' }, it.titulo_b));
+        boxB.appendChild(criarEscala15(it.item_id, 'fid_b', 'Fidelidade B (1–5)', r.fid_b));
+        boxB.appendChild(criarEscala15(it.item_id, 'leg_b', 'Legibilidade B (1–5)', r.leg_b));
+        grid.appendChild(boxB);
+        card.appendChild(grid);
+
+        const fsPref = el('fieldset');
+        fsPref.appendChild(el('legend', null, 'Preferência global'));
+        const rowP = el('div', { className: 'radio-row' });
+        for (const [val, txt] of [['A', 'Título A melhor'], ['empate', 'Empate'], ['B', 'Título B melhor']]) {
+          const rid = `${it.item_id}-pref-${val}`;
+          const lbl = el('label', { className: 'radio-opt', for: rid });
+          const inp = el('input', { type: 'radio', id: rid, name: `${it.item_id}-pref`, value: val });
+          if (r.preferencia === val) inp.checked = true;
+          inp.addEventListener('change', () => setCampo(it.item_id, 'preferencia', val));
+          lbl.appendChild(inp);
+          lbl.appendChild(document.createTextNode(txt));
+          rowP.appendChild(lbl);
+        }
+        fsPref.appendChild(rowP);
+        card.appendChild(fsPref);
+        elArea.appendChild(card);
+      }
+      document.addEventListener('keydown', (e) => {
+        if (document.activeElement === elAval || e.isComposing) return;
+        if (e.key === 'ArrowRight' && estado.indice < PAYLOAD.itens.length - 1) {
+          estado.indice++; salvar(); renderizar();
+        } else if (e.key === 'ArrowLeft' && estado.indice > 0) {
+          estado.indice--; salvar(); renderizar();
+        }
+      });
+    
+
+      elAval.addEventListener('input', () => salvar('Avaliador salvo.'));
+      document.getElementById('btn-anterior').addEventListener('click', () => {
+        if (estado.indice > 0) { estado.indice--; salvar(); renderizar(); }
+      });
+      document.getElementById('btn-proximo').addEventListener('click', () => {
+        if (estado.indice < PAYLOAD.itens.length - 1) { estado.indice++; salvar(); renderizar(); }
+      });
+      document.getElementById('btn-proximo-pendente').addEventListener('click', () => {
+        const prox = PAYLOAD.itens.findIndex((it) => !itemCompleto(it));
+        if (prox >= 0) { estado.indice = prox; salvar(); renderizar(); }
+        else { elStatus.textContent = 'Todos os itens já foram preenchidos!'; }
+      });
+      document.getElementById('btn-exportar').addEventListener('click', () => {
+        const aval = (elAval.value.trim() || 'sem_nome').replace(/[^a-zA-Z0-9_-]/g, '_');
+        const out = {
+          tarefa: PAYLOAD.tarefa,
+          seed: PAYLOAD.seed,
+          avaliador: elAval.value.trim() || 'sem_nome',
+          exportado_em_utc: new Date().toISOString(),
+          total_itens: PAYLOAD.itens.length,
+          respondidos: PAYLOAD.itens.filter(itemCompleto).length,
+          respostas: estado.respostas,
+        };
+        const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${PREFIXO_ARQ}_${aval}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        salvar(`Exportado ${a.download} (${out.respondidos}/${out.total_itens}).`);
+      });
+      document.getElementById('btn-importar').addEventListener('click', () => elImportFile.click());
+      elImportFile.addEventListener('change', (ev) => {
+        const arq = ev.target.files[0];
+        if (!arq) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imp = JSON.parse(reader.result);
+            if (imp.respostas) estado.respostas = imp.respostas;
+            if (imp.avaliador) { estado.avaliador = imp.avaliador; elAval.value = imp.avaliador; }
+            salvar('Backup importado com sucesso.');
+            renderizar();
+          } catch (_) { elStatus.textContent = 'Erro ao ler JSON importado.'; }
+        };
+        reader.readAsText(arq);
+      });
+
+      atualizarProgresso();
+      renderizar();
+    })();
+  </script>
+</body>
+</html>

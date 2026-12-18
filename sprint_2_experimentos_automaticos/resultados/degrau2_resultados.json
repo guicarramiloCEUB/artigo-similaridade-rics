@@ -1,0 +1,292 @@
+{
+  "gerado_em_utc": "2026-12-17T23:10:24.800858+00:00",
+  "n_snapshot": 20166,
+  "seed": 19372,
+  "anisotropia_completa": {
+    "n_pares": 10000,
+    "S0_mBERT_ementa": {
+      "n": 10000,
+      "media": 0.8,
+      "desvio_padrao": 0.0574,
+      "p25": 0.7668,
+      "p50_mediana": 0.7993,
+      "p75": 0.8312,
+      "iqr": 0.0644,
+      "p90": 0.86,
+      "p95": 0.889,
+      "p99": 0.9838
+    },
+    "S0_Legal_ementa_v0": {
+      "n": 10000,
+      "media": 0.838,
+      "desvio_padrao": 0.0605,
+      "p25": 0.8076,
+      "p50_mediana": 0.8431,
+      "p75": 0.8737,
+      "iqr": 0.066,
+      "p90": 0.8994,
+      "p95": 0.9206,
+      "p99": 0.9885
+    },
+    "S2_Legal_assunto_v2": {
+      "n": 10000,
+      "media": 0.7621,
+      "desvio_padrao": 0.095,
+      "p25": 0.7084,
+      "p50_mediana": 0.7709,
+      "p75": 0.823,
+      "iqr": 0.1146,
+      "p90": 0.8663,
+      "p95": 0.9032,
+      "p99": 0.9801
+    },
+    "delta_media_v2_menos_v0": -0.0759,
+    "delta_media_v2_menos_mbert": -0.0378,
+    "wilcoxon_v0_vs_v2": {
+      "estatistica": 236217.5,
+      "p_valor": 0.0
+    },
+    "wilcoxon_mbert_vs_v2": {
+      "estatistica": 13483514.0,
+      "p_valor": 0.0
+    }
+  },
+  "caso_diagnostico_6sistemas": {
+    "id_consulta": 17252,
+    "tabela_6_sistemas": [
+      {
+        "id": 17334,
+        "categoria": "VP — Série idêntica (outro órgão)",
+        "cos_mbert": 0.9641,
+        "rank_mbert": 2,
+        "cos_v0_legal": 0.9785,
+        "rank_v0_legal": 1,
+        "bm25_norm": 1.0,
+        "score_v1": 0.9871,
+        "rank_v1": 1,
+        "cos_v2_assunto": 1.0,
+        "rank_v2_denso": 5,
+        "score_v2_lin": 1.0,
+        "rank_v2_lin": 1,
+        "score_v2_rrf": 0.03178,
+        "rank_v2_rrf": 2
+      },
+      {
+        "id": 17254,
+        "categoria": "VP — Série idêntica (outro órgão)",
+        "cos_mbert": 0.9606,
+        "rank_mbert": 4,
+        "cos_v0_legal": 0.9623,
+        "rank_v0_legal": 6,
+        "bm25_norm": 0.9678,
+        "score_v1": 0.9645,
+        "rank_v1": 2,
+        "cos_v2_assunto": 1.0,
+        "rank_v2_denso": 2,
+        "score_v2_lin": 0.9871,
+        "rank_v2_lin": 2,
+        "score_v2_rrf": 0.03226,
+        "rank_v2_rrf": 1
+      },
+      {
+        "id": 17330,
+        "categoria": "VP — Série idêntica (outro órgão)",
+        "cos_mbert": 0.9604,
+        "rank_mbert": 5,
+        "cos_v0_legal": 0.9696,
+        "rank_v0_legal": 2,
+        "bm25_norm": 0.9376,
+        "score_v1": 0.9568,
+        "rank_v1": 3,
+        "cos_v2_assunto": 1.0,
+        "rank_v2_denso": 4,
+        "score_v2_lin": 0.975,
+        "rank_v2_lin": 3,
+        "score_v2_rrf": 0.0315,
+        "rank_v2_rrf": 4
+      },
+      {
+        "id": 17339,
+        "categoria": "VP — Série idêntica (outro órgão)",
+        "cos_mbert": 0.956,
+        "rank_mbert": 6,
+        "cos_v0_legal": 0.968,
+        "rank_v0_legal": 4,
+        "bm25_norm": 0.9376,
+        "score_v1": 0.9559,
+        "rank_v1": 4,
+        "cos_v2_assunto": 1.0,
+        "rank_v2_denso": 6,
+        "score_v2_lin": 0.975,
+        "rank_v2_lin": 4,
+        "score_v2_rrf": 0.03078,
+        "rank_v2_rrf": 6
+      },
+      {
+        "id": 17255,
+        "categoria": "VP — Série idêntica (outro órgão)",
+        "cos_mbert": 0.9609,
+        "rank_mbert": 3,
+        "cos_v0_legal": 0.9682,
+        "rank_v0_legal": 3,
+        "bm25_norm": 0.9093,
+        "score_v1": 0.9446,
+        "rank_v1": 5,
+        "cos_v2_assunto": 1.0,
+        "rank_v2_denso": 3,
+        "score_v2_lin": 0.9637,
+        "rank_v2_lin": 5,
+        "score_v2_rrf": 0.03126,
+        "rank_v2_rrf": 5
+      },
+      {
+        "id": 13257,
+        "categoria": "VP — Viagem Janja a Roma (mesmo min.)",
+        "cos_mbert": 0.8727,
+        "rank_mbert": 678,
+        "cos_v0_legal": 0.92,
+        "rank_v0_legal": 133,
+        "bm25_norm": 0.6062,
+        "score_v1": 0.7945,
+        "rank_v1": 9,
+        "cos_v2_assunto": 0.8454,
+        "rank_v2_denso": 3290,
+        "score_v2_lin": 0.7497,
+        "rank_v2_lin": 10,
+        "score_v2_rrf": 0.01449,
+        "rank_v2_rrf": 13
+      },
+      {
+        "id": 6494,
+        "categoria": "VP — Convite Primeira-Dama Roma (mesmo min.)",
+        "cos_mbert": 0.9107,
+        "rank_mbert": 16,
+        "cos_v0_legal": 0.9389,
+        "rank_v0_legal": 9,
+        "bm25_norm": 0.4972,
+        "score_v1": 0.7622,
+        "rank_v1": 11,
+        "cos_v2_assunto": 0.8881,
+        "rank_v2_denso": 45,
+        "score_v2_lin": 0.7317,
+        "rank_v2_lin": 17,
+        "score_v2_rrf": 0.01333,
+        "rank_v2_rrf": 22
+      },
+      {
+        "id": 5613,
+        "categoria": "FP — Projeto Cozinha Solidária (mesmo min.)",
+        "cos_mbert": 0.9121,
+        "rank_mbert": 13,
+        "cos_v0_legal": 0.9381,
+        "rank_v0_legal": 10,
+        "bm25_norm": 0.4203,
+        "score_v1": 0.731,
+        "rank_v1": 26,
+        "cos_v2_assunto": 0.7584,
+        "rank_v2_denso": 13744,
+        "score_v2_lin": 0.6232,
+        "rank_v2_lin": 112,
+        "score_v2_rrf": 0.0,
+        "rank_v2_rrf": null
+      },
+      {
+        "id": 14105,
+        "categoria": "FP — Programa Cozinha Solidária (mesmo min.)",
+        "cos_mbert": 0.8885,
+        "rank_mbert": 160,
+        "cos_v0_legal": 0.9162,
+        "rank_v0_legal": 211,
+        "bm25_norm": 0.4394,
+        "score_v1": 0.7255,
+        "rank_v1": 44,
+        "cos_v2_assunto": 0.7086,
+        "rank_v2_denso": 17145,
+        "score_v2_lin": 0.6009,
+        "rank_v2_lin": 144,
+        "score_v2_rrf": 0.0,
+        "rank_v2_rrf": null
+      },
+      {
+        "id": 5514,
+        "categoria": "FP — Execução Cozinha Solidária (mesmo min.)",
+        "cos_mbert": 0.9082,
+        "rank_mbert": 20,
+        "cos_v0_legal": 0.9135,
+        "rank_v0_legal": 283,
+        "bm25_norm": 0.3582,
+        "score_v1": 0.6914,
+        "rank_v1": 117,
+        "cos_v2_assunto": 0.71,
+        "rank_v2_denso": 17038,
+        "score_v2_lin": 0.5693,
+        "rank_v2_lin": 294,
+        "score_v2_rrf": 0.0,
+        "rank_v2_rrf": null
+      }
+    ],
+    "separabilidade": {
+      "S0_mBERT": {
+        "media_vp_janja": 0.8863,
+        "media_fp_janja_cozinha": 0.8735,
+        "margem_vp_menos_fp": 0.0129
+      },
+      "S0_Legal_v0": {
+        "media_vp_janja": 0.9309,
+        "media_fp_janja_cozinha": 0.9102,
+        "margem_vp_menos_fp": 0.0207
+      },
+      "S2_Assunto_v2": {
+        "media_vp_janja": 0.8687,
+        "media_fp_janja_cozinha": 0.7265,
+        "margem_vp_menos_fp": 0.1422
+      },
+      "fator_ganho_v2_sobre_v0": 6.87,
+      "fator_ganho_v2_sobre_mbert": 11.02
+    }
+  },
+  "trec30_6sistemas": {
+    "n_consultas": 30,
+    "n_consultas_com_siorg": 29,
+    "top_k_pool_por_sistema": 5,
+    "total_pares_unicos_no_pool": 438,
+    "media_candidatos_unicos_por_consulta": 14.6,
+    "concentracao_mesmo_ministerio_at10": {
+      "S0_mBERT": 0.6724,
+      "S0_Legal_v0": 0.6517,
+      "S1_Hibrido_v1": 0.8034,
+      "S2_Assunto_Denso": 0.5,
+      "S2_Assunto_Lin": 0.7759,
+      "S2_Assunto_RRF": 0.6552
+    },
+    "wilcoxon_concentracao": {
+      "v0_vs_v2_denso": {
+        "estatistica": 4.0,
+        "p_valor": 0.001402487688844008
+      },
+      "v1_vs_v2_lin": {
+        "estatistica": 6.0,
+        "p_valor": 0.09048792993126759
+      },
+      "v1_vs_v2_rrf": {
+        "estatistica": 12.0,
+        "p_valor": 0.002164710679838736
+      },
+      "v2_denso_vs_v2_rrf": {
+        "estatistica": 1.5,
+        "p_valor": 0.0005698993575828172
+      }
+    }
+  },
+  "exp5c_recall_hnsw": {
+    "n_consultas": 100,
+    "k": 20,
+    "recall_medio": 0.9735,
+    "recall_mediano": 1.0,
+    "recall_p05": 0.85,
+    "recall_minimo": 0.55,
+    "consultas_recall_100_pct": 78,
+    "latencia_hnsw_p50_ms": 8.55,
+    "latencia_hnsw_p95_ms": 41.28
+  }
+}

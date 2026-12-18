@@ -1,0 +1,11 @@
+# Ambiente virtual e caches Python
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+
+# Credenciais locais (nunca versionar)
+.env
+
+# Opcional: descomente a linha abaixo se preferir manter os .npy fora do Git (via Drive/LFS)
+# sprint_1_snapshot_e_baselines/dados/emb_*.npy

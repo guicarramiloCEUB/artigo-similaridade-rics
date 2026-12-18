@@ -1,0 +1,5089 @@
+{
+  "gerado_em_utc": "2026-12-17T23:41:46.649732+00:00",
+  "seed": 19372,
+  "aviso": "NÃO ABRIR antes de ambos os avaliadores exportarem seus arquivos JSON!",
+  "exp1b_trec_pooling": {
+    "T0001": {
+      "query_id": 18059,
+      "cand_id": 7411,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0002": {
+      "query_id": 18059,
+      "cand_id": 10517,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0003": {
+      "query_id": 18059,
+      "cand_id": 7114,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0004": {
+      "query_id": 18059,
+      "cand_id": 6640,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0005": {
+      "query_id": 18059,
+      "cand_id": 16298,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0006": {
+      "query_id": 18059,
+      "cand_id": 14481,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0007": {
+      "query_id": 18059,
+      "cand_id": 9036,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0008": {
+      "query_id": 18059,
+      "cand_id": 20528,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0009": {
+      "query_id": 18059,
+      "cand_id": 20495,
+      "sistemas_origem": [
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0010": {
+      "query_id": 18059,
+      "cand_id": 6632,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0011": {
+      "query_id": 18059,
+      "cand_id": 9125,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0012": {
+      "query_id": 18059,
+      "cand_id": 14030,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0013": {
+      "query_id": 18059,
+      "cand_id": 17124,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0014": {
+      "query_id": 18059,
+      "cand_id": 17615,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0015": {
+      "query_id": 18059,
+      "cand_id": 11473,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0016": {
+      "query_id": 18059,
+      "cand_id": 6796,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0017": {
+      "query_id": 8088,
+      "cand_id": 14240,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0018": {
+      "query_id": 8088,
+      "cand_id": 12552,
+      "sistemas_origem": [
+        "S1_Hibrido_v1"
+      ]
+    },
+    "T0019": {
+      "query_id": 8088,
+      "cand_id": 13296,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0020": {
+      "query_id": 8088,
+      "cand_id": 1851,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0021": {
+      "query_id": 8088,
+      "cand_id": 13859,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0022": {
+      "query_id": 8088,
+      "cand_id": 20497,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0023": {
+      "query_id": 8088,
+      "cand_id": 13519,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0024": {
+      "query_id": 8088,
+      "cand_id": 19771,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0025": {
+      "query_id": 8088,
+      "cand_id": 13545,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0026": {
+      "query_id": 8088,
+      "cand_id": 2613,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0027": {
+      "query_id": 8088,
+      "cand_id": 2107,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0028": {
+      "query_id": 8088,
+      "cand_id": 12588,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0029": {
+      "query_id": 8088,
+      "cand_id": 10597,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0030": {
+      "query_id": 8088,
+      "cand_id": 18621,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0031": {
+      "query_id": 11470,
+      "cand_id": 14441,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0032": {
+      "query_id": 11470,
+      "cand_id": 20121,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0033": {
+      "query_id": 11470,
+      "cand_id": 14442,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0034": {
+      "query_id": 11470,
+      "cand_id": 11475,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0035": {
+      "query_id": 11470,
+      "cand_id": 11473,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0036": {
+      "query_id": 11470,
+      "cand_id": 11474,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0037": {
+      "query_id": 13720,
+      "cand_id": 6122,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0038": {
+      "query_id": 13720,
+      "cand_id": 6083,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1"
+      ]
+    },
+    "T0039": {
+      "query_id": 13720,
+      "cand_id": 6077,
+      "sistemas_origem": [
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0040": {
+      "query_id": 13720,
+      "cand_id": 6085,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0041": {
+      "query_id": 13720,
+      "cand_id": 6061,
+      "sistemas_origem": [
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0042": {
+      "query_id": 13720,
+      "cand_id": 13628,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0043": {
+      "query_id": 13720,
+      "cand_id": 6075,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0044": {
+      "query_id": 13720,
+      "cand_id": 13555,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0045": {
+      "query_id": 13720,
+      "cand_id": 6064,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0046": {
+      "query_id": 13720,
+      "cand_id": 6086,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0047": {
+      "query_id": 13720,
+      "cand_id": 6062,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0048": {
+      "query_id": 13720,
+      "cand_id": 13721,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0049": {
+      "query_id": 13720,
+      "cand_id": 13711,
+      "sistemas_origem": [
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0050": {
+      "query_id": 13720,
+      "cand_id": 6088,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0051": {
+      "query_id": 13720,
+      "cand_id": 13382,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0052": {
+      "query_id": 15456,
+      "cand_id": 15737,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0053": {
+      "query_id": 15456,
+      "cand_id": 15454,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0054": {
+      "query_id": 15456,
+      "cand_id": 15451,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0055": {
+      "query_id": 15456,
+      "cand_id": 15527,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0056": {
+      "query_id": 15456,
+      "cand_id": 15157,
+      "sistemas_origem": [
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0057": {
+      "query_id": 15456,
+      "cand_id": 15305,
+      "sistemas_origem": [
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0058": {
+      "query_id": 15456,
+      "cand_id": 15355,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0059": {
+      "query_id": 15456,
+      "cand_id": 15104,
+      "sistemas_origem": [
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0060": {
+      "query_id": 15456,
+      "cand_id": 15350,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0061": {
+      "query_id": 15456,
+      "cand_id": 15452,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0062": {
+      "query_id": 15456,
+      "cand_id": 14968,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0063": {
+      "query_id": 15456,
+      "cand_id": 15244,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0064": {
+      "query_id": 15456,
+      "cand_id": 15281,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0065": {
+      "query_id": 15456,
+      "cand_id": 15259,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0066": {
+      "query_id": 15456,
+      "cand_id": 15137,
+      "sistemas_origem": [
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0067": {
+      "query_id": 15456,
+      "cand_id": 15449,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0"
+      ]
+    },
+    "T0068": {
+      "query_id": 15456,
+      "cand_id": 15450,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0069": {
+      "query_id": 15456,
+      "cand_id": 14925,
+      "sistemas_origem": [
+        "S1_Hibrido_v1"
+      ]
+    },
+    "T0070": {
+      "query_id": 15456,
+      "cand_id": 15065,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0071": {
+      "query_id": 280,
+      "cand_id": 271,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0072": {
+      "query_id": 280,
+      "cand_id": 293,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0073": {
+      "query_id": 280,
+      "cand_id": 226,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0074": {
+      "query_id": 280,
+      "cand_id": 292,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0075": {
+      "query_id": 280,
+      "cand_id": 287,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0076": {
+      "query_id": 280,
+      "cand_id": 282,
+      "sistemas_origem": [
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0077": {
+      "query_id": 280,
+      "cand_id": 91,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0078": {
+      "query_id": 280,
+      "cand_id": 283,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0079": {
+      "query_id": 280,
+      "cand_id": 147,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0080": {
+      "query_id": 10539,
+      "cand_id": 17200,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0081": {
+      "query_id": 10539,
+      "cand_id": 17429,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0082": {
+      "query_id": 10539,
+      "cand_id": 17344,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0083": {
+      "query_id": 10539,
+      "cand_id": 11580,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0084": {
+      "query_id": 10539,
+      "cand_id": 13037,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0085": {
+      "query_id": 10539,
+      "cand_id": 20662,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0086": {
+      "query_id": 10539,
+      "cand_id": 15823,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0087": {
+      "query_id": 10539,
+      "cand_id": 20079,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0088": {
+      "query_id": 10539,
+      "cand_id": 16806,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0089": {
+      "query_id": 10539,
+      "cand_id": 10538,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0090": {
+      "query_id": 10539,
+      "cand_id": 9064,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0091": {
+      "query_id": 10539,
+      "cand_id": 20049,
+      "sistemas_origem": [
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0092": {
+      "query_id": 10539,
+      "cand_id": 13812,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0093": {
+      "query_id": 10539,
+      "cand_id": 5616,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0094": {
+      "query_id": 10539,
+      "cand_id": 10399,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0095": {
+      "query_id": 10539,
+      "cand_id": 4490,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0096": {
+      "query_id": 10539,
+      "cand_id": 5565,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0097": {
+      "query_id": 10539,
+      "cand_id": 1482,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0098": {
+      "query_id": 10539,
+      "cand_id": 10281,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0099": {
+      "query_id": 18891,
+      "cand_id": 18555,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0100": {
+      "query_id": 18891,
+      "cand_id": 18546,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0101": {
+      "query_id": 18891,
+      "cand_id": 18852,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0102": {
+      "query_id": 18891,
+      "cand_id": 17765,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0103": {
+      "query_id": 18891,
+      "cand_id": 18548,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0104": {
+      "query_id": 18891,
+      "cand_id": 18965,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0105": {
+      "query_id": 18891,
+      "cand_id": 18892,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0106": {
+      "query_id": 18891,
+      "cand_id": 18841,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0107": {
+      "query_id": 18891,
+      "cand_id": 18661,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0108": {
+      "query_id": 18891,
+      "cand_id": 18602,
+      "sistemas_origem": [
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0109": {
+      "query_id": 18891,
+      "cand_id": 18589,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0110": {
+      "query_id": 18891,
+      "cand_id": 18894,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0111": {
+      "query_id": 18891,
+      "cand_id": 18550,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0112": {
+      "query_id": 18891,
+      "cand_id": 18579,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0113": {
+      "query_id": 18891,
+      "cand_id": 18842,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0114": {
+      "query_id": 18891,
+      "cand_id": 18596,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0115": {
+      "query_id": 2764,
+      "cand_id": 12822,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0116": {
+      "query_id": 2764,
+      "cand_id": 12836,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0117": {
+      "query_id": 2764,
+      "cand_id": 2719,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0118": {
+      "query_id": 2764,
+      "cand_id": 12752,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0119": {
+      "query_id": 2764,
+      "cand_id": 2794,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0120": {
+      "query_id": 2764,
+      "cand_id": 2894,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0121": {
+      "query_id": 2764,
+      "cand_id": 2752,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0122": {
+      "query_id": 3731,
+      "cand_id": 3299,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0123": {
+      "query_id": 3731,
+      "cand_id": 13358,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0124": {
+      "query_id": 3731,
+      "cand_id": 5357,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0125": {
+      "query_id": 3731,
+      "cand_id": 11337,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0126": {
+      "query_id": 3731,
+      "cand_id": 11729,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0127": {
+      "query_id": 3731,
+      "cand_id": 16556,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0128": {
+      "query_id": 3731,
+      "cand_id": 17615,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0129": {
+      "query_id": 3731,
+      "cand_id": 13166,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0130": {
+      "query_id": 3731,
+      "cand_id": 11339,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0131": {
+      "query_id": 3731,
+      "cand_id": 11142,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0132": {
+      "query_id": 3731,
+      "cand_id": 14629,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0133": {
+      "query_id": 3731,
+      "cand_id": 2285,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0134": {
+      "query_id": 3731,
+      "cand_id": 11338,
+      "sistemas_origem": [
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0135": {
+      "query_id": 3731,
+      "cand_id": 13018,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0136": {
+      "query_id": 3731,
+      "cand_id": 12494,
+      "sistemas_origem": [
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0137": {
+      "query_id": 3731,
+      "cand_id": 13433,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0138": {
+      "query_id": 3731,
+      "cand_id": 5681,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0139": {
+      "query_id": 3731,
+      "cand_id": 1463,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0140": {
+      "query_id": 3731,
+      "cand_id": 20483,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0141": {
+      "query_id": 3731,
+      "cand_id": 3263,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0142": {
+      "query_id": 3731,
+      "cand_id": 12223,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0143": {
+      "query_id": 5864,
+      "cand_id": 1501,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0144": {
+      "query_id": 5864,
+      "cand_id": 8796,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0145": {
+      "query_id": 5864,
+      "cand_id": 11866,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0146": {
+      "query_id": 5864,
+      "cand_id": 3607,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0147": {
+      "query_id": 5864,
+      "cand_id": 11948,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0148": {
+      "query_id": 5864,
+      "cand_id": 5849,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0149": {
+      "query_id": 5864,
+      "cand_id": 12259,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0150": {
+      "query_id": 5864,
+      "cand_id": 5464,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0151": {
+      "query_id": 5864,
+      "cand_id": 3518,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0152": {
+      "query_id": 5864,
+      "cand_id": 10302,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0153": {
+      "query_id": 5864,
+      "cand_id": 12171,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0154": {
+      "query_id": 5864,
+      "cand_id": 6563,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0155": {
+      "query_id": 5864,
+      "cand_id": 4704,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0156": {
+      "query_id": 5864,
+      "cand_id": 11743,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0157": {
+      "query_id": 5864,
+      "cand_id": 12049,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0158": {
+      "query_id": 1298,
+      "cand_id": 19744,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0159": {
+      "query_id": 1298,
+      "cand_id": 14662,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0160": {
+      "query_id": 1298,
+      "cand_id": 11802,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0161": {
+      "query_id": 1298,
+      "cand_id": 16509,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0162": {
+      "query_id": 1298,
+      "cand_id": 11347,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0163": {
+      "query_id": 1298,
+      "cand_id": 17651,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0164": {
+      "query_id": 1298,
+      "cand_id": 1773,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0165": {
+      "query_id": 1298,
+      "cand_id": 19400,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0166": {
+      "query_id": 1298,
+      "cand_id": 13503,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0167": {
+      "query_id": 1298,
+      "cand_id": 5997,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0168": {
+      "query_id": 1298,
+      "cand_id": 11018,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0169": {
+      "query_id": 1298,
+      "cand_id": 9282,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0170": {
+      "query_id": 1298,
+      "cand_id": 445,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0171": {
+      "query_id": 1298,
+      "cand_id": 3928,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0172": {
+      "query_id": 1298,
+      "cand_id": 4068,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0173": {
+      "query_id": 1298,
+      "cand_id": 4599,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0174": {
+      "query_id": 1298,
+      "cand_id": 5117,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0175": {
+      "query_id": 1159,
+      "cand_id": 1079,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0176": {
+      "query_id": 1159,
+      "cand_id": 1071,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0177": {
+      "query_id": 1159,
+      "cand_id": 1172,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0178": {
+      "query_id": 1159,
+      "cand_id": 1070,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0179": {
+      "query_id": 1159,
+      "cand_id": 1169,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0180": {
+      "query_id": 1159,
+      "cand_id": 1082,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0181": {
+      "query_id": 1159,
+      "cand_id": 1073,
+      "sistemas_origem": [
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0182": {
+      "query_id": 1159,
+      "cand_id": 1185,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0183": {
+      "query_id": 1159,
+      "cand_id": 1052,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0184": {
+      "query_id": 1159,
+      "cand_id": 1176,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0185": {
+      "query_id": 1159,
+      "cand_id": 1053,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0186": {
+      "query_id": 1159,
+      "cand_id": 1069,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0187": {
+      "query_id": 1159,
+      "cand_id": 1184,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0188": {
+      "query_id": 1159,
+      "cand_id": 12249,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0189": {
+      "query_id": 1159,
+      "cand_id": 1065,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0190": {
+      "query_id": 1159,
+      "cand_id": 11987,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0191": {
+      "query_id": 1159,
+      "cand_id": 1072,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0192": {
+      "query_id": 1159,
+      "cand_id": 1111,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0193": {
+      "query_id": 1159,
+      "cand_id": 1097,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0194": {
+      "query_id": 1159,
+      "cand_id": 1059,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0195": {
+      "query_id": 17550,
+      "cand_id": 16425,
+      "sistemas_origem": [
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0196": {
+      "query_id": 17550,
+      "cand_id": 1990,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0197": {
+      "query_id": 17550,
+      "cand_id": 2213,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0198": {
+      "query_id": 17550,
+      "cand_id": 8451,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0199": {
+      "query_id": 17550,
+      "cand_id": 14437,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0200": {
+      "query_id": 17550,
+      "cand_id": 17667,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0201": {
+      "query_id": 17550,
+      "cand_id": 20213,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0202": {
+      "query_id": 17550,
+      "cand_id": 16456,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0203": {
+      "query_id": 17550,
+      "cand_id": 11463,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0204": {
+      "query_id": 17550,
+      "cand_id": 19014,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0205": {
+      "query_id": 17550,
+      "cand_id": 16461,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0206": {
+      "query_id": 17550,
+      "cand_id": 9013,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0207": {
+      "query_id": 14713,
+      "cand_id": 14752,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0208": {
+      "query_id": 14713,
+      "cand_id": 14778,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0209": {
+      "query_id": 14713,
+      "cand_id": 14708,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0210": {
+      "query_id": 14713,
+      "cand_id": 14705,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0211": {
+      "query_id": 14713,
+      "cand_id": 14820,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0212": {
+      "query_id": 14713,
+      "cand_id": 14725,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0213": {
+      "query_id": 14713,
+      "cand_id": 10979,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0214": {
+      "query_id": 14713,
+      "cand_id": 14727,
+      "sistemas_origem": [
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0215": {
+      "query_id": 14713,
+      "cand_id": 14763,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0216": {
+      "query_id": 14713,
+      "cand_id": 14722,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0217": {
+      "query_id": 14713,
+      "cand_id": 14761,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0218": {
+      "query_id": 14713,
+      "cand_id": 14751,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0219": {
+      "query_id": 14713,
+      "cand_id": 14724,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0220": {
+      "query_id": 9858,
+      "cand_id": 9890,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0221": {
+      "query_id": 9858,
+      "cand_id": 17122,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0222": {
+      "query_id": 9858,
+      "cand_id": 10992,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0223": {
+      "query_id": 9858,
+      "cand_id": 16266,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0224": {
+      "query_id": 9858,
+      "cand_id": 15468,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0225": {
+      "query_id": 9858,
+      "cand_id": 6645,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0226": {
+      "query_id": 9858,
+      "cand_id": 5699,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0227": {
+      "query_id": 9858,
+      "cand_id": 17251,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0228": {
+      "query_id": 9858,
+      "cand_id": 14191,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0229": {
+      "query_id": 9858,
+      "cand_id": 6933,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0230": {
+      "query_id": 9858,
+      "cand_id": 18627,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0231": {
+      "query_id": 9858,
+      "cand_id": 17860,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0232": {
+      "query_id": 9858,
+      "cand_id": 5621,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0233": {
+      "query_id": 9858,
+      "cand_id": 9578,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0234": {
+      "query_id": 20233,
+      "cand_id": 16067,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0235": {
+      "query_id": 20233,
+      "cand_id": 19885,
+      "sistemas_origem": [
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0236": {
+      "query_id": 20233,
+      "cand_id": 20164,
+      "sistemas_origem": [
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0237": {
+      "query_id": 20233,
+      "cand_id": 7964,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0"
+      ]
+    },
+    "T0238": {
+      "query_id": 20233,
+      "cand_id": 16165,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0239": {
+      "query_id": 20233,
+      "cand_id": 20215,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0240": {
+      "query_id": 20233,
+      "cand_id": 13764,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0241": {
+      "query_id": 20233,
+      "cand_id": 20727,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0242": {
+      "query_id": 20233,
+      "cand_id": 17545,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0243": {
+      "query_id": 20233,
+      "cand_id": 20232,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0244": {
+      "query_id": 20233,
+      "cand_id": 19224,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0245": {
+      "query_id": 20233,
+      "cand_id": 17204,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0246": {
+      "query_id": 20233,
+      "cand_id": 19236,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0247": {
+      "query_id": 20233,
+      "cand_id": 11338,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0248": {
+      "query_id": 20233,
+      "cand_id": 15024,
+      "sistemas_origem": [
+        "S1_Hibrido_v1"
+      ]
+    },
+    "T0249": {
+      "query_id": 20233,
+      "cand_id": 13646,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0250": {
+      "query_id": 20233,
+      "cand_id": 17092,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0251": {
+      "query_id": 20233,
+      "cand_id": 5440,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0252": {
+      "query_id": 20233,
+      "cand_id": 17110,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0253": {
+      "query_id": 16170,
+      "cand_id": 5200,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0254": {
+      "query_id": 16170,
+      "cand_id": 19656,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0255": {
+      "query_id": 16170,
+      "cand_id": 16264,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0256": {
+      "query_id": 16170,
+      "cand_id": 17619,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0257": {
+      "query_id": 16170,
+      "cand_id": 20611,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0258": {
+      "query_id": 16170,
+      "cand_id": 11578,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0259": {
+      "query_id": 16170,
+      "cand_id": 16269,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0260": {
+      "query_id": 16170,
+      "cand_id": 16318,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0261": {
+      "query_id": 16170,
+      "cand_id": 16263,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0262": {
+      "query_id": 16170,
+      "cand_id": 19316,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0263": {
+      "query_id": 16170,
+      "cand_id": 16274,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0264": {
+      "query_id": 16170,
+      "cand_id": 15690,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0"
+      ]
+    },
+    "T0265": {
+      "query_id": 16170,
+      "cand_id": 20014,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0266": {
+      "query_id": 16170,
+      "cand_id": 19067,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0267": {
+      "query_id": 16170,
+      "cand_id": 15975,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0268": {
+      "query_id": 16170,
+      "cand_id": 8765,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0269": {
+      "query_id": 16170,
+      "cand_id": 16025,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0270": {
+      "query_id": 19583,
+      "cand_id": 19044,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0271": {
+      "query_id": 19583,
+      "cand_id": 19074,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0272": {
+      "query_id": 19583,
+      "cand_id": 19584,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0273": {
+      "query_id": 19583,
+      "cand_id": 19361,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0274": {
+      "query_id": 19583,
+      "cand_id": 19018,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0275": {
+      "query_id": 19583,
+      "cand_id": 19364,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0276": {
+      "query_id": 19583,
+      "cand_id": 19072,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0277": {
+      "query_id": 19583,
+      "cand_id": 19098,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0278": {
+      "query_id": 19583,
+      "cand_id": 19096,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0279": {
+      "query_id": 19583,
+      "cand_id": 19026,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0280": {
+      "query_id": 19583,
+      "cand_id": 18991,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0281": {
+      "query_id": 19583,
+      "cand_id": 19599,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0282": {
+      "query_id": 19583,
+      "cand_id": 18711,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0283": {
+      "query_id": 19583,
+      "cand_id": 19597,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0284": {
+      "query_id": 17781,
+      "cand_id": 9137,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0285": {
+      "query_id": 17781,
+      "cand_id": 3274,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0286": {
+      "query_id": 17781,
+      "cand_id": 14548,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0287": {
+      "query_id": 17781,
+      "cand_id": 20181,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0288": {
+      "query_id": 17781,
+      "cand_id": 13232,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0289": {
+      "query_id": 17781,
+      "cand_id": 9888,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0290": {
+      "query_id": 17781,
+      "cand_id": 20143,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0291": {
+      "query_id": 17781,
+      "cand_id": 20177,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0292": {
+      "query_id": 11905,
+      "cand_id": 4342,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0293": {
+      "query_id": 11905,
+      "cand_id": 1593,
+      "sistemas_origem": [
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0294": {
+      "query_id": 11905,
+      "cand_id": 8903,
+      "sistemas_origem": [
+        "S1_Hibrido_v1"
+      ]
+    },
+    "T0295": {
+      "query_id": 11905,
+      "cand_id": 16549,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0296": {
+      "query_id": 11905,
+      "cand_id": 16592,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0297": {
+      "query_id": 11905,
+      "cand_id": 16963,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0298": {
+      "query_id": 11905,
+      "cand_id": 12403,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0299": {
+      "query_id": 11905,
+      "cand_id": 3936,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0300": {
+      "query_id": 11905,
+      "cand_id": 12079,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0301": {
+      "query_id": 11905,
+      "cand_id": 3635,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0302": {
+      "query_id": 11905,
+      "cand_id": 13728,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0303": {
+      "query_id": 11905,
+      "cand_id": 16550,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0"
+      ]
+    },
+    "T0304": {
+      "query_id": 11905,
+      "cand_id": 5422,
+      "sistemas_origem": [
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0305": {
+      "query_id": 11905,
+      "cand_id": 14136,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0306": {
+      "query_id": 11905,
+      "cand_id": 13072,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0307": {
+      "query_id": 11905,
+      "cand_id": 20625,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0308": {
+      "query_id": 11905,
+      "cand_id": 5153,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0309": {
+      "query_id": 11905,
+      "cand_id": 12510,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0310": {
+      "query_id": 11905,
+      "cand_id": 977,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0311": {
+      "query_id": 17288,
+      "cand_id": 17282,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0312": {
+      "query_id": 17288,
+      "cand_id": 16331,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0313": {
+      "query_id": 17288,
+      "cand_id": 17287,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0314": {
+      "query_id": 17288,
+      "cand_id": 17874,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0315": {
+      "query_id": 17288,
+      "cand_id": 2164,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0316": {
+      "query_id": 17288,
+      "cand_id": 3309,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0317": {
+      "query_id": 17288,
+      "cand_id": 20160,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0318": {
+      "query_id": 17288,
+      "cand_id": 11466,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0319": {
+      "query_id": 17288,
+      "cand_id": 17008,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0320": {
+      "query_id": 17288,
+      "cand_id": 17286,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0321": {
+      "query_id": 17288,
+      "cand_id": 1302,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0322": {
+      "query_id": 17288,
+      "cand_id": 1217,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0323": {
+      "query_id": 17288,
+      "cand_id": 20118,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0324": {
+      "query_id": 898,
+      "cand_id": 847,
+      "sistemas_origem": [
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0325": {
+      "query_id": 898,
+      "cand_id": 826,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0326": {
+      "query_id": 898,
+      "cand_id": 940,
+      "sistemas_origem": [
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0327": {
+      "query_id": 898,
+      "cand_id": 947,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0328": {
+      "query_id": 898,
+      "cand_id": 861,
+      "sistemas_origem": [
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0329": {
+      "query_id": 898,
+      "cand_id": 859,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0330": {
+      "query_id": 898,
+      "cand_id": 899,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0331": {
+      "query_id": 898,
+      "cand_id": 7082,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0332": {
+      "query_id": 898,
+      "cand_id": 850,
+      "sistemas_origem": [
+        "S1_Hibrido_v1"
+      ]
+    },
+    "T0333": {
+      "query_id": 898,
+      "cand_id": 840,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0334": {
+      "query_id": 898,
+      "cand_id": 851,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0335": {
+      "query_id": 898,
+      "cand_id": 841,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0336": {
+      "query_id": 898,
+      "cand_id": 846,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0337": {
+      "query_id": 898,
+      "cand_id": 842,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0338": {
+      "query_id": 898,
+      "cand_id": 880,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0339": {
+      "query_id": 898,
+      "cand_id": 882,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0340": {
+      "query_id": 1575,
+      "cand_id": 1576,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0341": {
+      "query_id": 1575,
+      "cand_id": 33,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0342": {
+      "query_id": 1575,
+      "cand_id": 585,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0343": {
+      "query_id": 1575,
+      "cand_id": 12453,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0344": {
+      "query_id": 1575,
+      "cand_id": 2455,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0345": {
+      "query_id": 3048,
+      "cand_id": 3119,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0346": {
+      "query_id": 3048,
+      "cand_id": 3063,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0347": {
+      "query_id": 3048,
+      "cand_id": 3073,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0348": {
+      "query_id": 3048,
+      "cand_id": 3106,
+      "sistemas_origem": [
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0349": {
+      "query_id": 3048,
+      "cand_id": 12862,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0350": {
+      "query_id": 3048,
+      "cand_id": 3056,
+      "sistemas_origem": [
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0351": {
+      "query_id": 3048,
+      "cand_id": 3110,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1"
+      ]
+    },
+    "T0352": {
+      "query_id": 3048,
+      "cand_id": 3069,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0353": {
+      "query_id": 3048,
+      "cand_id": 3053,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0354": {
+      "query_id": 3048,
+      "cand_id": 3105,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0355": {
+      "query_id": 3048,
+      "cand_id": 3054,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0356": {
+      "query_id": 3048,
+      "cand_id": 3085,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0357": {
+      "query_id": 14430,
+      "cand_id": 14432,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0358": {
+      "query_id": 14430,
+      "cand_id": 11443,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0359": {
+      "query_id": 14430,
+      "cand_id": 11438,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0360": {
+      "query_id": 14430,
+      "cand_id": 11439,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0361": {
+      "query_id": 14430,
+      "cand_id": 14429,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0362": {
+      "query_id": 14430,
+      "cand_id": 11442,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0363": {
+      "query_id": 14430,
+      "cand_id": 11423,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0364": {
+      "query_id": 14430,
+      "cand_id": 11422,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0365": {
+      "query_id": 14430,
+      "cand_id": 11424,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0366": {
+      "query_id": 14430,
+      "cand_id": 11430,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0367": {
+      "query_id": 14430,
+      "cand_id": 11431,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0368": {
+      "query_id": 16199,
+      "cand_id": 20117,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0369": {
+      "query_id": 16199,
+      "cand_id": 19731,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0370": {
+      "query_id": 16199,
+      "cand_id": 5577,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0371": {
+      "query_id": 16199,
+      "cand_id": 16175,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0372": {
+      "query_id": 16199,
+      "cand_id": 16180,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0373": {
+      "query_id": 16199,
+      "cand_id": 20204,
+      "sistemas_origem": [
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0374": {
+      "query_id": 16199,
+      "cand_id": 18820,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0375": {
+      "query_id": 16199,
+      "cand_id": 16198,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0376": {
+      "query_id": 16199,
+      "cand_id": 16205,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0377": {
+      "query_id": 16199,
+      "cand_id": 16200,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0378": {
+      "query_id": 16199,
+      "cand_id": 16218,
+      "sistemas_origem": [
+        "S1_Hibrido_v1"
+      ]
+    },
+    "T0379": {
+      "query_id": 16199,
+      "cand_id": 20142,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0380": {
+      "query_id": 16199,
+      "cand_id": 9065,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0381": {
+      "query_id": 16199,
+      "cand_id": 20738,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0382": {
+      "query_id": 16199,
+      "cand_id": 16336,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0383": {
+      "query_id": 16199,
+      "cand_id": 16351,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0384": {
+      "query_id": 16199,
+      "cand_id": 8766,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0385": {
+      "query_id": 16217,
+      "cand_id": 17623,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0386": {
+      "query_id": 16217,
+      "cand_id": 15625,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0387": {
+      "query_id": 16217,
+      "cand_id": 14889,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0388": {
+      "query_id": 16217,
+      "cand_id": 18070,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0389": {
+      "query_id": 16217,
+      "cand_id": 20142,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0390": {
+      "query_id": 16217,
+      "cand_id": 16216,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0391": {
+      "query_id": 16217,
+      "cand_id": 20424,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0392": {
+      "query_id": 16217,
+      "cand_id": 19391,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0393": {
+      "query_id": 16217,
+      "cand_id": 17635,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0394": {
+      "query_id": 16217,
+      "cand_id": 16215,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0395": {
+      "query_id": 16217,
+      "cand_id": 15604,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0396": {
+      "query_id": 16217,
+      "cand_id": 12155,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0397": {
+      "query_id": 16217,
+      "cand_id": 16776,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0398": {
+      "query_id": 16217,
+      "cand_id": 19076,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0399": {
+      "query_id": 16217,
+      "cand_id": 16206,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0400": {
+      "query_id": 16217,
+      "cand_id": 16126,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0401": {
+      "query_id": 16217,
+      "cand_id": 16403,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0402": {
+      "query_id": 16217,
+      "cand_id": 9588,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0403": {
+      "query_id": 16217,
+      "cand_id": 16198,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0404": {
+      "query_id": 17113,
+      "cand_id": 14415,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0405": {
+      "query_id": 17113,
+      "cand_id": 13506,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0406": {
+      "query_id": 17113,
+      "cand_id": 10646,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0407": {
+      "query_id": 17113,
+      "cand_id": 17222,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0408": {
+      "query_id": 17113,
+      "cand_id": 3874,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0409": {
+      "query_id": 17113,
+      "cand_id": 17331,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S1_Hibrido_v1",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0410": {
+      "query_id": 17113,
+      "cand_id": 16983,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0411": {
+      "query_id": 17113,
+      "cand_id": 382,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0412": {
+      "query_id": 17113,
+      "cand_id": 11907,
+      "sistemas_origem": [
+        "S1_Hibrido_v1"
+      ]
+    },
+    "T0413": {
+      "query_id": 17113,
+      "cand_id": 12399,
+      "sistemas_origem": [
+        "S1_Hibrido_v1"
+      ]
+    },
+    "T0414": {
+      "query_id": 17113,
+      "cand_id": 10694,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0415": {
+      "query_id": 17113,
+      "cand_id": 20090,
+      "sistemas_origem": [
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0416": {
+      "query_id": 17113,
+      "cand_id": 12071,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0417": {
+      "query_id": 17113,
+      "cand_id": 10574,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0418": {
+      "query_id": 17113,
+      "cand_id": 10753,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0419": {
+      "query_id": 17113,
+      "cand_id": 1508,
+      "sistemas_origem": [
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0420": {
+      "query_id": 17113,
+      "cand_id": 16963,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0421": {
+      "query_id": 17113,
+      "cand_id": 10679,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0422": {
+      "query_id": 17113,
+      "cand_id": 17016,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0423": {
+      "query_id": 17113,
+      "cand_id": 4753,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0424": {
+      "query_id": 17113,
+      "cand_id": 1622,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0425": {
+      "query_id": 1223,
+      "cand_id": 18563,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0426": {
+      "query_id": 1223,
+      "cand_id": 13087,
+      "sistemas_origem": [
+        "S2_Assunto_Denso",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0427": {
+      "query_id": 1223,
+      "cand_id": 17437,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0428": {
+      "query_id": 1223,
+      "cand_id": 3876,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0429": {
+      "query_id": 1223,
+      "cand_id": 12021,
+      "sistemas_origem": [
+        "S0_Legal_v0"
+      ]
+    },
+    "T0430": {
+      "query_id": 1223,
+      "cand_id": 321,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0"
+      ]
+    },
+    "T0431": {
+      "query_id": 1223,
+      "cand_id": 20671,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin"
+      ]
+    },
+    "T0432": {
+      "query_id": 1223,
+      "cand_id": 10399,
+      "sistemas_origem": [
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0433": {
+      "query_id": 1223,
+      "cand_id": 538,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0434": {
+      "query_id": 1223,
+      "cand_id": 1611,
+      "sistemas_origem": [
+        "S1_Hibrido_v1",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0435": {
+      "query_id": 1223,
+      "cand_id": 20115,
+      "sistemas_origem": [
+        "S0_mBERT"
+      ]
+    },
+    "T0436": {
+      "query_id": 1223,
+      "cand_id": 12438,
+      "sistemas_origem": [
+        "S0_Legal_v0",
+        "S2_Assunto_Denso"
+      ]
+    },
+    "T0437": {
+      "query_id": 1223,
+      "cand_id": 6843,
+      "sistemas_origem": [
+        "S0_mBERT",
+        "S0_Legal_v0",
+        "S1_Hibrido_v1",
+        "S2_Assunto_Denso",
+        "S2_Assunto_Lin",
+        "S2_Assunto_RRF"
+      ]
+    },
+    "T0438": {
+      "query_id": 1223,
+      "cand_id": 3517,
+      "sistemas_origem": [
+        "S2_Assunto_RRF"
+      ]
+    }
+  },
+  "exp4a_precisao_tematico_100": {
+    "P001": {
+      "cluster_idx": 8,
+      "cluster_tamanho": 28,
+      "id_a": 12978,
+      "id_b": 18021,
+      "cosseno_assunto": 0.769418,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 5
+    },
+    "P002": {
+      "cluster_idx": 1052,
+      "cluster_tamanho": 2,
+      "id_a": 16047,
+      "id_b": 16048,
+      "cosseno_assunto": 0.91349,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.029116,
+      "faixa_cosseno": 4
+    },
+    "P003": {
+      "cluster_idx": 4,
+      "cluster_tamanho": 36,
+      "id_a": 16191,
+      "id_b": 18767,
+      "cosseno_assunto": 0.821043,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 5
+    },
+    "P004": {
+      "cluster_idx": 9,
+      "cluster_tamanho": 28,
+      "id_a": 2932,
+      "id_b": 2991,
+      "cosseno_assunto": 0.984692,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 1
+    },
+    "P005": {
+      "cluster_idx": 39,
+      "cluster_tamanho": 21,
+      "id_a": 4863,
+      "id_b": 13038,
+      "cosseno_assunto": 0.950356,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 4
+    },
+    "P006": {
+      "cluster_idx": 99,
+      "cluster_tamanho": 11,
+      "id_a": 6953,
+      "id_b": 9440,
+      "cosseno_assunto": 0.926063,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 4
+    },
+    "P007": {
+      "cluster_idx": 2,
+      "cluster_tamanho": 46,
+      "id_a": 1805,
+      "id_b": 6211,
+      "cosseno_assunto": 0.976785,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 2
+    },
+    "P008": {
+      "cluster_idx": 537,
+      "cluster_tamanho": 2,
+      "id_a": 437,
+      "id_b": 449,
+      "cosseno_assunto": 0.903514,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.032522,
+      "faixa_cosseno": 4
+    },
+    "P009": {
+      "cluster_idx": 29,
+      "cluster_tamanho": 22,
+      "id_a": 3963,
+      "id_b": 4026,
+      "cosseno_assunto": 0.838106,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 5
+    },
+    "P010": {
+      "cluster_idx": 108,
+      "cluster_tamanho": 10,
+      "id_a": 16793,
+      "id_b": 20621,
+      "cosseno_assunto": 0.846338,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 5
+    },
+    "P011": {
+      "cluster_idx": 33,
+      "cluster_tamanho": 22,
+      "id_a": 14423,
+      "id_b": 14424,
+      "cosseno_assunto": 0.973837,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.029274,
+      "faixa_cosseno": 3
+    },
+    "P012": {
+      "cluster_idx": 31,
+      "cluster_tamanho": 22,
+      "id_a": 2134,
+      "id_b": 12884,
+      "cosseno_assunto": 1.0,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.026993,
+      "faixa_cosseno": 1
+    },
+    "P013": {
+      "cluster_idx": 220,
+      "cluster_tamanho": 5,
+      "id_a": 19301,
+      "id_b": 19654,
+      "cosseno_assunto": 0.866944,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 5
+    },
+    "P014": {
+      "cluster_idx": 3,
+      "cluster_tamanho": 43,
+      "id_a": 18,
+      "id_b": 339,
+      "cosseno_assunto": 0.961366,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.028992,
+      "faixa_cosseno": 3
+    },
+    "P015": {
+      "cluster_idx": 72,
+      "cluster_tamanho": 15,
+      "id_a": 4384,
+      "id_b": 20508,
+      "cosseno_assunto": 0.882246,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 5
+    },
+    "P016": {
+      "cluster_idx": 16,
+      "cluster_tamanho": 26,
+      "id_a": 5449,
+      "id_b": 5956,
+      "cosseno_assunto": 1.0,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 1
+    },
+    "P017": {
+      "cluster_idx": 2,
+      "cluster_tamanho": 46,
+      "id_a": 5121,
+      "id_b": 6016,
+      "cosseno_assunto": 0.971241,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 3
+    },
+    "P018": {
+      "cluster_idx": 28,
+      "cluster_tamanho": 22,
+      "id_a": 2847,
+      "id_b": 12236,
+      "cosseno_assunto": 0.916533,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 4
+    },
+    "P019": {
+      "cluster_idx": 15,
+      "cluster_tamanho": 27,
+      "id_a": 5793,
+      "id_b": 13476,
+      "cosseno_assunto": 1.0,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 1
+    },
+    "P020": {
+      "cluster_idx": 4,
+      "cluster_tamanho": 36,
+      "id_a": 14990,
+      "id_b": 20444,
+      "cosseno_assunto": 0.842567,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 5
+    },
+    "P021": {
+      "cluster_idx": 1035,
+      "cluster_tamanho": 2,
+      "id_a": 14689,
+      "id_b": 18831,
+      "cosseno_assunto": 0.972822,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.032787,
+      "faixa_cosseno": 3
+    },
+    "P022": {
+      "cluster_idx": 44,
+      "cluster_tamanho": 21,
+      "id_a": 11516,
+      "id_b": 14454,
+      "cosseno_assunto": 0.977596,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.027047,
+      "faixa_cosseno": 2
+    },
+    "P023": {
+      "cluster_idx": 19,
+      "cluster_tamanho": 25,
+      "id_a": 1966,
+      "id_b": 12446,
+      "cosseno_assunto": 0.977535,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 2
+    },
+    "P024": {
+      "cluster_idx": 91,
+      "cluster_tamanho": 12,
+      "id_a": 6385,
+      "id_b": 9162,
+      "cosseno_assunto": 0.978889,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 2
+    },
+    "P025": {
+      "cluster_idx": 57,
+      "cluster_tamanho": 18,
+      "id_a": 8484,
+      "id_b": 9703,
+      "cosseno_assunto": 0.978838,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 2
+    },
+    "P026": {
+      "cluster_idx": 43,
+      "cluster_tamanho": 21,
+      "id_a": 11558,
+      "id_b": 14445,
+      "cosseno_assunto": 0.904756,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 4
+    },
+    "P027": {
+      "cluster_idx": 182,
+      "cluster_tamanho": 6,
+      "id_a": 19347,
+      "id_b": 19348,
+      "cosseno_assunto": 0.987315,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.03031,
+      "faixa_cosseno": 1
+    },
+    "P028": {
+      "cluster_idx": 879,
+      "cluster_tamanho": 2,
+      "id_a": 6467,
+      "id_b": 15706,
+      "cosseno_assunto": 0.986553,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.032787,
+      "faixa_cosseno": 1
+    },
+    "P029": {
+      "cluster_idx": 19,
+      "cluster_tamanho": 25,
+      "id_a": 1898,
+      "id_b": 12331,
+      "cosseno_assunto": 0.973107,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 3
+    },
+    "P030": {
+      "cluster_idx": 4,
+      "cluster_tamanho": 36,
+      "id_a": 14990,
+      "id_b": 16442,
+      "cosseno_assunto": 0.924257,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 4
+    },
+    "P031": {
+      "cluster_idx": 1,
+      "cluster_tamanho": 47,
+      "id_a": 6650,
+      "id_b": 14304,
+      "cosseno_assunto": 0.871947,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 5
+    },
+    "P032": {
+      "cluster_idx": 98,
+      "cluster_tamanho": 11,
+      "id_a": 4933,
+      "id_b": 5518,
+      "cosseno_assunto": 0.989851,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.028571,
+      "faixa_cosseno": 1
+    },
+    "P033": {
+      "cluster_idx": 44,
+      "cluster_tamanho": 21,
+      "id_a": 11503,
+      "id_b": 11505,
+      "cosseno_assunto": 0.977785,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.030214,
+      "faixa_cosseno": 2
+    },
+    "P034": {
+      "cluster_idx": 16,
+      "cluster_tamanho": 26,
+      "id_a": 1394,
+      "id_b": 6377,
+      "cosseno_assunto": 1.0,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 1
+    },
+    "P035": {
+      "cluster_idx": 69,
+      "cluster_tamanho": 15,
+      "id_a": 5661,
+      "id_b": 6763,
+      "cosseno_assunto": 0.978635,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.03009,
+      "faixa_cosseno": 2
+    },
+    "P036": {
+      "cluster_idx": 6,
+      "cluster_tamanho": 34,
+      "id_a": 6784,
+      "id_b": 6798,
+      "cosseno_assunto": 0.974628,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 3
+    },
+    "P037": {
+      "cluster_idx": 292,
+      "cluster_tamanho": 4,
+      "id_a": 6257,
+      "id_b": 13334,
+      "cosseno_assunto": 0.874039,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 5
+    },
+    "P038": {
+      "cluster_idx": 2,
+      "cluster_tamanho": 46,
+      "id_a": 2184,
+      "id_b": 5203,
+      "cosseno_assunto": 0.972712,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 3
+    },
+    "P039": {
+      "cluster_idx": 62,
+      "cluster_tamanho": 17,
+      "id_a": 4996,
+      "id_b": 5868,
+      "cosseno_assunto": 0.882976,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 5
+    },
+    "P040": {
+      "cluster_idx": 29,
+      "cluster_tamanho": 22,
+      "id_a": 3596,
+      "id_b": 4063,
+      "cosseno_assunto": 0.880184,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 5
+    },
+    "P041": {
+      "cluster_idx": 10,
+      "cluster_tamanho": 28,
+      "id_a": 5081,
+      "id_b": 5109,
+      "cosseno_assunto": 0.994186,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.027783,
+      "faixa_cosseno": 1
+    },
+    "P042": {
+      "cluster_idx": 2,
+      "cluster_tamanho": 46,
+      "id_a": 3334,
+      "id_b": 8989,
+      "cosseno_assunto": 0.982808,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 2
+    },
+    "P043": {
+      "cluster_idx": 61,
+      "cluster_tamanho": 18,
+      "id_a": 18541,
+      "id_b": 20506,
+      "cosseno_assunto": 0.876682,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 5
+    },
+    "P044": {
+      "cluster_idx": 18,
+      "cluster_tamanho": 25,
+      "id_a": 1487,
+      "id_b": 6542,
+      "cosseno_assunto": 1.0,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.02885,
+      "faixa_cosseno": 1
+    },
+    "P045": {
+      "cluster_idx": 5,
+      "cluster_tamanho": 35,
+      "id_a": 3601,
+      "id_b": 11025,
+      "cosseno_assunto": 0.967216,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 3
+    },
+    "P046": {
+      "cluster_idx": 143,
+      "cluster_tamanho": 7,
+      "id_a": 6967,
+      "id_b": 6971,
+      "cosseno_assunto": 0.977677,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 2
+    },
+    "P047": {
+      "cluster_idx": 0,
+      "cluster_tamanho": 49,
+      "id_a": 6317,
+      "id_b": 8181,
+      "cosseno_assunto": 0.808403,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 5
+    },
+    "P048": {
+      "cluster_idx": 63,
+      "cluster_tamanho": 17,
+      "id_a": 19663,
+      "id_b": 19682,
+      "cosseno_assunto": 0.970369,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 3
+    },
+    "P049": {
+      "cluster_idx": 22,
+      "cluster_tamanho": 24,
+      "id_a": 6965,
+      "id_b": 7021,
+      "cosseno_assunto": 0.982229,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.030018,
+      "faixa_cosseno": 2
+    },
+    "P050": {
+      "cluster_idx": 22,
+      "cluster_tamanho": 24,
+      "id_a": 6961,
+      "id_b": 7021,
+      "cosseno_assunto": 0.963743,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 3
+    },
+    "P051": {
+      "cluster_idx": 68,
+      "cluster_tamanho": 16,
+      "id_a": 7529,
+      "id_b": 20697,
+      "cosseno_assunto": 0.913344,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.029287,
+      "faixa_cosseno": 4
+    },
+    "P052": {
+      "cluster_idx": 25,
+      "cluster_tamanho": 23,
+      "id_a": 4921,
+      "id_b": 4964,
+      "cosseno_assunto": 0.984912,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.028814,
+      "faixa_cosseno": 1
+    },
+    "P053": {
+      "cluster_idx": 42,
+      "cluster_tamanho": 21,
+      "id_a": 11065,
+      "id_b": 14343,
+      "cosseno_assunto": 0.980668,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.027778,
+      "faixa_cosseno": 2
+    },
+    "P054": {
+      "cluster_idx": 1090,
+      "cluster_tamanho": 2,
+      "id_a": 16711,
+      "id_b": 16712,
+      "cosseno_assunto": 0.974458,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.032787,
+      "faixa_cosseno": 3
+    },
+    "P055": {
+      "cluster_idx": 109,
+      "cluster_tamanho": 10,
+      "id_a": 19851,
+      "id_b": 19858,
+      "cosseno_assunto": 0.982155,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.031258,
+      "faixa_cosseno": 2
+    },
+    "P056": {
+      "cluster_idx": 89,
+      "cluster_tamanho": 12,
+      "id_a": 845,
+      "id_b": 885,
+      "cosseno_assunto": 0.976287,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 2
+    },
+    "P057": {
+      "cluster_idx": 12,
+      "cluster_tamanho": 28,
+      "id_a": 15656,
+      "id_b": 15910,
+      "cosseno_assunto": 0.982332,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.029437,
+      "faixa_cosseno": 2
+    },
+    "P058": {
+      "cluster_idx": 11,
+      "cluster_tamanho": 28,
+      "id_a": 6052,
+      "id_b": 13707,
+      "cosseno_assunto": 0.984598,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 1
+    },
+    "P059": {
+      "cluster_idx": 118,
+      "cluster_tamanho": 9,
+      "id_a": 11461,
+      "id_b": 11463,
+      "cosseno_assunto": 0.873,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 5
+    },
+    "P060": {
+      "cluster_idx": 7,
+      "cluster_tamanho": 30,
+      "id_a": 36,
+      "id_b": 203,
+      "cosseno_assunto": 0.983416,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 2
+    },
+    "P061": {
+      "cluster_idx": 17,
+      "cluster_tamanho": 26,
+      "id_a": 2541,
+      "id_b": 2627,
+      "cosseno_assunto": 0.98437,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 1
+    },
+    "P062": {
+      "cluster_idx": 2,
+      "cluster_tamanho": 46,
+      "id_a": 3797,
+      "id_b": 5203,
+      "cosseno_assunto": 0.979378,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 2
+    },
+    "P063": {
+      "cluster_idx": 94,
+      "cluster_tamanho": 12,
+      "id_a": 6520,
+      "id_b": 6522,
+      "cosseno_assunto": 1.0,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.031099,
+      "faixa_cosseno": 1
+    },
+    "P064": {
+      "cluster_idx": 21,
+      "cluster_tamanho": 24,
+      "id_a": 1889,
+      "id_b": 12645,
+      "cosseno_assunto": 0.938495,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.026172,
+      "faixa_cosseno": 4
+    },
+    "P065": {
+      "cluster_idx": 970,
+      "cluster_tamanho": 2,
+      "id_a": 11266,
+      "id_b": 11421,
+      "cosseno_assunto": 0.910506,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.028612,
+      "faixa_cosseno": 4
+    },
+    "P066": {
+      "cluster_idx": 4,
+      "cluster_tamanho": 36,
+      "id_a": 14117,
+      "id_b": 16172,
+      "cosseno_assunto": 0.834864,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 5
+    },
+    "P067": {
+      "cluster_idx": 454,
+      "cluster_tamanho": 3,
+      "id_a": 10472,
+      "id_b": 10799,
+      "cosseno_assunto": 0.933824,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.031545,
+      "faixa_cosseno": 4
+    },
+    "P068": {
+      "cluster_idx": 425,
+      "cluster_tamanho": 3,
+      "id_a": 5065,
+      "id_b": 5089,
+      "cosseno_assunto": 0.992729,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 1
+    },
+    "P069": {
+      "cluster_idx": 110,
+      "cluster_tamanho": 9,
+      "id_a": 332,
+      "id_b": 426,
+      "cosseno_assunto": 0.93155,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.032522,
+      "faixa_cosseno": 4
+    },
+    "P070": {
+      "cluster_idx": 30,
+      "cluster_tamanho": 22,
+      "id_a": 1389,
+      "id_b": 12800,
+      "cosseno_assunto": 0.961258,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 3
+    },
+    "P071": {
+      "cluster_idx": 4,
+      "cluster_tamanho": 36,
+      "id_a": 14650,
+      "id_b": 16194,
+      "cosseno_assunto": 0.826808,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 5
+    },
+    "P072": {
+      "cluster_idx": 41,
+      "cluster_tamanho": 21,
+      "id_a": 19336,
+      "id_b": 20118,
+      "cosseno_assunto": 0.855068,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 5
+    },
+    "P073": {
+      "cluster_idx": 45,
+      "cluster_tamanho": 21,
+      "id_a": 11648,
+      "id_b": 14440,
+      "cosseno_assunto": 0.970778,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.026905,
+      "faixa_cosseno": 3
+    },
+    "P074": {
+      "cluster_idx": 46,
+      "cluster_tamanho": 21,
+      "id_a": 11624,
+      "id_b": 11626,
+      "cosseno_assunto": 0.966686,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.028986,
+      "faixa_cosseno": 3
+    },
+    "P075": {
+      "cluster_idx": 130,
+      "cluster_tamanho": 8,
+      "id_a": 6004,
+      "id_b": 13672,
+      "cosseno_assunto": 0.950008,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.031498,
+      "faixa_cosseno": 4
+    },
+    "P076": {
+      "cluster_idx": 78,
+      "cluster_tamanho": 14,
+      "id_a": 15041,
+      "id_b": 15146,
+      "cosseno_assunto": 0.980657,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.030622,
+      "faixa_cosseno": 2
+    },
+    "P077": {
+      "cluster_idx": 7,
+      "cluster_tamanho": 30,
+      "id_a": 111,
+      "id_b": 211,
+      "cosseno_assunto": 0.977753,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 2
+    },
+    "P078": {
+      "cluster_idx": 67,
+      "cluster_tamanho": 16,
+      "id_a": 3000,
+      "id_b": 3188,
+      "cosseno_assunto": 0.978168,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.028893,
+      "faixa_cosseno": 2
+    },
+    "P079": {
+      "cluster_idx": 42,
+      "cluster_tamanho": 21,
+      "id_a": 11054,
+      "id_b": 11056,
+      "cosseno_assunto": 0.969629,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.027273,
+      "faixa_cosseno": 3
+    },
+    "P080": {
+      "cluster_idx": 42,
+      "cluster_tamanho": 21,
+      "id_a": 11051,
+      "id_b": 11074,
+      "cosseno_assunto": 0.985356,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.029644,
+      "faixa_cosseno": 1
+    },
+    "P081": {
+      "cluster_idx": 24,
+      "cluster_tamanho": 23,
+      "id_a": 6355,
+      "id_b": 6557,
+      "cosseno_assunto": 0.960292,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.029514,
+      "faixa_cosseno": 3
+    },
+    "P082": {
+      "cluster_idx": 2,
+      "cluster_tamanho": 46,
+      "id_a": 1252,
+      "id_b": 6067,
+      "cosseno_assunto": 0.973745,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.028205,
+      "faixa_cosseno": 3
+    },
+    "P083": {
+      "cluster_idx": 26,
+      "cluster_tamanho": 23,
+      "id_a": 16138,
+      "id_b": 16147,
+      "cosseno_assunto": 1.0,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 1
+    },
+    "P084": {
+      "cluster_idx": 56,
+      "cluster_tamanho": 19,
+      "id_a": 19216,
+      "id_b": 19975,
+      "cosseno_assunto": 0.858369,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 5
+    },
+    "P085": {
+      "cluster_idx": 21,
+      "cluster_tamanho": 24,
+      "id_a": 1867,
+      "id_b": 1891,
+      "cosseno_assunto": 0.961847,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.029274,
+      "faixa_cosseno": 3
+    },
+    "P086": {
+      "cluster_idx": 3,
+      "cluster_tamanho": 43,
+      "id_a": 283,
+      "id_b": 294,
+      "cosseno_assunto": 0.939294,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 4
+    },
+    "P087": {
+      "cluster_idx": 1,
+      "cluster_tamanho": 47,
+      "id_a": 8355,
+      "id_b": 17181,
+      "cosseno_assunto": 0.937943,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.028219,
+      "faixa_cosseno": 4
+    },
+    "P088": {
+      "cluster_idx": 139,
+      "cluster_tamanho": 7,
+      "id_a": 6480,
+      "id_b": 12333,
+      "cosseno_assunto": 0.937938,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.03125,
+      "faixa_cosseno": 4
+    },
+    "P089": {
+      "cluster_idx": 43,
+      "cluster_tamanho": 21,
+      "id_a": 14444,
+      "id_b": 14445,
+      "cosseno_assunto": 0.892374,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 5
+    },
+    "P090": {
+      "cluster_idx": 562,
+      "cluster_tamanho": 2,
+      "id_a": 896,
+      "id_b": 6203,
+      "cosseno_assunto": 0.900644,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.032787,
+      "faixa_cosseno": 4
+    },
+    "P091": {
+      "cluster_idx": 3,
+      "cluster_tamanho": 43,
+      "id_a": 207,
+      "id_b": 285,
+      "cosseno_assunto": 0.945324,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 4
+    },
+    "P092": {
+      "cluster_idx": 436,
+      "cluster_tamanho": 3,
+      "id_a": 13489,
+      "id_b": 17104,
+      "cosseno_assunto": 0.904098,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.028373,
+      "faixa_cosseno": 4
+    },
+    "P093": {
+      "cluster_idx": 0,
+      "cluster_tamanho": 49,
+      "id_a": 6945,
+      "id_b": 13652,
+      "cosseno_assunto": 0.88083,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 5
+    },
+    "P094": {
+      "cluster_idx": 15,
+      "cluster_tamanho": 27,
+      "id_a": 5791,
+      "id_b": 5807,
+      "cosseno_assunto": 1.0,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.029644,
+      "faixa_cosseno": 1
+    },
+    "P095": {
+      "cluster_idx": 3,
+      "cluster_tamanho": 43,
+      "id_a": 104,
+      "id_b": 283,
+      "cosseno_assunto": 0.935683,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 4
+    },
+    "P096": {
+      "cluster_idx": 58,
+      "cluster_tamanho": 18,
+      "id_a": 3784,
+      "id_b": 13149,
+      "cosseno_assunto": 0.96216,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.032787,
+      "faixa_cosseno": 3
+    },
+    "P097": {
+      "cluster_idx": 5,
+      "cluster_tamanho": 35,
+      "id_a": 2371,
+      "id_b": 2722,
+      "cosseno_assunto": 0.975101,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 2
+    },
+    "P098": {
+      "cluster_idx": 16,
+      "cluster_tamanho": 26,
+      "id_a": 5449,
+      "id_b": 6418,
+      "cosseno_assunto": 1.0,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.027619,
+      "faixa_cosseno": 1
+    },
+    "P099": {
+      "cluster_idx": 102,
+      "cluster_tamanho": 11,
+      "id_a": 17276,
+      "id_b": 17279,
+      "cosseno_assunto": 1.0,
+      "eh_aresta_direta": true,
+      "rrf_aresta": 0.031754,
+      "faixa_cosseno": 1
+    },
+    "P100": {
+      "cluster_idx": 54,
+      "cluster_tamanho": 19,
+      "id_a": 7058,
+      "id_b": 7083,
+      "cosseno_assunto": 0.964169,
+      "eh_aresta_direta": false,
+      "rrf_aresta": null,
+      "faixa_cosseno": 3
+    }
+  },
+  "exp2_colisao_formula_18": {
+    "C01": {
+      "esqueleto": "5ccf4f9aec2215ec95b5fd1972fe43dc8733a429",
+      "tamanho": 3,
+      "jaccard_mediano": 0.3182,
+      "jaccard_p05": 0.28
+    },
+    "C02": {
+      "esqueleto": "7a661e2e5580327169e1a0c557f834aad1437bcb",
+      "tamanho": 6,
+      "jaccard_mediano": 0.1944,
+      "jaccard_p05": 0.1644
+    },
+    "C03": {
+      "esqueleto": "3212344a1572dd04d3c0da63568362e9f6ecdff4",
+      "tamanho": 2,
+      "jaccard_mediano": 0.2885,
+      "jaccard_p05": 0.2885
+    },
+    "C04": {
+      "esqueleto": "95641f28347988c8c21760aded8fd9e2b94c1cd8",
+      "tamanho": 4,
+      "jaccard_mediano": 0.332,
+      "jaccard_p05": 0.2609
+    },
+    "C05": {
+      "esqueleto": "977051782e29f4ad0494925b62e88e34aca91b3a",
+      "tamanho": 2,
+      "jaccard_mediano": 0.219,
+      "jaccard_p05": 0.219
+    },
+    "C06": {
+      "esqueleto": "6d36b7827a701312764e654a9a6d7204babc2227",
+      "tamanho": 2,
+      "jaccard_mediano": 0.3611,
+      "jaccard_p05": 0.3611
+    },
+    "C07": {
+      "esqueleto": "1062a37be1fe89d7309409a914b971fcf4698791",
+      "tamanho": 2,
+      "jaccard_mediano": 0.2055,
+      "jaccard_p05": 0.2055
+    },
+    "C08": {
+      "esqueleto": "5e489268029bc188bfa45512a7fee0c552e269a3",
+      "tamanho": 2,
+      "jaccard_mediano": 0.3725,
+      "jaccard_p05": 0.3725
+    },
+    "C09": {
+      "esqueleto": "a6b11642d5dfa73bf9fea13992114cbae9f63e61",
+      "tamanho": 40,
+      "jaccard_mediano": 0.375,
+      "jaccard_p05": 0.2679
+    },
+    "C10": {
+      "esqueleto": "edded23f9162c393dc0919fe66a7d01b92f2cfb0",
+      "tamanho": 3,
+      "jaccard_mediano": 0.3404,
+      "jaccard_p05": 0.3158
+    },
+    "C11": {
+      "esqueleto": "281c1877aa1ff9e302eb0ea6ddb33f1d43e1663a",
+      "tamanho": 2,
+      "jaccard_mediano": 0.3902,
+      "jaccard_p05": 0.3902
+    },
+    "C12": {
+      "esqueleto": "e4a29574cbf51e563f189c9f1c0c505711f55f01",
+      "tamanho": 3,
+      "jaccard_mediano": 0.2407,
+      "jaccard_p05": 0.2353
+    },
+    "C13": {
+      "esqueleto": "3ea612810845f039f4072c7be541a20eebcee599",
+      "tamanho": 2,
+      "jaccard_mediano": 0.2889,
+      "jaccard_p05": 0.2889
+    },
+    "C14": {
+      "esqueleto": "bba3bd111ed2eae0278c780bda3e2f57ead301ec",
+      "tamanho": 3,
+      "jaccard_mediano": 0.3095,
+      "jaccard_p05": 0.2766
+    },
+    "C15": {
+      "esqueleto": "e98ad3255da8013cdc2723dbe688069aa31874b4",
+      "tamanho": 5,
+      "jaccard_mediano": 0.32,
+      "jaccard_p05": 0.32
+    },
+    "C16": {
+      "esqueleto": "d43831535f67f72784f8206020fe47c264362cfc",
+      "tamanho": 2,
+      "jaccard_mediano": 0.2917,
+      "jaccard_p05": 0.2917
+    },
+    "C17": {
+      "esqueleto": "a79696a288402b5c5f6c2c1cbcd0e0a9c9b379a8",
+      "tamanho": 5,
+      "jaccard_mediano": 0.2656,
+      "jaccard_p05": 0.2286
+    },
+    "C18": {
+      "esqueleto": "e4ef244e2ed5f9eb86871007c99ec8a35bd5bd52",
+      "tamanho": 15,
+      "jaccard_mediano": 0.2745,
+      "jaccard_p05": 0.1569
+    }
+  },
+  "exp4b_rotulagem_ab_40": {
+    "R01": {
+      "cluster_idx": 180,
+      "estrato": "medio_5_15",
+      "tamanho": 6,
+      "mapa_ab": {
+        "A": "v1",
+        "B": "v2.1"
+      },
+      "titulo_v1": "diplomaticas · unidos · estados · governo · autoridades",
+      "titulo_v21": "Adotadas pelo governo / governo brasileiro diante"
+    },
+    "R02": {
+      "cluster_idx": 368,
+      "estrato": "pequeno_2_4",
+      "tamanho": 3,
+      "mapa_ab": {
+        "A": "v1",
+        "B": "v2.1"
+      },
+      "titulo_v1": "tratar · ocupacoes · irregulares · manaus · localizado",
+      "titulo_v21": "Municipio manaus / aumento das ocupacoes irregulares no municipio"
+    },
+    "R03": {
+      "cluster_idx": 33,
+      "estrato": "grande_16_50",
+      "tamanho": 22,
+      "mapa_ab": {
+        "A": "v1",
+        "B": "v2.1"
+      },
+      "titulo_v1": "minha · vida · casa · acre · programa",
+      "titulo_v21": "Casa minha vida no municipio / programa minha"
+    },
+    "R04": {
+      "cluster_idx": 100,
+      "estrato": "medio_5_15",
+      "tamanho": 11,
+      "mapa_ab": {
+        "A": "v2.1",
+        "B": "v1"
+      },
+      "titulo_v1": "sonora · frequencia · modulada · permissao · explorar",
+      "titulo_v21": "Radiodifusao sonora / sonora em frequencia modulada"
+    },
+    "R05": {
+      "cluster_idx": 166,
+      "estrato": "medio_5_15",
+      "tamanho": 6,
+      "mapa_ab": {
+        "A": "v2.1",
+        "B": "v1"
+      },
+      "titulo_v1": "gravidez · adolescencia · implementadas · prevencao · publicas",
+      "titulo_v21": "Adolescencia implementadas / prevencao gravidez na adolescencia"
+    },
+    "R06": {
+      "cluster_idx": 55,
+      "estrato": "grande_16_50",
+      "tamanho": 19,
+      "mapa_ab": {
+        "A": "v1",
+        "B": "v2.1"
+      },
+      "titulo_v1": "precisamente · inseguranca · alimentar · combater · assim",
+      "titulo_v21": "Alimentar no mais / adotadas combater inseguranca"
+    },
+    "R07": {
+      "cluster_idx": 126,
+      "estrato": "medio_5_15",
+      "tamanho": 8,
+      "mapa_ab": {
+        "A": "v2.1",
+        "B": "v1"
+      },
+      "titulo_v1": "florestais · incendios · queimadas · combate · prevencao",
+      "titulo_v21": "Incendios florestais / prevencao combate"
+    },
+    "R08": {
+      "cluster_idx": 106,
+      "estrato": "medio_5_15",
+      "tamanho": 10,
+      "mapa_ab": {
+        "A": "v1",
+        "B": "v2.1"
+      },
+      "titulo_v1": "camacari · byd · trabalhadores · condicoes · estrangeiros",
+      "titulo_v21": "Byd no municipio camacari ba / empresa byd"
+    },
+    "R09": {
+      "cluster_idx": 24,
+      "estrato": "grande_16_50",
+      "tamanho": 23,
+      "mapa_ab": {
+        "A": "v2.1",
+        "B": "v1"
+      },
+      "titulo_v1": "bolsa · familia · ano · 2023 · programa",
+      "titulo_v21": "Programa bolsa familia / ano 2023"
+    },
+    "R10": {
+      "cluster_idx": 931,
+      "estrato": "pequeno_2_4",
+      "tamanho": 2,
+      "mapa_ab": {
+        "A": "v2.1",
+        "B": "v1"
+      },
+      "titulo_v1": "eolicas · offshore · usinas · tarifario · regulamentacao",
+      "titulo_v21": "Lei da regulamentacao / regulamentacao das usinas"
+    },
+    "R11": {
+      "cluster_idx": 23,
+      "estrato": "grande_16_50",
+      "tamanho": 23,
+      "mapa_ab": {
+        "A": "v2.1",
+        "B": "v1"
+      },
+      "titulo_v1": "rouanet · captacao · aprovados · via · ano",
+      "titulo_v21": "Aprovados captacao via lei / projetos estado"
+    },
+    "R12": {
+      "cluster_idx": 572,
+      "estrato": "pequeno_2_4",
+      "tamanho": 2,
+      "mapa_ab": {
+        "A": "v1",
+        "B": "v2.1"
+      },
+      "titulo_v1": "territorios · interministerial · integracao · tecnico · popular",
+      "titulo_v21": "Educacao popular / grupo tecnico trabalho interministerial sobre integracao"
+    },
+    "R13": {
+      "cluster_idx": 57,
+      "estrato": "grande_16_50",
+      "tamanho": 18,
+      "mapa_ab": {
+        "A": "v1",
+        "B": "v2.1"
+      },
+      "titulo_v1": "internet · escolas · nas · amazonas · programa",
+      "titulo_v21": "Internet nas escolas no municipio / programa internet"
+    },
+    "R14": {
+      "cluster_idx": 384,
+      "estrato": "pequeno_2_4",
+      "tamanho": 3,
+      "mapa_ab": {
+        "A": "v2.1",
+        "B": "v1"
+      },
+      "titulo_v1": "capes · aperfeicoamento · bloqueio · pessoal · superior",
+      "titulo_v21": "Bloqueio 116 / aperfeicoamento pessoal nivel"
+    },
+    "R15": {
+      "cluster_idx": 21,
+      "estrato": "grande_16_50",
+      "tamanho": 24,
+      "mapa_ab": {
+        "A": "v1",
+        "B": "v2.1"
+      },
+      "titulo_v1": "ano · 2024 · 2023 · ppa · alimentos",
+      "titulo_v21": "Ano 2023 2024 / alimentos paa no estado"
+    },
+    "R16": {
+      "cluster_idx": 253,
+      "estrato": "pequeno_2_4",
+      "tamanho": 4,
+      "mapa_ab": {
+        "A": "v2.1",
+        "B": "v1"
+      },
+      "titulo_v1": "banda · larga · escolas · norte · nas",
+      "titulo_v21": "Banda larga nas escolas no municipio / programa banda"
+    },
+    "R17": {
+      "cluster_idx": 234,
+      "estrato": "medio_5_15",
+      "tamanho": 5,
+      "mapa_ab": {
+        "A": "v1",
+        "B": "v2.1"
+      },
+      "titulo_v1": "biomm · insulinas · fornecimento · contratos · unico",
+      "titulo_v21": "Empresa biomm / unico saude"
+    },
+    "R18": {
+      "cluster_idx": 448,
+      "estrato": "pequeno_2_4",
+      "tamanho": 3,
+      "mapa_ab": {
+        "A": "v1",
+        "B": "v2.1"
+      },
+      "titulo_v1": "ibict · minerva · ciencia · concepcao · tecnologia",
+      "titulo_v21": "Ciencia tecnologia / brasileiro informacao"
+    },
+    "R19": {
+      "cluster_idx": 641,
+      "estrato": "pequeno_2_4",
+      "tamanho": 2,
+      "mapa_ab": {
+        "A": "v1",
+        "B": "v2.1"
+      },
+      "titulo_v1": "repassados · respectivos · orcamento · valores · geral",
+      "titulo_v21": "Ambito orcamento / geral da uniao estado"
+    },
+    "R20": {
+      "cluster_idx": 135,
+      "estrato": "medio_5_15",
+      "tamanho": 7,
+      "mapa_ab": {
+        "A": "v1",
+        "B": "v2.1"
+      },
+      "titulo_v1": "despendido · corrente · ser · atividades · orcamento",
+      "titulo_v21": "Despendido com as atividades / orcamento ser"
+    },
+    "R21": {
+      "cluster_idx": 30,
+      "estrato": "grande_16_50",
+      "tamanho": 22,
+      "mapa_ab": {
+        "A": "v2.1",
+        "B": "v1"
+      },
+      "titulo_v1": "brasil · araguaia · programa · santa · sao",
+      "titulo_v21": "Programa wi fi brasil municipio / araguaia no estado"
+    },
+    "R22": {
+      "cluster_idx": 1073,
+      "estrato": "pequeno_2_4",
+      "tamanho": 2,
+      "mapa_ab": {
+        "A": "v1",
+        "B": "v2.1"
+      },
+      "titulo_v1": "chefia · vies · publicacoes · estatistica · geografia",
+      "titulo_v21": "Areas contas / cargos chefia no instituto brasileiro"
+    },
+    "R23": {
+      "cluster_idx": 213,
+      "estrato": "medio_5_15",
+      "tamanho": 5,
+      "mapa_ab": {
+        "A": "v1",
+        "B": "v2.1"
+      },
+      "titulo_v1": "cvm · mobiliarios · valores · comissao · sistemicos",
+      "titulo_v21": "Comissao valores mobiliarios cvm / riscos sistemicos"
+    },
+    "R24": {
+      "cluster_idx": 327,
+      "estrato": "pequeno_2_4",
+      "tamanho": 4,
+      "mapa_ab": {
+        "A": "v2.1",
+        "B": "v1"
+      },
+      "titulo_v1": "agora · especialistas · tem · implementacao · breves",
+      "titulo_v21": "Especialistas no municipio / implementacao programa agora tem especialistas"
+    },
+    "R25": {
+      "cluster_idx": 911,
+      "estrato": "pequeno_2_4",
+      "tamanho": 2,
+      "mapa_ab": {
+        "A": "v1",
+        "B": "v2.1"
+      },
+      "titulo_v1": "terapeuticos · diagnosticos · radiofarmacos · nuclear · medicina",
+      "titulo_v21": "Diagnosticos terapeuticos / medicina nuclear no brasil"
+    },
+    "R26": {
+      "cluster_idx": 6,
+      "estrato": "grande_16_50",
+      "tamanho": 34,
+      "mapa_ab": {
+        "A": "v1",
+        "B": "v2.1"
+      },
+      "titulo_v1": "distribuicao · rede · energia · amazonas · municipio",
+      "titulo_v21": "Distribuicao energia municipio / rede distribuicao"
+    },
+    "R27": {
+      "cluster_idx": 890,
+      "estrato": "pequeno_2_4",
+      "tamanho": 2,
+      "mapa_ab": {
+        "A": "v2.1",
+        "B": "v1"
+      },
+      "titulo_v1": "gerador · parque · operacional · tecnica · situacao",
+      "titulo_v21": "Gerador municipio / operacional tecnica parque gerador"
+    },
+    "R28": {
+      "cluster_idx": 782,
+      "estrato": "pequeno_2_4",
+      "tamanho": 2,
+      "mapa_ab": {
+        "A": "v1",
+        "B": "v2.1"
+      },
+      "titulo_v1": "reside · quantitativo · indigena · populacao · ano",
+      "titulo_v21": "Ano 2024 da populacao / populacao indigena que reside"
+    },
+    "R29": {
+      "cluster_idx": 1,
+      "estrato": "grande_16_50",
+      "tamanho": 47,
+      "mapa_ab": {
+        "A": "v2.1",
+        "B": "v1"
+      },
+      "titulo_v1": "dama · primeira · heredia · nadine · aerea",
+      "titulo_v21": "Primeira dama / nadine heredia"
+    },
+    "R30": {
+      "cluster_idx": 188,
+      "estrato": "medio_5_15",
+      "tamanho": 5,
+      "mapa_ab": {
+        "A": "v1",
+        "B": "v2.1"
+      },
+      "titulo_v1": "trabalhadoras · equidade · raca · genero · valorizacao",
+      "titulo_v21": "Portaria gm ms / equidade genero raca"
+    },
+    "R31": {
+      "cluster_idx": 205,
+      "estrato": "medio_5_15",
+      "tamanho": 5,
+      "mapa_ab": {
+        "A": "v2.1",
+        "B": "v1"
+      },
+      "titulo_v1": "precisamente · inseguranca · alimentar · combater · assim",
+      "titulo_v21": "Alimentar no mais / adotadas combater inseguranca"
+    },
+    "R32": {
+      "cluster_idx": 256,
+      "estrato": "pequeno_2_4",
+      "tamanho": 4,
+      "mapa_ab": {
+        "A": "v1",
+        "B": "v2.1"
+      },
+      "titulo_v1": "desenvolvidos · investimento · projetos · fundo · amazonia",
+      "titulo_v21": "Desenvolvidos fundo amazonia municipio / investimento projetos desenvolvidos"
+    },
+    "R33": {
+      "cluster_idx": 194,
+      "estrato": "medio_5_15",
+      "tamanho": 5,
+      "mapa_ab": {
+        "A": "v2.1",
+        "B": "v1"
+      },
+      "titulo_v1": "caderneta · chat · crianca · tea · instrumento",
+      "titulo_v21": "Caderneta da crianca / espectro autismo"
+    },
+    "R34": {
+      "cluster_idx": 41,
+      "estrato": "grande_16_50",
+      "tamanho": 21,
+      "mapa_ab": {
+        "A": "v2.1",
+        "B": "v1"
+      },
+      "titulo_v1": "terroristas · criminosas · organizacoes · faccoes · classificacao",
+      "titulo_v21": "Organizacoes terroristas / faccoes criminosas"
+    },
+    "R35": {
+      "cluster_idx": 895,
+      "estrato": "pequeno_2_4",
+      "tamanho": 2,
+      "mapa_ab": {
+        "A": "v2.1",
+        "B": "v1"
+      },
+      "titulo_v1": "distribuicao · rede · energia · norte · olinda",
+      "titulo_v21": "Distribuicao energia municipio / rede distribuicao"
+    },
+    "R36": {
+      "cluster_idx": 145,
+      "estrato": "medio_5_15",
+      "tamanho": 7,
+      "mapa_ab": {
+        "A": "v1",
+        "B": "v2.1"
+      },
+      "titulo_v1": "cgu · controladoria · geral · apontadas · demonstracoes",
+      "titulo_v21": "Controladoria geral da uniao cgu / apontadas pela controladoria"
+    },
+    "R37": {
+      "cluster_idx": 1240,
+      "estrato": "pequeno_2_4",
+      "tamanho": 2,
+      "mapa_ab": {
+        "A": "v1",
+        "B": "v2.1"
+      },
+      "titulo_v1": "overclean · indiciamento · dnocs · autarquia · departamento",
+      "titulo_v21": "Indiciamento pessoas / operacao overclean"
+    },
+    "R38": {
+      "cluster_idx": 227,
+      "estrato": "medio_5_15",
+      "tamanho": 5,
+      "mapa_ab": {
+        "A": "v2.1",
+        "B": "v1"
+      },
+      "titulo_v1": "fuel · sol · distribuidora · contratos · organizado",
+      "titulo_v21": "Sol fuel distribuidora / rede sol"
+    },
+    "R39": {
+      "cluster_idx": 221,
+      "estrato": "medio_5_15",
+      "tamanho": 5,
+      "mapa_ab": {
+        "A": "v2.1",
+        "B": "v1"
+      },
+      "titulo_v1": "fiocruz · biotecnologia · cibs · cruz · figueira",
+      "titulo_v21": "Biotecnologia em saude cibs / complexo industrial biotecnologia"
+    },
+    "R40": {
+      "cluster_idx": 92,
+      "estrato": "medio_5_15",
+      "tamanho": 12,
+      "mapa_ab": {
+        "A": "v2.1",
+        "B": "v1"
+      },
+      "titulo_v1": "empregadas · deficiencia · pessoas · quantidade · unilaterais",
+      "titulo_v21": "Pessoas com deficiencia / deficiencia empregadas"
+    }
+  }
+}

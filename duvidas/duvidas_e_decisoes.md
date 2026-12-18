@@ -113,3 +113,51 @@
   - Guardar 80 (em vez de só 20) garante que, mesmo depois de filtrar os membros colapsados de `FAMILIA` em Python, ainda sobrem os 20 candidatos válidos da `populacao` — e ainda permite rodar a ablação **com** vs. **sem** colapso de `FAMILIA` (Exp. 3F) usando exatamente o mesmo arquivo!
 - **Tamanho e tempo:** `20.166 × 80` pares compactados em `.jsonl.gz` ocupam apenas **~12–15 MB**, e a exportação no trabalho (com a mesma concorrência `32x` do `cmd_gerar_grupos_similares.py`, `~4 ms/nó`) leva só **~1 a 2 minutos**.
 - **E para as 25–30 consultas da Busca 1-N (Exp. 1B — *TREC Pooling*):** como são apenas ~30 consultas, salvamos um segundo arquivo minúsculo com o retorno completo (ou top-500) do `ParadeDB` para elas, garantindo 100% de fidelidade também no `buscar_similares`.
+
+---
+
+### D12 — Faz sentido conduzir os testes da Sprint 2 em ordem linear acompanhando o histórico (`mBERT → v0 → v1 → v2 → N-N → Rotulagem`)?
+- **Resposta:** **Sim — é excelente tanto para clareza narrativa quanto para controle científico**, com um único cuidado de rigor:
+  - **O que roda degrau por degrau:** todas as medições automáticas, diagnósticos, ablações e benchmarks de engenharia — assim cada degrau comprova numericamente *o que resolveu* e *qual dor remanescente motivou o degrau seguinte*.
+  - **Único cuidado anti-viés (cegamento):** a **avaliação humana** do *TREC Pooling* (Exp. 1B) só acontece na Sprint 3 depois que os *top*-5 de **todos** os degraus (`mBERT`, `v0`, `v1`, `v2-Denso`, `v2-Lin`, `v2-RRF`) forem reunidos e embaralhados num único formulário cego — evitando que julgar a v1 antes contamine o julgamento da v2. Todos os degraus compartilham exatamente o mesmo *snapshot* (`N = 20.166`, `SEED = 19372`).
+
+---
+
+### D13 — O que é "anisotropia em pares aleatórios" e qual a diferença para um *Golden Set* curado de pares certos/errados?
+- **O que é Anisotropia em pares aleatórios (automático, 0,02s):**
+  - **Não** compara todos os $20\text{k} \times 20\text{k}$ pares nem mede acurácia/precisão.
+  - Sorteia **10.000 pares completamente aleatórios** `(doc_A, doc_B)` do acervo (onde ~99,9% não têm relação temática alguma) para medir o **"chão de ruído"** do espaço vetorial.
+  - Num espaço saudável (isotrópico), pares sem relação ficariam perto de `0,0`; em modelos BERT anisotrópicos + *boilerplate*, pares aleatórios se amontoam num cone estreito (média `~0,84`, `p95 ~0,92`), provando matematicamente a causa da dor #1 e fundamentando a calibração de limiares (ex.: `piso_cosseno = 0,90`).
+- **Qual é o papel do *Golden Set* curado (manual — mede acurácia real):**
+  - Eles são **complementares**, nunca excludentes: a anisotropia explica *por que* o espaço colapsa; o *Golden Set* mede *o quanto cada versão acerta* (nDCG, MRR, Precisão).
+- **Melhor abordagem para montar o *Golden Set* sem viés:**
+  - **Principal (*TREC Pooling* cego):** em vez de tentar garimpar pares certos à mão nos 20.166 RICs (o que introduz viés de busca), rodamos todos os 6 modelos sobre `30` consultas sorteadas, unimos o *top*-5 de cada modelo sem revelar a origem (~250–300 pares no total) e os 2 avaliadores classificam `0 / 1 / 2` cegamente. Isso constrói um *Golden Set* imparcial padrão-ouro em IR!
+  - **Complementar (estudo diagnóstico):** pares difíceis (*hard negatives* do mesmo ministério, como *Janja × Cozinha Solidária*) ilustram microscopicamente a margem `VP − FP`.
+
+---
+
+### D14 — Para que servem Média, Mediana (`p50`), `p90`/`p95`, Desvio-Padrão, `IQR` e o Teste Pareado de Wilcoxon?
+- **Por que não olhar só a média?**
+  - Similaridade de cosseno (e métricas em `[0, 1]`) tem distribuição **assimétrica** (teto rígido em `1,0` e cauda para baixo), então a média sozinha esconde o formato da distribuição:
+    - **Média e Mediana (`p50`):** mostram o cosseno "típico" de pares aleatórios (ex.: `p50 = 0,845` = metade dos pares aleatórios já passa disso).
+    - **O que é o `p` (percentil — ex.: `p25`, `p50`, `p75`, `p90`, `p95`, `p99`):** imagine todos os valores ordenados do menor para o maior (mesma lógica do `np.percentile(..., 99.5)` usado na entropia):
+      - `p25` = posição de 25% (25% abaixo); `p50` = mediana (50%); `p75` = posição de 75%;
+      - `p90` / `p95` / `p99` = posições da cauda superior (apenas 10%, 5% ou 1% dos valores ficam acima).
+      - No cosseno aleatório (`p95 = 0,922`), mostra **onde nascem os falsos positivos** (5% dos pares aleatórios passam de `0,922`); na latência (`p95 = 40 ms`), mostra o limite de tempo que 95% das consultas respeitam.
+    - **Desvio-Padrão e `IQR`:** medem o **espalhamento** do espaço vetorial (se o modelo esmagou tudo num cone estreito ou conseguiu separar temas).
+- **O que é `IQR` (*Interquartile Range* / Amplitude Interquartil)?**
+  - Fórmula: $\text{IQR} = p_{75} - p_{25}$ (a largura dos 50% centrais da distribuição).
+  - É a versão **robusta a *outliers*** do desvio-padrão (assim como a mediana é a versão robusta da média). Em artigos com distribuições assimétricas, o par clássico é **Mediana + IQR**.
+- **O que é o Teste Pareado de Wilcoxon (*Wilcoxon Signed-Rank Test*)?**
+  - Responde à pergunta do revisor: *"A diferença observada entre dois modelos é real ou pode ter sido acaso da amostra?"*
+  - **Pareado:** compara os dois modelos **exatamente nos mesmos 10.000 pares** (ou nas mesmas 30 consultas), calculando a diferença $d_i = \text{modelo B}(i) - \text{modelo A}(i)$ item a item.
+  - **Não paramétrico (por que Wilcoxon e não Teste-$t$):** ordena os tamanhos absolutos $|d_i|$ (*ranks*) mantendo o sinal (`+`/`-`) e verifica se há desbalanceamento estatisticamente significativo ($p < 0{,}05$ ou $p < 0{,}001$). Diferente do Teste-$t$, **não exige distribuição Normal** — por isso é o padrão ouro em artigos de NLP e IR.
+
+---
+
+### D15 — Posso focar ao mesmo tempo no LASDiGov (CSBC/SBC) e na revista iSys (SBC)?
+- **Regra ética fundamental:** **não** é permitido submeter o **mesmo manuscrito simultaneamente** em dois veículos (*submissão dupla* é proibida por ambos).
+- **Como combinar os dois de forma 100% legítima (estratégia clássica na SBC):**
+  1. **Caminho A (Congresso → Extensão para Revista):** submete primeiro a versão de congresso no **LASDiGov 2027** (prazo esperado ~1º tri/2027). Após a publicação nos anais, submete uma **versão estendida na iSys** com **≥30%–40% de material inédito** (ex.: adicionando novos experimentos comparativos, como *encoder* contrastivo moderno `bge-m3`/`e5` ou análise expandida de rotulagem/produção), citando explicitamente o artigo do LASDiGov.
+  2. **Caminho B (Sequencial Plano A → Plano B):** submete primeiro no **LASDiGov 2027**; caso não seja aceito, aproveita o feedback dos revisores para fortalecer o manuscrito e submete na **iSys** (fluxo contínuo).
+- **Impacto prático agora:** ambos são veículos da **SBC** com a mesma exigência de rigor empírico — então **100% dos experimentos das Sprints 1–3 atendem aos dois**.

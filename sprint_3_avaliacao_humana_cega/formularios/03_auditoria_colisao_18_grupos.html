@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Avaliação Cega 03 — Auditoria COLISAO_FORMULA (18 grupos)</title>
+  <style>
+:root {
+  color-scheme: light dark;
+  --bg-light: #f6f7f9;
+  --bg-dark: #111317;
+  --card-light: #ffffff;
+  --card-dark: #1a1d24;
+  --text-light: #1a1f29;
+  --text-dark: #eceff4;
+  --muted-light: #525d70;
+  --muted-dark: #9aa5b8;
+  --border-light: #d0d7e2;
+  --border-dark: #303746;
+  --brand-light: #0b57d0;
+  --brand-dark: #7cacf8;
+  --brand-text-light: #ffffff;
+  --brand-text-dark: #081c3a;
+  --ok-light: #137333;
+  --ok-dark: #81c995;
+  --warn-light: #b06000;
+  --warn-dark: #fdd663;
+  --bg: var(--bg-light);
+  --card: var(--card-light);
+  --text: var(--text-light);
+  --muted: var(--muted-light);
+  --border: var(--border-light);
+  --brand: var(--brand-light);
+  --brand-text: var(--brand-text-light);
+  --ok: var(--ok-light);
+  --warn: var(--warn-light);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--bg-dark);
+    --card: var(--card-dark);
+    --text: var(--text-dark);
+    --muted: var(--muted-dark);
+    --border: var(--border-dark);
+    --brand: var(--brand-dark);
+    --brand-text: var(--brand-text-dark);
+    --ok: var(--ok-dark);
+    --warn: var(--warn-dark);
+  }
+}
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --card: light-dark(var(--card-light), var(--card-dark));
+    --text: light-dark(var(--text-light), var(--text-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --brand: light-dark(var(--brand-light), var(--brand-dark));
+    --brand-text: light-dark(var(--brand-text-light), var(--brand-text-dark));
+    --ok: light-dark(var(--ok-light), var(--ok-dark));
+    --warn: light-dark(var(--warn-light), var(--warn-dark));
+  }
+}
+html { accent-color: var(--brand); }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+}
+.skip-link:where(:not(:focus-within, :active)) {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 0.9rem 1.25rem;
+}
+.header-inner, main {
+  max-width: 980px;
+  margin-inline: auto;
+}
+main { padding: 1.25rem; }
+h1 { font-size: 1.25rem; margin: 0 0 0.4rem 0; }
+h2 { font-size: 1.05rem; margin: 0 0 0.5rem 0; }
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-block-start: 0.6rem;
+}
+label { font-weight: 600; font-size: 0.92rem; }
+input[type="text"], select {
+  font: inherit;
+  font-size: max(1rem, 0.95em);
+  padding: 0.45rem 0.65rem;
+  min-block-size: 40px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+button {
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  min-block-size: 40px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+}
+button.primary {
+  background: var(--brand);
+  color: var(--brand-text);
+  border-color: var(--brand);
+}
+:where(button, input, select, a):focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+progress {
+  inline-size: 100%;
+  block-size: 10px;
+  margin-block-start: 0.5rem;
+}
+.rubrica, .card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+  margin-block-end: 1rem;
+}
+.rubrica { font-size: 0.9rem; }
+.rubrica ul { margin: 0.35rem 0 0 1.2rem; padding: 0; }
+.doc-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  margin-block-end: 0.85rem;
+}
+.doc-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  margin-block-end: 0.25rem;
+}
+.doc-text { margin: 0; white-space: pre-wrap; font-size: 0.98rem; }
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-block: 0.75rem;
+}
+legend { font-weight: 700; padding-inline: 0.35rem; font-size: 0.92rem; }
+.radio-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-start: 0.35rem;
+}
+.radio-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 44px;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--bg);
+}
+.radio-opt:has(input:checked) {
+  border-color: var(--brand);
+  box-shadow: inset 0 0 0 1px var(--brand);
+}
+.nav-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-block-start: 1rem;
+}
+.status-banner {
+  font-size: 0.88rem;
+  color: var(--ok);
+  min-block-size: 1.3rem;
+}
+.kbd {
+  display: inline-block;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.05rem 0.35rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.82rem;
+}
+.list-ementas { margin: 0.4rem 0 0 1.1rem; padding: 0; }
+.list-ementas li { margin-block-end: 0.45rem; font-size: 0.94rem; }
+.ab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.85rem;
+  margin-block: 0.75rem;
+}
+.ab-title { font-size: 1.05rem; font-weight: 700; margin: 0.25rem 0 0 0; }
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Ir para o formulário</a>
+  <header>
+    <div class="header-inner">
+      <div class="meta-row">
+        <h1>03 · Auditoria Cega — Grupos COLISAO_FORMULA</h1>
+        <span id="contador-progresso" aria-live="off">0 / 0</span>
+      </div>
+      <progress id="barra-progresso" max="1" value="0" aria-label="Progresso da avaliação"></progress>
+      <div class="controls-bar">
+        <label for="input-avaliador">Avaliador:</label>
+        <input id="input-avaliador" name="avaliador" type="text" placeholder="ex.: avaliador_1" autocomplete="name" autocorrect="off" spellcheck="false">
+        <button id="btn-proximo-pendente" type="button">Ir para próximo pendente</button>
+        <button id="btn-exportar" type="button" class="primary">Exportar JSON</button>
+        <button id="btn-importar" type="button">Importar JSON</button>
+        <input id="input-importar-arquivo" type="file" accept="application/json" hidden>
+        <span id="status-msg" class="status-banner" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </header>
+  <main id="conteudo-principal" tabindex="-1">
+    <section class="rubrica" aria-label="Rubrica de avaliação">
+      
+      <strong>Rubrica (Exp. 2 — Auditoria dos 18 grupos descartados como COLISAO_FORMULA):</strong>
+      Atalhos: <span class="kbd">1</span> Colisão confirmada · <span class="kbd">2</span> Misto/Parcial · <span class="kbd">3</span> Grupo válido (falso descarte).
+      <ul>
+        <li><strong>Colisão confirmada:</strong> compartilham apenas fórmula inicial genérica, mas tratam de temas diferentes (descarte acertado).</li>
+        <li><strong>Misto / Parcial:</strong> mistura um núcleo coerente com intrusos de fórmula genérica.</li>
+        <li><strong>Grupo válido (falso descarte):</strong> tratam de fato do mesmo tema/campanha e deveriam ter sido mantidos ativos.</li>
+      </ul>
+    
+    </section>
+    <form id="form-avaliacao" novalidate>
+      <div id="area-item"></div>
+      <nav class="nav-footer" aria-label="Navegação entre itens">
+        <div>
+          <button id="btn-anterior" type="button">← Anterior</button>
+          <button id="btn-proximo" type="button">Próximo →</button>
+        </div>
+        <span id="indice-atual"></span>
+      </nav>
+    </form>
+  </main>
+  <script id="dados-formulario" type="application/json">{"tarefa": "exp2_colisao_formula_18", "seed": 19372, "itens": [{"item_id": "C01", "tamanho": 3, "ementas": ["(2024) Solicita ao Ministro de Estado da Justiça e Segurança Pública a estimativa de impacto orçamentário e financeiro do Projeto de Lei 960/2024, que altera o art. 927 da Lei nº 10.406, de 10 de janeiro de 2002 – Código Civil, e dá outras providências.", "(2025) Solicita ao Ministro de Estado da Justiça e Segurança Pública a estimativa de impacto orçamentário e financeiro do Projeto de Lei 3.287/2024, que institui o Protocolo de Atendimento e Intervenção Imediata para Prevenção e Proteção de Crianças e Adolescentes em Casos de Suspeita de Violência em Ambientes Virtuais. Solicita ainda a estimativa de impacto orçamentário e financeiro do respectivo substitutivo.", "(2025) Solicita ao Ministro de Estado da Justiça e Segurança Pública, a estimativa de impacto orçamentário e financeiro do Projeto de Lei nº 59/2023, que Inclui os §§ 1°, 2° e 3° no art. 13 da Lei nº 7.210, de 11 de julho de 1984 – Lei de Execuções Penais, para estabelecer os produtos de higiene como itens obrigatórios nos estabelecimentos prisionais."]}, {"item_id": "C02", "tamanho": 6, "ementas": ["(2024) Solicita ao Ministro de Estado da Fazenda a estimativa de impacto orçamentário e financeiro do Projeto de Lei Complementar 87/2023, que Altera a Lei Complementar nº 123, de 14 de dezembro de 2006 (Lei do Simples Nacional), para permitir descontos nas alíquotas de impostos devidos por empresas recém-criadas, visando a incentivar o empreendedorismo e à formalização de empresas já existentes.", "(2024) Solicita ao Ministro de Estado da Fazenda a estimativa de impacto orçamentário e financeiro do Projeto de Lei 4.327/2012, que altera a Lei nº 8.742, de 7 de dezembro de 1993, para considerar os serviços de extensão rural como ações de assistência social em consonância com a referida lei, possibilitando base legal para apoio financeiro e recebimento de isenções fiscais e previdenciárias pelas instituições e organizações que realizam serviços de extensão rural destinados aos beneficiários das Leis nº 11.326, de 24 de julho de 2006, e nº 12.188, de 11 de janeiro de 2010, respectivamente. Solicita ainda a estimativa de impacto orçamentário e financeiro das emendas aprovadas na Comissão de Agricultura, Pecuária, Abastecimento e Desenvolvimento Rural.", "(2025) Solicita ao Ministro de Estado da Fazenda a estimativa de impacto orçamentário e financeiro do Projeto de Lei 6.041/2013, que altera a ementa e o art. 1º da Lei nº 7.670, de 8 de setembro de 1988, para estender aos portadores das formas crônicas da hepatite B ou da hepatite C os benefícios especificados na referida Lei; altera o § 1º do art. 186 da Lei nº 8.112, de 11 de dezembro de 1990, para incluir aquelas doenças em seu rol de doenças graves, contagiosas ou incuráveis; e revoga as alíneas \"a\" e \"b\" do inciso I do art. 1º da Lei nº 7.670, de 8 de setembro de 1988. Solicita ainda a estimativa de impacto orçamentário e financeiro do PL nº 5.788/2013 apensado.", "(2025) Solicita ao Ministro de Estado da Fazenda a estimativa de impacto orçamentário e financeiro do anteprojeto de lei em anexo, que “Institui a Lei de Incentivo à Vida, que estabelece mecanismos de financiamento, apoio e promoção da qualidade de vida para pessoas com Distrofia Muscular de Duchenne (DMD) e outras doenças degenerativas, por meio de incentivos fiscais e políticas públicas”.", "(2025) Solicita ao Ministro de Estado da Fazenda a estimativa de impacto orçamentário e financeiro do Projeto de Lei 2.714/2020, que altera a Lei nº 13.146, de 6 de julho de 2015 (Estatuto da Pessoa com Deficiência), e a Lei nº 10.741, de 1º de outubro de 2003 (Estatuto do Idoso), para garantir o direito de receber, na residência, os comprovantes de rendimentos para a finalidade do ajuste anual do Imposto de Renda às pessoas com qualquer deficiência e aos cidadãos com mais de 60 anos de idade.", "(2026) Solicita ao Ministro de Estado da Fazenda a estimativa de impacto orçamentário e financeiro do Projeto de Lei 1.124/2026, que altera a Lei nº 8.686, de 20 de julho de 1993, para estabelecer novo valor para a pensão especial indenizatória devida à pessoa com deficiência física conhecida como Síndrome da Talidomida, instituída pela Lei nº 7.070, de 20 de dezembro de 1982."]}, {"item_id": "C03", "tamanho": 2, "ementas": ["(2025) Solicita ao Ministro de Estado da Saúde, a estimativa de impacto orçamentário e financeiro do Projeto de Lei nº 59/2023, que Inclui os §§ 1°, 2° e 3° no art. 13 da Lei nº 7.210, de 11 de julho de 1984 – Lei de Execuções Penais, para estabelecer os produtos de higiene como itens obrigatórios nos estabelecimentos prisionais.", "(2026) Solicita ao Ministro de Estado da Saúde a estimativa de impacto orçamentário e financeiro do Projeto de Lei 1.124/2026, que altera a Lei nº 8.686, de 20 de julho de 1993, para estabelecer novo valor para a pensão especial indenizatória devida à pessoa com deficiência física conhecida como Síndrome da Talidomida, instituída pela Lei nº 7.070, de 20 de dezembro de 1982."]}, {"item_id": "C04", "tamanho": 4, "ementas": ["(2023) Solicita ao Ministro de Estado da Fazenda a estimativa de impacto orçamentário e financeiro decorrente da aprovação da minuta de projeto de lei anexa.", "(2023) Solicita ao Ministro de Estado da Fazenda a estimativa de impacto orçamentário e financeiro decorrente da aprovação do Projeto de Lei 554/2007, bem como dos respectivos apensados.\nApensados: (Apensados: PL nº 3.009/2008, PL nº 6.906/2010, PL nº 5.551/2013, PL nº 5.134/2016, PL nº 7.707/2017 e PL nº 9.922/2018).", "(2024) Solicita ao Ministro de Estado da Fazenda a estimativa de impacto orçamentário e financeiro decorrente da aprovação da minuta de projeto de lei que reduz a zero as alíquotas da Contribuição para o Pis/Pasep e da Cofins aplicáveis ao setor de agregados da construção civil.", "(2025) Solicita ao Ministro de Estado da Fazenda a estimativa de impacto orçamentário e financeiro decorrente da aprovação do Projeto de Lei nº 8523/2017, que Institui o Indicador de Inclusão e o Prêmio de Inclusão para os Municípios que sejam bem avaliados pela Lei 13.146, de 6 de julho de 2015 (Estatuto da Pessoa com Deficiência)."]}, {"item_id": "C05", "tamanho": 2, "ementas": ["(2026) Nos termos do art. 71, inciso IV, da Constituição Federal, combinado com o art. 90, inciso X, do Regimento Interno do Senado Federal, requer que seja solicitado, ao Tribunal de Contas da União, a realização de auditoria para investigar a legalidade, a legitimidade e a economicidade na destinação de recursos públicos, patrocínios ou parcerias firmadas pelos Ministérios da Cultura e do Turismo; pela Secretaria de Comunicação Social, bem como pela EMBRATUR em favor de agremiações carnavalescas (Escolas de Samba), sobretudo para o desfile do ano de 2026 da escola de samba Academicos de Niteroi, cujo enredo ou temática envolveu homenagem direta à figura do atual Presidente da República em ano eleitoral.", "(2026) Nos termos do art. 71, inciso IV, da Constituição Federal, combinado com o art. 90, inciso X, do Regimento Interno do Senado Federal, requer que seja solicitado, ao Tribunal de Contas da União, a realização de auditoria operacional e\r\nde conformidade no Instituto Brasileiro do Meio Ambiente e dos Recursos Naturais Renováveis - IBAMA, destinada a avaliar se a autarquia vem exercendo de forma adequada a supervisão e o controle da competência federal delegada à Secretaria de Meio Ambiente e Recursos Hídricos do Estado do Piauí - SEMARH/PI por meio do Acordo de Cooperação Técnica nº 30/2025, especificamente no licenciamento ambiental do Terminal de Uso Privado de Luís Correia, conhecido como Porto Piauí."]}, {"item_id": "C06", "tamanho": 2, "ementas": ["(2023) Solicita ao Ministério do Meio Ambiente e Mudança do Clima por meio de sua autarquia IBAMA, relatório que aponta os requisitos mínimos do cumprimento dos deveres ambientais prestados pela Empresa Agrocortex junto ao IBAMA e certificado pela ONG Conselho de Manejo Florestal - FSC.", "(2023) Solicita ao Ministério do Meio Ambiente e Mudança do Clima, por meio de sua autarquia IBAMA, relatório que aponta o desmatamento na Amazônia nesse último trimestre de 2023."]}, {"item_id": "C07", "tamanho": 2, "ementas": ["(2025) Solicita ao Ministro de Estado da Previdência Social a estimativa de impacto orçamentário e financeiro do Projeto de Lei 6.041/2013, que altera a ementa e o art. 1º da Lei nº 7.670, de 8 de setembro de 1988, para estender aos portadores das formas crônicas da hepatite B ou da hepatite C os benefícios especificados na referida Lei; altera o § 1º do art. 186 da Lei nº 8.112, de 11 de dezembro de 1990, para incluir aquelas doenças em seu rol de doenças graves, contagiosas ou incuráveis; e revoga as alíneas \"a\" e \"b\" do inciso I do art. 1º da Lei nº 7.670, de 8 de setembro de 1988. Solicita ainda a estimativa de impacto orçamentário e financeiro do PL nº 5.788/2013 apensado.", "(2026) Solicita ao Ministro de Estado da Previdência Social a estimativa de impacto orçamentário e financeiro do Projeto de Lei 1.124/2026, que altera a Lei nº 8.686, de 20 de julho de 1993, para estabelecer novo valor para a pensão especial indenizatória devida à pessoa com deficiência física conhecida como Síndrome da Talidomida, instituída pela Lei nº 7.070, de 20 de dezembro de 1982."]}, {"item_id": "C08", "tamanho": 2, "ementas": ["(2025) Requer, nos termos do art. 71, inciso IV, da Constituição Federal, combinado com o art. 90, inciso X, do Regimento Interno do Senado Federal, requeiro que seja solicitado, ao Tribunal de Contas da União, a realização de auditoria nos contratos de publicidade oficial celebrados entre a Secretaria de Comunicação Social da Presidência da República e empresas privadas nos anos de 2024 e 2025.", "(2026) Requer, nos termos do art. 71, inciso IV, da Constituição Federal, combinado com o art. 90, inciso X, do Regimento Interno do Senado Federal, que seja solicitado, ao Tribunal de Contas da União, a realização de fiscalização na RO-383, no município de Cacoal/RO, com o objetivo de averiguar a causa dos problemas nas obras de recuperação da rodovia e apurar responsabilidades."]}, {"item_id": "C09", "tamanho": 40, "ementas": ["(2024) Requeiro a V. Exª, com base no art. 50 da Constituição Federal, e na forma dos arts. 115 e 116 do Regimento Interno que, ouvida a Mesa, sejam solicitadas informações ao Ministro de Estado do Trabalho e Emprego da estimativa de impacto orçamentário e financeiro decorrente da aprovação do Projeto de Lei nº 3.118/2004, de autoria do Senador Deputado Paulo Bauer que “Altera a Lei nº 7.998, de 11 de janeiro de 1990, que \"Regula o Programa do Seguro Desemprego, o Abono Salarial, institui o Fundo de Amparo ao Trabalhador - FAT, e dá outras providências.\", a fim de reduzir o período aquisitivo de acesso ao seguro desemprego para os trabalhadores rurais ocupados em culturas sazonais.” e do Substitutivo da Comissão de Trabalho.", "(2023) Requeiro a V. Exª., com base no art. 50 da Constituição Federal, e na forma dos arts. 115 e 116 do Regimento Interno que, ouvida a Mesa, sejam solicitadas informações ao Ministro de Estado da Fazenda da estimativa de impacto orçamentário e financeiro decorrente da aprovação do Projeto de Lei nº 7.203/2017 de autoria dos Deputados Laura Carneiro e Hildo Rocha que “Altera a Lei nº 12.249, de 11 de junho de 2010, acrescentando os beneficiários e segmentos do setor espacial brasileiro contemplados no Regime Especial para a Indústria Aeroespacial”.", "(2023) Requeiro a V. Exª., com base no art. 50 da Constituição Federal, e na forma dos arts. 115 e 116 do Regimento Interno que, ouvida a Mesa, sejam solicitadas informações ao Ministro de Estado da Fazenda da estimativa de impacto orçamentário e financeiro decorrente da aprovação do Projeto de Lei nº 1.457/2022 de autoria do  Senador Álvaro Dias que “Altera a Lei nº 9.250, de 26 de dezembro de 1995, para permitir a dedução de despesas com medicamentos de uso contínuo e de alto custo da base de cálculo do imposto de renda das pessoas físicas”.", "(2024) Requeiro a V. Exª, com base no art. 50 da Constituição Federal, e na forma dos arts. 115 e 116 do Regimento Interno que, ouvida a Mesa, sejam solicitadas informações ao Ministro de Estado dos Direitos Humanos e da Cidadania da estimativa de impacto orçamentário e financeiro do Projeto de Lei 5.678/2023 e do Substitutivo adotado pela Comissão de Defesa dos Direitos da Pessoa Idosa, que acrescenta parágrafo único ao art. 47 da Lei nº 10.741, de 1º de outubro de 2003, para garantir acesso a plataforma digital de assistência à saúde e social à pessoa idosa, e dá outras providências.", "(2024) Requeiro a V. Exª, com base no art. 50 da Constituição Federal, e na forma dos arts. 115 e 116 do Regimento Interno que, ouvida a Mesa, sejam solicitadas informações ao Ministro de Estado da Previdência Social da estimativa de impacto orçamentário e financeiro decorrente da aprovação do Projeto de Decreto Legislativo nº 318, de 2024, que aprova o texto do Acordo de Previdência Social entre a República Federativa do Brasil e a República da Áustria, celebrado em Brasília, em 17 de maio de 2022.", "(2024) Requeiro a V. Exª., com base no art. 50 da Constituição Federal, e na forma dos arts. 115 e 116 do Regimento Interno que, ouvida a Mesa, sejam solicitadas informações ao Ministro de Estado da Fazenda estimativa de impacto orçamentário e financeiro decorrente da aprovação do Projeto de Lei nº 3.760/2021, que institui o mês “ABRIL AZUL” como o mês da família acolhedora, como forma de conscientização e incentivo ao acolhimento familiar de crianças e adolescentes, e do substitutivo ao projeto de lei, adotado pela Comissão de Previdência, Assistência Social, Infância, Adolescência e Família", "(2024) Requeiro a V. Exª, com base no art. 50 da Constituição Federal, e na forma dos arts. 115 e 116 do Regimento Interno que, ouvida a Mesa, sejam solicitadas informações ao Ministro de Estado do Desenvolvimento e Assistência Social, Família e Combate à Fome, da estimativa de impacto orçamentário e financeiro decorrente da aprovação do Projeto de Lei nº 697/2022, de autoria do Deputado Mário Heringer, que “Esta Lei altera a Lei nº 13.146, de 6 de 2015 para assegurar atendimento domiciliar a pessoa com deficiência em condição de extrema pobreza e determinar a plena divulgação do direito ao atendimento domiciliar pelos órgãos e entidades responsáveis, e a Lei nº 8.742, de 7 de dezembro de 1993, para destacar o direito ao atendimento domiciliar em caso de inexistência de serviço pericial no município de residência da pessoa com deficiência, e dá outras providências”.", "(2024) Requeiro a V. Exª, com base no art. 50 da Constituição Federal, e na forma dos arts. 115 e 116 do Regimento Interno que, ouvida a Mesa, sejam solicitadas informações a Ministra de Estado da Saúde da estimativa de impacto orçamentário e financeiro decorrente da aprovação do Projeto de Lei nº 697/2022, de autoria do Deputado Mário Heringer, que “Esta Lei altera a Lei nº 13.146, de 6 de 2015 para assegurar atendimento domiciliar a pessoa com deficiência em condição de extrema pobreza e determinar a plena divulgação do direito ao atendimento domiciliar pelos órgãos e entidades responsáveis, e a Lei nº 8.742, de 7 de dezembro de 1993, para destacar o direito ao atendimento domiciliar em caso de inexistência de serviço pericial no município de residência da pessoa com deficiência, e dá outras providências”.", "(2024) Requeiro a V. Exª, com base no art. 50 da Constituição Federal, e na forma dos arts. 115 e 116 do Regimento Interno que, ouvida a Mesa, sejam solicitadas informações ao Ministro de Estado da Fazenda da estimativa\nde impacto orçamentário e financeiro decorrente da aprovação do Projeto de Lei nº 2.685/2021, de autoria do Senador Veneziano Vital do Rêgo que “Altera a Lei nº 10.891, de 9 de julho de 2004, para excluir o requisito de possuir idade mínima de 14 (quatorze) anos para receber a Bolsa-Atleta, e para permitir o recebimento da BolsaAtleta Estudantil cumulativamente com outras bolsas de estudo, pesquisa, iniciação científica e extensão” e do Substitutivo da Comissão de Esporte.", "(2025) Requeiro a V. Exª., com base no art. 50 da Constituição Federal, e na forma dos arts. 115 e 116 do Regimento Interno que, ouvida a Mesa, sejam solicitadas informações à Ministra das Mulheres estimativa de impacto orçamentário e financeiro decorrente da aprovação do Projeto de Lei nº 3.760/2021, que institui o mês “ABRIL AZUL” como o mês da família acolhedora, como forma de conscientização e incentivo ao acolhimento familiar de crianças e adolescentes, e do substitutivo ao projeto de lei, adotado pela Comissão de Previdência, Assistência Social, Infância, Adolescência e Família."]}, {"item_id": "C10", "tamanho": 3, "ementas": ["(2023) Solicita à Exma. Ministra do Ministério da Saúde, Sra. Nísia Trindade Lima, informações a cerca do contrato com dispensa de licitação firmado pelo Ministério no valor de R$ 87.000.000,00 (oitenta e sete milhões de reais).", "(2023) Solicita à Exma. Ministra do Ministério da Saúde, Sra. Nísia Trindade Lima, informações a cerca do contrato celebrado entre o Ministério e determinada empresa farmacêutica no valor de R$ 285.809.144,46 (duzentos e oitenta e cinco milhões, oitocentos e nove mil, cento e quarenta e quatro reais e quarenta e seis centavos), que curiosamente possui apenas um único funcionário.", "(2023) Solicita à Exma. Ministra do Ministério da Saúde, Sra. Nísia Trindade Lima, informações a cerca do contrato com dispensa de licitação firmado pelo Ministério no valor de R$ 87.000.000,00 (oitenta e sete milhões de reais) e que até o momento não há indícios de entrega dos insumos por parte da empresa contratada."]}, {"item_id": "C11", "tamanho": 2, "ementas": ["(2024) Requer informações ao Ministro de Minas e Energia, Sr. Alexandre Silveira, e ao Sr. Sandoval de Araújo Feitosa Neto, Diretor- Geral da ANEEL, para que preste esclarecimentos nesta Comissão, atinentes à transferência de controle da Amazonas Energia para a Âmbar Energia e os reflexos dessa decisão na tarifa dos consumidores.", "(2024) Requer informações ao Ministro de Minas e Energia, Sr. Alexandre Silveira, e ao Sr. Sandoval de Araújo Feitosa Neto, Diretor-Geral da ANEEL, atinentes à quantidade de licenças para funcionamento e instalação de parques eólicos e fotovoltaicos concedidas pela Agência."]}, {"item_id": "C12", "tamanho": 3, "ementas": ["(2024) Requer ao Ministro de Estado da Fazenda a estimativa de impacto orçamentário e financeiro do Projeto de Lei nº PL nº 581/2019, que Altera a Lei nº 10.101, de 19 de dezembro de 2000, para dar à participação dos trabalhadores nos lucros ou resultados das empresas o mesmo tratamento fiscal dado à distribuição de lucros ou dividendos aos sócios ou acionistas.", "(2025) Requer ao Ministro de Estado da Fazenda, a estimativa de impacto orçamentário e financeiro do PL nº 4.256/2019, de autoria do Senador Fabiano Contarato, que “Altera a Lei n.º 10.826, de 22 de dezembro de 2003 (Estatuto do Desarmamento), para autorizar o porte de arma aos agentes de segurança socioeducativos e aos oficiais de justiça”.", "(2025) Requer ao Ministro de Estado da Fazenda a estimativa de impacto orçamentário e financeiro do Projeto de Lei Complementar nº 11/2024, que altera a Lei nº 5.172, de 25 de outubro de 1966, e a Lei Complementar nº 87, de 13 de setembro de 1996, para considerar bem essencial repelentes para pele. Solicita ainda a estimativa de impacto orçamentário e financeiro do Substitutivo aprovado na Comissão de Saúde."]}, {"item_id": "C13", "tamanho": 2, "ementas": ["(2024) Requer seja solicitado ao Senhor Ministro de Estado da Fazenda a estimativa de impacto orçamentário e financeiro do anteprojeto de lei em anexo, que “altera a Lei nº 7.713, de 22 de dezembro de 1988, para tornar isentos do imposto de renda os rendimentos do trabalho e os proventos de aposentadoria ou reforma percebidos por portadores de mieloma múltiplo”.", "(2025) Requer seja solicitado ao Senhor Ministro de Estado da Fazenda a estimativa de impacto orçamentário e financeiro decorrente do Projeto de Lei nº 1.525/2019, que cria a Zona Franca da Baixada Fluminense, no Estado do Rio de Janeiro."]}, {"item_id": "C14", "tamanho": 3, "ementas": ["(2024) Requer informações ao Senhor Fernando Haddad, Ministro de Estado da Fazenda, sobre a execução do Programa Pé de Meia, instituído pela Lei nº 14.818, de 16 de janeiro de 2024, e regulamentado pelo Decreto n° 11.901, de 26 de janeiro de 2024. A operacionalização de parte dos incentivos que esse Programa prevê tem sido realizada pela Caixa Econômica Federal, instituição financeira pública vinculada a essa Pasta Ministerial, por meio da Caixa Administradora do Fundo de Garantia de Operações de Crédito Educativo – FGEDUC.", "(2024) Requer informações ao Senhor Fernando Haddad, Ministro de Estado da Fazenda, sobre a execução do Programa Pé de Meia, instituído pela Lei nº 14.818, de 16 de janeiro de 2024, e regulamentado pelo Decreto n° 11.901, de 26 de janeiro de 2024. A operacionalização dos incentivos que esse Programa prevê tem sido realizada pela Caixa Econômica Federal, instituição financeira pública vinculada a essa Pasta Ministerial, por meio da Caixa Administradora do Fundo de Custeio da Poupança de Incentivo à Permanência e Conclusão Escolar para Estudantes do Ensino Médio – FIPEM.", "(2024) Requer informações ao Senhor Camilo Sobreira de Santana, Ministro de Estado da Educação, sobre a execução do Programa Pé de Meia, instituído pela Lei nº 14.818, de 16 de janeiro de 2024, e regulamentado pelo Decreto n° 11.901, de 26 de janeiro de 2024."]}, {"item_id": "C15", "tamanho": 5, "ementas": ["(2024) Solicita informações à Ministra dos Povos Indígenas, Sra. Sonia Guajajara, sobre a atuação da Fundação Nacional dos Povos Indígenas e do Ministério dos Povos Indígenas sobre a concessão de certidões de nascimento a indígenas de nacionalidade paraguaia na região do oeste do Estado do Paraná.", "(2025) Solicita ao Ministro de Estado da Justiça e Segurança Pública informações sobre a atuação da Fundação Nacional dos Povos Indígenas e do Ministério dos Povos Indígenas sobre a qualificação das reivindicações de terras tradicionalmente ocupadas por indígenas e reservas indígenas.", "(2025) Solicita à Ministra de Estado dos Povos Indígenas informações sobre a atuação da Fundação Nacional dos Povos Indígenas e do Ministério dos Povos Indígenas sobre a qualificação das reivindicações de terras tradicionalmente ocupadas por indígenas e reservas indígenas.", "(2025) Solicita à Ministra de Estado dos Povos Indígenas informações sobre a atuação da Fundação Nacional dos Povos Indígenas e do Ministério dos Povos Indígenas sobre a qualificação das reivindicações de terras tradicionalmente ocupadas por indígenas e reservas indígenas.", "(2024) Solicita à Ministra de Estado dos Povos Indígenas informações sobre a atuação da Fundação Nacional dos Povos Indígenas e do Ministério dos Povos Indígenas sobre a concessão de certidões de nascimento a indígenas de nacionalidade paraguaia na região do oeste do Estado do Paraná."]}, {"item_id": "C16", "tamanho": 2, "ementas": ["(2026) Solicita ao Excelentíssimo Senhor Ministro de Estado da Fazenda, Dario Durigan, esclarecimentos oficiais sobre a iminência de um novo tarifaço comercial de até 37,5% contra produtos brasileiros, os bastidores do encerramento precoce do grupo de trabalho bilateral Brasil–Estados Unidos e as medidas econômicas e regulatórias adotadas pelo Governo Federal para evitar a aplicação das sanções comerciais decorrentes das investigações conduzidas com fundamento na Seção 301 da legislação norte-americana.", "(2026) Solicita ao Excelentíssimo Senhor Ministro de Estado das Relações Exteriores, Mauro Vieira, esclarecimentos oficiais sobre a iminência de um novo tarifaço comercial de até 37,5% contra produtos brasileiros, os bastidores do encerramento precoce do grupo de trabalho bilateral e o impacto diplomático de denúncias de corrupção e ingerência política no sistema financeiro."]}, {"item_id": "C17", "tamanho": 5, "ementas": ["(2023) Requer, nos termos constitucionais e regimentais, o encaminhamento, por meio da Mesa Diretora desta Casa, de pedido de informações ao Ministro de Estado das Relações Exteriores, Embaixador Mauro Vieira, relacionadas à doação de medicamentos para a República de Cuba", "(2023) Requer, nos termos constitucionais e regimentais, o encaminhamento, por meio da Mesa Diretora desta Casa, de pedido de informações ao Ministro de Estado das Relações Exteriores, Embaixador Mauro Vieira, relacionadas à recusa da venda de 450 ambulâncias blindadas Guarani à Ucrânia", "(2023) Requer, nos termos constitucionais e regimentais, o encaminhamento, por meio da Mesa Diretora desta Casa, de pedido de informações ao Ministro-Chefe da Casa Civil, Senhor Rui Costa dos Santos, relacionados à montagem da comitiva do Governo Brasileiro para realização de viagem à República Popular da China", "(2026) Requer, nos termos constitucionais e regimentais, o encaminhamento, por meio da Mesa Diretora desta Casa, de pedido ao Ministro de Estado da Defesa para que apresente complementação detalhada ao Requerimento de Informação nº 81/2026-CREDN, que deu origem ao RIC 1826/2026, em razão do não atendimento dos 18 questionamentos nele apresentados, com destaque para a necessidade de respostas completas, individuais e fundamentadas, sob alerta para o descumprimento do dever de prestar informações contido no artigo 50, § 2º da Constituição Federal.", "(2026) Requer, nos termos constitucionais e regimentais, o encaminhamento, por meio da Mesa Diretora desta Casa, de pedido ao Ministro de Estado da Defesa para que apresente complementação detalhada ao Requerimento de Informação nº 82/2026-CREDN (RIC 1827/2026), em razão do não atendimento adequado ou respostas insatisfatórias aos 10 questionamentos formulados, com destaque para a necessidade de respostas claras, individualizadas e devidamente fundamentadas, sob alerta para o descumprimento do dever de prestar informações contido no artigo 50, § 2º da Constituição Federal."]}, {"item_id": "C18", "tamanho": 15, "ementas": ["(2024) Requeiro a V. Exª, com base no art. 50 da Constituição Federal, e na forma dos arts. 115 e 116 do Regimento Interno que, ouvida a Mesa, sejam solicitadas informações à Ministra de Estado da Saúde sobre a estimativa de impacto orçamentário e financeiro decorrente da aprovação do Projeto de Lei nº 6.107/2023, de autoria do Deputado Dr. Zacharias Calil, que “Institui programa de prevenção e profilaxia de doenças e agravos no âmbito do Sistema Único de Saúde (SUS), mediante o uso de células-tronco mesenquimais e de oxigenoterapia hiperbárica”, bem como do Substitutivo da Comissão de Saúde.", "(2024) Requeiro a V. Exª, com base no art. 50 da Constituição Federal, e na forma dos arts. 115 e 116 do Regimento Interno que, ouvida a Mesa, sejam solicitadas informações à Ministra de Estado da Saúde sobre a estimativa de impacto orçamentário e financeiro decorrente da aprovação do Projeto de Lei nº 636/2021, que concede indenização e tratamento médico aos servidores da extinta Superintendência de Campanha de Saúde Pública SUCAM, contaminados pelos inseticidas DDT e Malathion, bem como do Substitutivo aprovado na então Comissão de Seguridade Social e Família.", "(2024) Requeiro a V. Exª, com base no art. 50 da Constituição Federal, e na forma dos arts. 115 e 116 do Regimento Interno que, ouvida a Mesa, sejam solicitadas informações ao Ministro de Estado da Fazenda sobre a estimativa de impacto orçamentário e financeiro decorrente da aprovação do Projeto de Lei nº 6.085/2023, de autoria da Comissão de Saúde, que “altera a Lei nº 8.080, de 19 de setembro de 1990, para instituir o Subsistema de Atenção às Doenças Raras, no âmbito do Sistema Único de Saúde”.", "(2024) Requeiro a V. Exª, com base no art. 50 da Constituição Federal, e na forma dos arts. 115 e 116 do Regimento Interno que, ouvida a Mesa, sejam solicitadas informações ao Ministro de Estado da Fazenda sobre a estimativa de impacto orçamentário e financeiro decorrente da aprovação do Projeto de Lei nº 6.085/2023, de autoria da Comissão de Saúde, que “altera a Lei nº 8.080, de 19 de setembro de 1990, para instituir o Subsistema de Atenção às Doenças Raras, no âmbito do Sistema Único de Saúde”.", "(2025) Requeiro a V. Exª, com base no art. 50 da Constituição Federal, e na forma dos arts. 115 e 116 do Regimento Interno que, ouvida a Mesa, sejam solicitadas informações ao Ministro de Estado do Planejamento e Orçamento sobre a estimativa de impacto orçamentário e financeiro decorrente da aprovação do Projeto de Lei nº 2.543, de 2024, de autoria do Deputado Rafael Brito, que Institui a Política Nacional de Promoção ao Bem-Estar Coletivo e dá outras providências.", "(2025) Requeiro a V. Exª, com base no art. 50 da Constituição Federal, e na forma dos arts. 115 e 116 do Regimento Interno que, ouvida a Mesa, sejam solicitadas informações ao Ministro de Estado da Saúde sobre a estimativa de impacto orçamentário e financeiro decorrente da aprovação do Projeto de Lei nº 2.543, de 2024, de autoria do Deputado Rafael Brito, que “Institui a Política Nacional de Promoção ao Bem-Estar Coletivo e dá outras providências”", "(2025) Requeiro a V. Exª, com base no art. 50 da Constituição Federal, e na forma dos arts. 115 e 116 do Regimento Interno que, ouvida a Mesa, sejam solicitadas informações ao Ministro de Estado da Fazenda sobre a estimativa de impacto orçamentário e financeiro decorrente da aprovação do Projeto de Lei nº 9.214, de 2017, de autoria do Senado Federal, que altera a Lei nº 8.080, de 19 de setembro de 1990, para determinar que o produto da arrecadação de impostos federais incidentes sobre medicamentos e derivados do tabaco e sobre os lucros apurados das empresas produtoras desses bens seja vinculado ao Fundo Nacional de Saúde (FNS).", "(2025) Requeiro a V. Exª, com base no art. 50 da Constituição Federal, e na forma dos arts. 115 e 116 do Regimento Interno que, ouvida a Mesa, sejam solicitadas informações ao Ministro de Estado da Saúde sobre a estimativa de impacto orçamentário e financeiro decorrente da aprovação do Projeto de Lei nº 9.214, de 2017, de autoria do Senado Federal, que altera a Lei nº 8.080, de 19 de setembro de 1990, para determinar que o produto da arrecadação de impostos federais incidentes sobre medicamentos e derivados do tabaco e sobre os lucros apurados das empresas produtoras desses bens seja vinculado ao Fundo Nacional de Saúde (FNS).", "(2024) Solicita informações ao Ministro de Estado da Fazenda sobre a estimativa de impacto orçamentário e financeiro decorrente da aprovação do Projeto de Lei nº 2.093, de 2023.", "(2025) Solicita informações ao Ministro de Estado da Fazenda sobre a estimativa de impacto orçamentário e financeiro decorrente da aprovação do Projeto de Lei nº 1.721, de 2022."]}]}</script>
+  <script>
+    (() => {
+      const STORAGE_KEY = "s3_colisao_18_v1";
+      const PREFIXO_ARQ = "resp_03_colisao_18";
+      const PAYLOAD = JSON.parse(document.getElementById('dados-formulario').textContent);
+
+      const elAval = document.getElementById('input-avaliador');
+      const elArea = document.getElementById('area-item');
+      const elProg = document.getElementById('barra-progresso');
+      const elCont = document.getElementById('contador-progresso');
+      const elIdx = document.getElementById('indice-atual');
+      const elStatus = document.getElementById('status-msg');
+      const elImportFile = document.getElementById('input-importar-arquivo');
+
+      let estado = { avaliador: '', respostas: {}, indice: 0 };
+      try {
+        const salvo = localStorage.getItem(STORAGE_KEY);
+        if (salvo) estado = Object.assign(estado, JSON.parse(salvo));
+      } catch (_) {}
+      elAval.value = estado.avaliador || '';
+
+      function salvar(msg) {
+        estado.avaliador = elAval.value.trim();
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(estado)); } catch (_) {}
+        atualizarProgresso();
+        if (msg) { elStatus.textContent = msg; }
+      }
+
+      function el(tag, attrs, text) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) {
+            if (k === 'className') node.className = v;
+            else node.setAttribute(k, v);
+          }
+        }
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      
+      function itemCompleto(it) { return estado.respostas[it.item_id] !== undefined; }
+      function atualizarProgresso() {
+        const done = PAYLOAD.itens.filter(itemCompleto).length;
+        elProg.max = PAYLOAD.itens.length;
+        elProg.value = done;
+        elCont.textContent = `${done} / ${PAYLOAD.itens.length} respondidos`;
+      }
+      function renderizar() {
+        const it = PAYLOAD.itens[estado.indice];
+        elIdx.textContent = `Grupo ${estado.indice + 1} de ${PAYLOAD.itens.length} (${it.item_id})`;
+        elArea.textContent = '';
+
+        const card = el('section', { className: 'card' });
+        card.appendChild(el('h2', null, `Grupo ${it.item_id} — ${it.tamanho} RICs (exibindo ${it.ementas.length})`));
+        const ul = el('ul', { className: 'list-ementas' });
+        for (const txt of it.ementas) ul.appendChild(el('li', null, txt));
+        card.appendChild(ul);
+
+        const fs = el('fieldset');
+        fs.appendChild(el('legend', null, 'Veredito sobre este conjunto de ementas'));
+        const row = el('div', { className: 'radio-row' });
+        const atual = estado.respostas[it.item_id];
+        const opcoes = [
+          ['colisao_confirmada', '1 — Colisão de fórmula confirmada'],
+          ['misto_parcial', '2 — Misto / Parcial'],
+          ['grupo_valido', '3 — Grupo válido (falso descarte)'],
+        ];
+        for (const [val, txt] of opcoes) {
+          const rid = `opt-${it.item_id}-${val}`;
+          const lbl = el('label', { className: 'radio-opt', for: rid });
+          const inp = el('input', { type: 'radio', id: rid, name: `resp-${it.item_id}`, value: val });
+          if (atual === val) inp.checked = true;
+          inp.addEventListener('change', () => {
+            estado.respostas[it.item_id] = val;
+            salvar(`Salvo ${it.item_id} = ${val}`);
+          });
+          lbl.appendChild(inp);
+          lbl.appendChild(document.createTextNode(txt));
+          row.appendChild(lbl);
+        }
+        fs.appendChild(row);
+        card.appendChild(fs);
+        elArea.appendChild(card);
+      }
+      document.addEventListener('keydown', (e) => {
+        if (document.activeElement === elAval || e.isComposing) return;
+        const it = PAYLOAD.itens[estado.indice];
+        const mapK = { '1': 'colisao_confirmada', '2': 'misto_parcial', '3': 'grupo_valido' };
+        if (mapK[e.key]) {
+          estado.respostas[it.item_id] = mapK[e.key];
+          if (estado.indice < PAYLOAD.itens.length - 1) estado.indice++;
+          salvar(`Salvo ${it.item_id} = ${mapK[e.key]}`);
+          renderizar();
+        } else if (e.key === 'ArrowRight' && estado.indice < PAYLOAD.itens.length - 1) {
+          estado.indice++; salvar(); renderizar();
+        } else if (e.key === 'ArrowLeft' && estado.indice > 0) {
+          estado.indice--; salvar(); renderizar();
+        }
+      });
+    
+
+      elAval.addEventListener('input', () => salvar('Avaliador salvo.'));
+      document.getElementById('btn-anterior').addEventListener('click', () => {
+        if (estado.indice > 0) { estado.indice--; salvar(); renderizar(); }
+      });
+      document.getElementById('btn-proximo').addEventListener('click', () => {
+        if (estado.indice < PAYLOAD.itens.length - 1) { estado.indice++; salvar(); renderizar(); }
+      });
+      document.getElementById('btn-proximo-pendente').addEventListener('click', () => {
+        const prox = PAYLOAD.itens.findIndex((it) => !itemCompleto(it));
+        if (prox >= 0) { estado.indice = prox; salvar(); renderizar(); }
+        else { elStatus.textContent = 'Todos os itens já foram preenchidos!'; }
+      });
+      document.getElementById('btn-exportar').addEventListener('click', () => {
+        const aval = (elAval.value.trim() || 'sem_nome').replace(/[^a-zA-Z0-9_-]/g, '_');
+        const out = {
+          tarefa: PAYLOAD.tarefa,
+          seed: PAYLOAD.seed,
+          avaliador: elAval.value.trim() || 'sem_nome',
+          exportado_em_utc: new Date().toISOString(),
+          total_itens: PAYLOAD.itens.length,
+          respondidos: PAYLOAD.itens.filter(itemCompleto).length,
+          respostas: estado.respostas,
+        };
+        const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${PREFIXO_ARQ}_${aval}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        salvar(`Exportado ${a.download} (${out.respondidos}/${out.total_itens}).`);
+      });
+      document.getElementById('btn-importar').addEventListener('click', () => elImportFile.click());
+      elImportFile.addEventListener('change', (ev) => {
+        const arq = ev.target.files[0];
+        if (!arq) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imp = JSON.parse(reader.result);
+            if (imp.respostas) estado.respostas = imp.respostas;
+            if (imp.avaliador) { estado.avaliador = imp.avaliador; elAval.value = imp.avaliador; }
+            salvar('Backup importado com sucesso.');
+            renderizar();
+          } catch (_) { elStatus.textContent = 'Erro ao ler JSON importado.'; }
+        };
+        reader.readAsText(arq);
+      });
+
+      atualizarProgresso();
+      renderizar();
+    })();
+  </script>
+</body>
+</html>

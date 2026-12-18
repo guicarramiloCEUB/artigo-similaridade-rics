@@ -2,6 +2,17 @@
 
 Repositório de organização do artigo científico, histórico cronológico, protocolo experimental global e execução reproduzível das 4 sprints experimentais sobre o sistema **Infoco** + **service-nlp**.
 
+## Ambiente Virtual Independente
+
+Este repositório possui ambiente Python próprio (3.13), sem depender dos `.venv` do `infoco` ou `service-nlp`:
+
+```bash
+cd /home/guicarramilo/git/artigo-similaridade-rics
+uv sync                          # recomendado (cria .venv a partir de pyproject.toml + uv.lock)
+# ou via pip:
+# python -m venv .venv && .venv/bin/pip install -r requirements.txt
+```
+
 ## Estrutura de Diretórios
 
 ```text
@@ -37,6 +48,6 @@ artigo-similaridade-rics/
 | Sprint | Foco | Status |
 | :--- | :--- | :--- |
 | **Sprint 1** | Higienização, congelamento do *snapshot* (`N = 20.166`), baseline `mBERT` e cache `ParadeDB` | **Concluída (`APROVADO — 0 erros`)** |
-| **Sprint 2** | Execução dos experimentos automáticos (Exps. 1, 2, 3 e 5) com estatística | **Liberada (Exps. 1, 2, 3 e 5B 100% offline!)** |
-| **Sprint 3** | Avaliação humana cega com 2 avaliadores (Precisão, `COLISAO_FORMULA`, Rotulagem A/B e $\kappa$ de Cohen) | Aguardando Sprint 1/2 |
+| **Sprint 2** | Execução dos experimentos automáticos em 4 degraus lineares (`mBERT → v0 → v1 → v2 → Grafo N-N → Rotulagem`) | **Concluída (Degraus 1–4 completos)** |
+| **Sprint 3** | Avaliação humana cega com 2 avaliadores (*TREC Pooling*, Precisão 100 pares, `COLISAO_FORMULA`, Rotulagem A/B e $\kappa$ de Cohen) | **Pronta para iniciar (amostras congeladas!)** |
 | **Sprint 4** | Figuras vetoriais finais, redação definitiva (SBC/IEEE) e auditoria de citações | Aguardando Sprints 2 e 3 |

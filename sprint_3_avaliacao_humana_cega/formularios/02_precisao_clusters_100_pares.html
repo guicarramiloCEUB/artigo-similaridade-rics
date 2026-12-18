@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Avaliação Cega 02 — Precisão Clusters TEMATICO (100 pares)</title>
+  <style>
+:root {
+  color-scheme: light dark;
+  --bg-light: #f6f7f9;
+  --bg-dark: #111317;
+  --card-light: #ffffff;
+  --card-dark: #1a1d24;
+  --text-light: #1a1f29;
+  --text-dark: #eceff4;
+  --muted-light: #525d70;
+  --muted-dark: #9aa5b8;
+  --border-light: #d0d7e2;
+  --border-dark: #303746;
+  --brand-light: #0b57d0;
+  --brand-dark: #7cacf8;
+  --brand-text-light: #ffffff;
+  --brand-text-dark: #081c3a;
+  --ok-light: #137333;
+  --ok-dark: #81c995;
+  --warn-light: #b06000;
+  --warn-dark: #fdd663;
+  --bg: var(--bg-light);
+  --card: var(--card-light);
+  --text: var(--text-light);
+  --muted: var(--muted-light);
+  --border: var(--border-light);
+  --brand: var(--brand-light);
+  --brand-text: var(--brand-text-light);
+  --ok: var(--ok-light);
+  --warn: var(--warn-light);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--bg-dark);
+    --card: var(--card-dark);
+    --text: var(--text-dark);
+    --muted: var(--muted-dark);
+    --border: var(--border-dark);
+    --brand: var(--brand-dark);
+    --brand-text: var(--brand-text-dark);
+    --ok: var(--ok-dark);
+    --warn: var(--warn-dark);
+  }
+}
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --card: light-dark(var(--card-light), var(--card-dark));
+    --text: light-dark(var(--text-light), var(--text-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --brand: light-dark(var(--brand-light), var(--brand-dark));
+    --brand-text: light-dark(var(--brand-text-light), var(--brand-text-dark));
+    --ok: light-dark(var(--ok-light), var(--ok-dark));
+    --warn: light-dark(var(--warn-light), var(--warn-dark));
+  }
+}
+html { accent-color: var(--brand); }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+}
+.skip-link:where(:not(:focus-within, :active)) {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 0.9rem 1.25rem;
+}
+.header-inner, main {
+  max-width: 980px;
+  margin-inline: auto;
+}
+main { padding: 1.25rem; }
+h1 { font-size: 1.25rem; margin: 0 0 0.4rem 0; }
+h2 { font-size: 1.05rem; margin: 0 0 0.5rem 0; }
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-block-start: 0.6rem;
+}
+label { font-weight: 600; font-size: 0.92rem; }
+input[type="text"], select {
+  font: inherit;
+  font-size: max(1rem, 0.95em);
+  padding: 0.45rem 0.65rem;
+  min-block-size: 40px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+button {
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  min-block-size: 40px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+}
+button.primary {
+  background: var(--brand);
+  color: var(--brand-text);
+  border-color: var(--brand);
+}
+:where(button, input, select, a):focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+progress {
+  inline-size: 100%;
+  block-size: 10px;
+  margin-block-start: 0.5rem;
+}
+.rubrica, .card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+  margin-block-end: 1rem;
+}
+.rubrica { font-size: 0.9rem; }
+.rubrica ul { margin: 0.35rem 0 0 1.2rem; padding: 0; }
+.doc-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  margin-block-end: 0.85rem;
+}
+.doc-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  margin-block-end: 0.25rem;
+}
+.doc-text { margin: 0; white-space: pre-wrap; font-size: 0.98rem; }
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-block: 0.75rem;
+}
+legend { font-weight: 700; padding-inline: 0.35rem; font-size: 0.92rem; }
+.radio-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-start: 0.35rem;
+}
+.radio-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 44px;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--bg);
+}
+.radio-opt:has(input:checked) {
+  border-color: var(--brand);
+  box-shadow: inset 0 0 0 1px var(--brand);
+}
+.nav-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-block-start: 1rem;
+}
+.status-banner {
+  font-size: 0.88rem;
+  color: var(--ok);
+  min-block-size: 1.3rem;
+}
+.kbd {
+  display: inline-block;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.05rem 0.35rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.82rem;
+}
+.list-ementas { margin: 0.4rem 0 0 1.1rem; padding: 0; }
+.list-ementas li { margin-block-end: 0.45rem; font-size: 0.94rem; }
+.ab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.85rem;
+  margin-block: 0.75rem;
+}
+.ab-title { font-size: 1.05rem; font-weight: 700; margin: 0.25rem 0 0 0; }
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Ir para o formulário</a>
+  <header>
+    <div class="header-inner">
+      <div class="meta-row">
+        <h1>02 · Avaliação Cega — Precisão dos Clusters TEMATICO</h1>
+        <span id="contador-progresso" aria-live="off">0 / 0</span>
+      </div>
+      <progress id="barra-progresso" max="1" value="0" aria-label="Progresso da avaliação"></progress>
+      <div class="controls-bar">
+        <label for="input-avaliador">Avaliador:</label>
+        <input id="input-avaliador" name="avaliador" type="text" placeholder="ex.: avaliador_1" autocomplete="name" autocorrect="off" spellcheck="false">
+        <button id="btn-proximo-pendente" type="button">Ir para próximo pendente</button>
+        <button id="btn-exportar" type="button" class="primary">Exportar JSON</button>
+        <button id="btn-importar" type="button">Importar JSON</button>
+        <input id="input-importar-arquivo" type="file" accept="application/json" hidden>
+        <span id="status-msg" class="status-banner" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </header>
+  <main id="conteudo-principal" tabindex="-1">
+    <section class="rubrica" aria-label="Rubrica de avaliação">
+      
+      <strong>Rubrica (Exp. 4A — Precisão dos Clusters TEMATICO, avaliação cega):</strong>
+      Atalhos: <span class="kbd">0</span> <span class="kbd">1</span> <span class="kbd">2</span> selecionam e avançam · <span class="kbd">←</span> / <span class="kbd">→</span> navegam.
+      <ul>
+        <li><strong>0 — Não relacionado (Falso Positivo):</strong> temas distintos; não deveriam estar no mesmo grupo.</li>
+        <li><strong>1 — Parcialmente relacionado:</strong> mesma grande área, mas objetos específicos diferentes.</li>
+        <li><strong>2 — Mesmo tema (Verdadeiro Positivo Estrito):</strong> agrupamento plenamente justificado para coesão de resposta.</li>
+      </ul>
+    
+    </section>
+    <form id="form-avaliacao" novalidate>
+      <div id="area-item"></div>
+      <nav class="nav-footer" aria-label="Navegação entre itens">
+        <div>
+          <button id="btn-anterior" type="button">← Anterior</button>
+          <button id="btn-proximo" type="button">Próximo →</button>
+        </div>
+        <span id="indice-atual"></span>
+      </nav>
+    </form>
+  </main>
+  <script id="dados-formulario" type="application/json">{"tarefa": "exp4a_precisao_tematico_100", "seed": 19372, "itens": [{"item_id": "P001", "grupo_label": "Par Temático 1 de 100", "ano_a": 2024, "ementa_a": "Requer que sejam solicitadas informações ao Ministério da Saúde, sobre o Protocolo Clínico de Diretrizes Terapêuticas (PCDT) PCDT de Doença de Crohn.", "ano_b": 2026, "ementa_b": "Requer informações sobre o alegado não fornecimento de hidrocortisona, no âmbito do SUS, segundo especialistas do assunto, para o tratamento da Hiperplasia Adrenal Congênita, e sobre a Chamada Pública n° 86/2025 da Comissão Nacional de Incorporação de Tecnologias no Sistema Único de Saúde (CONITEC), que realiza consulta pública acerca desse medicamento."}, {"item_id": "P002", "grupo_label": "Par Temático 2 de 100", "ano_a": 2025, "ementa_a": "Requer informações ao Ministro de Estado Chefe da Controladoria-Geral da União, Sr. Vinícius de Carvalho, sobre auditorias, mecanismos de controle, integridade e prevenção a fraudes na execução e ampliação do Programa Bolsa Família, especialmente quanto à inclusão de pessoas em situação de rua e famílias em insegurança alimentar como grupos prioritários.", "ano_b": 2025, "ementa_b": "Requer informações ao Ministro de Estado do Desenvolvimento e Assistência Social, Família e Combate à Fome, Sr. Wellington Dias, sobre os critérios de priorização, a governança de dados, a execução orçamentária, o monitoramento de resultados e a fundamentação político-econômica da inclusão de pessoas em situação de rua e famílias em insegurança alimentar no Programa Bolsa Família."}, {"item_id": "P003", "grupo_label": "Par Temático 3 de 100", "ano_a": 2026, "ementa_a": "Solicita ao Sr. Ministro-chefe da casa civil, informações acerca da coordenação interministerial, diretrizes estratégicas e medidas governamentais, adotadas para o enfrentamento da atuação de facções criminosas transnacionais no Brasil, em especial da organização conhecida como Tren de Aragua.", "ano_b": 2026, "ementa_b": "Requer informações ao Ministério da Educação acerca dos critérios de avaliação, seleção, validação de conteúdo e eventuais vieses ideológicos nos materiais didáticos distribuídos por meio do Programa Nacional do Livro e do Material Didático – PNLD."}, {"item_id": "P004", "grupo_label": "Par Temático 4 de 100", "ano_a": 2024, "ementa_a": "Requer do Ministro de Estado de Integração e Desenvolvimento Regional, Senhor Waldez Góes, informações a respeito das ações a serem adotadas em relação ao período de estiagem no Amazonas – em Apuí, em face ao início da decretação de emergência dos Municípios.", "ano_b": 2024, "ementa_b": "Requer do Ministro de Estado de Integração e Desenvolvimento Regional, Senhor Waldez Góes, informações a respeito das ações a serem adotadas em relação ao período de estiagem no Amazonas – em Urucurituba, em face ao início da decretação de emergência dos Municípios."}, {"item_id": "P005", "grupo_label": "Par Temático 5 de 100", "ano_a": 2024, "ementa_a": "Requer informações ao Ministério dos Povos Indígenas acerca do quantitativo no ano de 2024, da população indígena que reside no município de Tonantins.", "ano_b": 2024, "ementa_b": "Requer informações ao Ministério dos Povos Indígenas acerca do quantitativo no ano de 2024, da população indígena que reside no município de Tabatinga"}, {"item_id": "P006", "grupo_label": "Par Temático 6 de 100", "ano_a": 2025, "ementa_a": "Requer ao Ministro de Estado da Fazenda, a estimativa de impacto orçamentário e financeiro do PL nº 4.256/2019, de autoria do Senador Fabiano Contarato, que “Altera a Lei n.º 10.826, de 22 de dezembro de 2003 (Estatuto do Desarmamento), para autorizar o porte de arma aos agentes de segurança socioeducativos e aos oficiais de justiça”.", "ano_b": 2025, "ementa_b": "Solicita a Ministra de Estado da Gestão e da Inovação em Serviços Públicos (MGI) a estimativa de impacto orçamentário e financeiro do Projeto de Lei 2.714/2020, que altera a Lei nº 13.146, de 6 de julho de 2015 (Estatuto da Pessoa com Deficiência), e a Lei nº 10.741, de 1º de outubro de 2003 (Estatuto do Idoso), para garantir o direito de receber, na residência, os comprovantes de rendimentos para a finalidade do ajuste anual do Imposto de Renda às pessoas com qualquer deficiência e aos cidadãos com mais de 60 anos de idade."}, {"item_id": "P007", "grupo_label": "Par Temático 7 de 100", "ano_a": 2023, "ementa_a": "Requer ao Ministro da Integração e do Desenvolvimento Regional, Sr. Antônio Waldez Góes da Silva, informações acerca do convênio nº 893832, com o Município de Eirunepé/AM, para  pavimentação, no valor de R$ 19.150.215,00 (dezenove milhões e cento e cinquenta mil e duzentos e quinze reais), que encontra-se em status de paralisado/inacabado pelo Painel Informativo de Acompanhamento de Obras Paralisadas do Tribunal de Contas da União.", "ano_b": 2023, "ementa_b": "Requer ao Ministro das Cidades, Sr. Jader Barbalho Filho, informações acerca do convênio nº 899773, com o município de Itacoatiara/AM, para recapeamento das ruas do município, no valor de R$960.019,00 (novecentos e sessenta mil e dezenove reais), que encontra-se em status de paralisado/inacabado pelo Painel Informativo de Acompanhamento de Obras Paralisadas do Tribunal de Contas da União."}, {"item_id": "P008", "grupo_label": "Par Temático 8 de 100", "ano_a": 2023, "ementa_a": "Requer, nos termos constitucionais e regimentais, que sejam prestadas informações pelo Ministro de Estado da Justiça e Segurança Pública, Sr. Flávio Dino de Castro e Costa, acerca da viagem ao Complexo da Maré, no Rio de Janeiro, em 13/03/23.", "ano_b": 2023, "ementa_b": "Requer, nos termos constitucionais e regimentais, que sejam prestadas informações pelo Advogado-Geral da União, Sr. Jorge Messias, relativo a viagem do Sr. Flávio Dino de Castro  e Costa, Ministro de Estado da Justiça e Segurança Pública, ao Complexo da Maré, no Rio de Janeiro, em 13/03/23."}, {"item_id": "P009", "grupo_label": "Par Temático 9 de 100", "ano_a": 2024, "ementa_a": "Requeiro a V. Exª, com base no art. 50 da Constituição Federal, e na forma dos arts. 115 e 116 do Regimento Interno que, ouvida a Mesa, sejam solicitadas informações ao Ministro de Estado da Fazenda da estimativa de impacto orçamentário e financeiro decorrente da aprovação do Projeto de Lei nº 938/2024, de autoria da Deputada Flávia Morais, que “Institui a Carteira de Identificação da Pessoa com Lúpus e dá outras providências”.", "ano_b": 2024, "ementa_b": "Requeiro a V. Exª, com base no art. 50 da Constituição Federal, e na forma dos arts. 115 e 116 do Regimento Interno que, ouvida a Mesa, sejam solicitadas informações à Ministra de Estado da Saúde sobre a estimativa de impacto orçamentário e financeiro decorrente da aprovação do Projeto de Lei nº 6.085/2023, de autoria da Comissão de Saúde, que “altera a Lei nº 8.080, de 19 de setembro de 1990, para instituir o Subsistema de Atenção às Doenças Raras, no âmbito do Sistema Único de Saúde”."}, {"item_id": "P010", "grupo_label": "Par Temático 10 de 100", "ano_a": 2023, "ementa_a": "Requer informações ao Senhor Rafael Vitale Rodrigues, Diretor Geral da Agência Nacional de Transporte Terrestres - ANTT, sobre a última minuta de resolução, que dispõe sobre a prestação do serviço regular de transporte rodoviário coletivo interestadual de passageiros sob o regime de autorização.", "ano_b": 2026, "ementa_b": "Requer informações ao Ministro de Estado dos Transportes, Sr. George Santoro, ouvida a Agência Nacional de Transportes Terrestres (ANTT), sobre os efeitos da suspensão e a retomada da Primeira Janela Extraordinária da ANTT sobre a oferta de transporte rodoviário interestadual de passageiros no Estado de São Paulo."}, {"item_id": "P011", "grupo_label": "Par Temático 11 de 100", "ano_a": 2025, "ementa_a": "Solicita informações ao Ministério das Cidades sobre o programa MINHA CASA, MINHA VIDA no município de SENADOR GUIOMARD, no Estado do Acre.", "ano_b": 2025, "ementa_b": "Solicita informações ao Ministério das Cidades sobre o programa MINHA CASA, MINHA VIDA no município de TARAUACÁ, no Estado do Acre."}, {"item_id": "P012", "grupo_label": "Par Temático 12 de 100", "ano_a": 2024, "ementa_a": "Requer informação ao Ministério da Pesca e Aquicultura acerca da governança e avaliação das políticas públicas direcionadas ao Estado do Rio de Janeiro.", "ano_b": 2024, "ementa_b": "Requer informação ao Ministério da Educação acerca da governança e avaliação das políticas públicas direcionadas ao Estado do Rio de Janeiro."}, {"item_id": "P013", "grupo_label": "Par Temático 13 de 100", "ano_a": 2026, "ementa_a": "Solicita informações ao Ministro de Estado de Portos e Aeroportos acerca da atuação da Agência Nacional de Aviação Civil (ANAC) na fiscalização dos serviços prestados pelas companhias aéreas e na proteção dos consumidores.", "ano_b": 2026, "ementa_b": "Solicita informações ao Sr. Ministro da Fazenda, acerca dos critérios, estudos e análises que fundamentaram o bloqueio orçamentário incidente sobre a Agência Nacional de Aviação Civil – ANAC, bem como das avaliações de impacto decorrentes da medida."}, {"item_id": "P014", "grupo_label": "Par Temático 14 de 100", "ano_a": 2023, "ementa_a": "Solicita informações ao Ministro das Comunicações, acerca dos prazos para instalação e funcionamento do sinal do 5G, no Município de Alvarães, na comunidade de Nogueira, no Estado do Amazonas.", "ano_b": 2023, "ementa_b": "Solicita informações ao Ministro das Comunicações, acerca dos prazos para instalação e funcionamento do sinal do 5G, no Município de Silves, na Comunidade de Cristo Rei, no Estado do Amazonas."}, {"item_id": "P015", "grupo_label": "Par Temático 15 de 100", "ano_a": 2024, "ementa_a": "Solicita ao Ministro de Estado de Minas e Energia informações sobre a transferência do controle da Amazonas Energia para a Âmbar, empresa controlada pela holding J&F, dos irmãos Wesley e Joesley Batista.", "ano_b": 2026, "ementa_b": "Requer do Excelentíssimo Ministro das Relações Exteriores, informações sobre a classificação de sigilo de cinco anos imposta a documentos e telegramas diplomáticos do Itamaraty, relacionados aos empresários Joesley e Wesley Batista, do grupo J&F/JBS"}, {"item_id": "P016", "grupo_label": "Par Temático 16 de 100", "ano_a": 2023, "ementa_a": "Requer informações adicionais à Ministra da Cultura, Sra. Margareth Menezes, sobre a utilização de aeronaves do Comando da Aeronáutica para transporte aéreo nos dias em que especifica, tendo em vista o disposto no art. 6º do Decreto nº 10.267, de 5 de março de 2020.", "ano_b": 2023, "ementa_b": "Requer informações adicionais ao Ministro da Fazenda, Sr. Fernando Haddad, sobre a utilização de aeronaves do Comando da Aeronáutica para transporte aéreo nos dias em que especifica, tendo em vista o disposto no art. 6º do Decreto nº 10.267, de 5 de março de 2020."}, {"item_id": "P017", "grupo_label": "Par Temático 17 de 100", "ano_a": 2023, "ementa_a": "Requer ao Ministro da Integração e do Desenvolvimento Regional, Sr. Antônio Waldez Góes da Silva, informações acerca do convênio nº 890639, com o Município de Fonte Boa/AM, para pavimentação da estrada do Tupé no mesmo município, no valor de R$ 6.149.181,00 (seis milhões e cento e quarenta e nove mil e cento e oitenta e um reais), que encontra-se em status de paralisado/inacabado pelo Painel Informativo de Acompanhamento de Obras Paralisadas do Tribunal de Contas da União.", "ano_b": 2023, "ementa_b": "Requer à Ministra do Esporte, Sra. Ana Beatriz Moser, informações acerca do convênio nº 799014, com o Município do Careiro/AM, para a construção de ginásio poliesportivo no município, no valor de R$920.000,00 (novecentos e vinte e mil reais), que encontra-se em status de paralisado/inacabado pelo Painel Informativo de Acompanhamento de Obras Paralisadas do Tribunal de Contas da União."}, {"item_id": "P018", "grupo_label": "Par Temático 18 de 100", "ano_a": 2024, "ementa_a": "Solicita informações ao Ministério da Educação sobre repasse de verbas para o município de Paraty – RJ.", "ano_b": 2024, "ementa_b": "Solicita informações ao Ministério da Educação sobre repasse de verbas para o município de Campos dos Goytacazes – RJ."}, {"item_id": "P019", "grupo_label": "Par Temático 19 de 100", "ano_a": 2025, "ementa_a": "Solicita informações a Sr.ª Ministra do Planejamento e Orçamento, quanto ao seu cartão de vacina e dos secretários executivos e secretários nacionais, vinculados à pasta.", "ano_b": 2025, "ementa_b": "Solicita informações a Sr.ª Ministra dos Povos Indígenas, quanto ao seu cartão de vacina e dos secretários executivos e secretários nacionais, vinculados à pasta."}, {"item_id": "P020", "grupo_label": "Par Temático 20 de 100", "ano_a": 2025, "ementa_a": "Requer que sejam solicitadas informações ao Ministro da Educação, Sr. Camilo Santana, sobre a não reposição integral dos livros didáticos para o ensino fundamental no âmbito do Programa Nacional do Livro Didático (PNLD) para 2026, incluindo causas, impactos e medidas mitigadoras.", "ano_b": 2026, "ementa_b": "Requer informações ao Senhor Ministro de Estado da Justiça e Segurança Pública sobre da atuação de organizações criminosas nas rotas fluviais do Estado do Amazonas e das medidas adotadas pelo Governo Federal para combater o narcotráfico e ampliar a presença das forças de segurança na região."}, {"item_id": "P021", "grupo_label": "Par Temático 21 de 100", "ano_a": 2025, "ementa_a": "Requer informação ao Ministério da Defesa para que disponibilize a esta Casa as ações para permitir o acesso de Cabos e Sargentos do Quadro Especial da Aeronáutica (QESA), oriundos do Quadro de Cabos da Aeronáutica, à graduação de Suboficial da Aeronáutica.", "ano_b": 2026, "ementa_b": "Requer informações ao Ministério da Defesa sobre as ações para permitir o acesso de Cabos e Sargentos do Quadro Especial da Aeronáutica (QESA), oriundos do Quadro de Cabos da Aeronáutica, à graduação de Suboficial da Aeronáutica."}, {"item_id": "P022", "grupo_label": "Par Temático 22 de 100", "ano_a": 2025, "ementa_a": "Solicita informações ao Ministério das Comunicações sobre os serviços de radiodifusão, telecomunicações e politicas de inclusão digital para o município de PORTO ACRE, no Estado do ACRE.", "ano_b": 2025, "ementa_b": "Solicita informações ao Ministério das Comunicações sobre os serviços de radiodifusão, telecomunicações e politicas de inclusão digital para o município de RODRIGUES ALVES, no Estado do ACRE."}, {"item_id": "P023", "grupo_label": "Par Temático 23 de 100", "ano_a": 2024, "ementa_a": "Solicita informações ao Sr. Waldez Góes, Ministro da Integração e do Desenvolvimento Regional, sobre a segurança hídrica e as secas no município amazonense de Beruri.", "ano_b": 2024, "ementa_b": "Solicita informações ao Sr. Waldez Góes, Ministro da Integração e do Desenvolvimento Regional, sobre a segurança hídrica e as secas no município amazonense de Barcelos."}, {"item_id": "P024", "grupo_label": "Par Temático 24 de 100", "ano_a": 2023, "ementa_a": "Solicita informações ao ministro da Educação acerca do Programa Banda Larga nas Escolas no município de Terra Santa, no Estado do Pará.", "ano_b": 2023, "ementa_b": "Solicita informações ao ministro da Educação acerca do Programa Banda Larga nas Escolas no município de Novo Repartimento, no Estado do Pará."}, {"item_id": "P025", "grupo_label": "Par Temático 25 de 100", "ano_a": 2023, "ementa_a": "Solicita informações ao Ministro da Educação, acerca do Programa de Internet nas Escolas no Município de Ipixuna, no Estado do Amazonas.", "ano_b": 2023, "ementa_b": "Solicita informações ao Ministro da Educação, acerca do Programa de Internet nas Escolas no Município de Juruá, no Estado do Amazonas."}, {"item_id": "P026", "grupo_label": "Par Temático 26 de 100", "ano_a": 2025, "ementa_a": "Solicita informações ao Ministério da Agricultura e Pecuária, acerca do Plano Safra previsto para o município de RODRIGUEs ALVES, no Estado do ACRE.", "ano_b": 2025, "ementa_b": "Solicita informações ao Ministério da Agricultura e Pecuária, acerca do Plano Safra previsto para o município de EPITACIOLÂNDIA, no Estado do ACRE."}, {"item_id": "P027", "grupo_label": "Par Temático 27 de 100", "ano_a": 2026, "ementa_a": "Solicita informações ao Ministério do Trabalho e Emprego sobre a possível implementação do programa “Inclusão Produtiva e Economia Solidária” no Município de Santa Isabel do Pará, no Estado do Pará.", "ano_b": 2026, "ementa_b": "Solicita informações ao Ministério do Trabalho e Emprego sobre a possível implementação do programa “Inclusão Produtiva e Economia Solidária” no Município de Santa Maria das Barreiras, no Estado do Pará."}, {"item_id": "P028", "grupo_label": "Par Temático 28 de 100", "ano_a": 2025, "ementa_a": "Requer do Excelentíssimo Ministro da Saúde, Sr. Alexandre Padilha, informações acerca da possível proposta de transferência da gestão do Instituto Nacional de Câncer (INCA), do Instituto Nacional de Traumatologia e Ortopedia (INTO) e do Instituto Nacional de Cardiologia (INC) para o Grupo Hospitalar Conceição (GHC) diante de notícias de crises administrativas e financeiras dos referidos institutos.", "ano_b": 2025, "ementa_b": "Requer informações ao Excelentíssimo Ministro de Estado da Saúde, Sr. Alexandre Padilha, acerca da gestão do Instituto Nacional de Câncer (INCA), do Instituto Nacional de Traumatologia e Ortopedia (INTO) e do Instituto Nacional de Cardiologia (INC) para o Grupo Hospitalar Conceição (GHC) diante de notícias de crises administrativas e financeiras dos referidos institutos, em complementação ao RIC nº 4.092, de 2025."}, {"item_id": "P029", "grupo_label": "Par Temático 29 de 100", "ano_a": 2024, "ementa_a": "Solicita informações ao Sr. Waldez Góes, Ministro da Integração e do Desenvolvimento Regional, sobre a segurança hídrica e as secas no município amazonense de Novo Airão.", "ano_b": 2024, "ementa_b": "Solicita informações ao Sr. Waldez Góes, Ministro da Integração e do Desenvolvimento Regional, sobre a segurança hídrica e as secas no município amazonense de Apuí."}, {"item_id": "P030", "grupo_label": "Par Temático 30 de 100", "ano_a": 2025, "ementa_a": "Requer que sejam solicitadas informações ao Ministro da Educação, Sr. Camilo Santana, sobre a não reposição integral dos livros didáticos para o ensino fundamental no âmbito do Programa Nacional do Livro Didático (PNLD) para 2026, incluindo causas, impactos e medidas mitigadoras.", "ano_b": 2026, "ementa_b": "Requer informações ao Ministério da Educação acerca da inexistência de produção e distribuição de livros didáticos em Braille e em tinta ampliada no âmbito do Programa Nacional do Livro e do Material Didático (PNLD) para o ano letivo de 2026, bem como sobre as medidas adotadas para garantir o direito à educação inclusiva de estudantes cegos e com baixa visão."}, {"item_id": "P031", "grupo_label": "Par Temático 31 de 100", "ano_a": 2025, "ementa_a": "Requer informações ao Ministro de Estado das Relações Exteriores sobre a concessão de asilo diplomático à cidadã peruana Nadine Heredia e seu traslado ao Brasil por meio de aeronave da Força Aérea Brasileira.", "ano_b": 2025, "ementa_b": "Encaminha ao Ministro de Estado da Defesa, José Mucio Monteiro Filho, requerimento de informações sobre o uso de aeronave da Força Aérea Brasileira (FAB) para transporte do filho do presidente da República, senhor Luis Cláudio Lula da Silva, em voo realizado no dia 5 de maio de 2025."}, {"item_id": "P032", "grupo_label": "Par Temático 32 de 100", "ano_a": 2023, "ementa_a": "Requer informações ao Ministro do Trabalho e Emprego, Sr. Luiz Marinho, sobre o cumprimento pela pasta do art. 5ª da Lei 13.874, de 20 de setembro de 2020, e dos dispositivos do Decreto nº 10.411, de 30 de junho de 2020, relacionados à análise de impacto regulatório (AIR).", "ano_b": 2023, "ementa_b": "Requer informações ao Ministro do Esporte, Sr. André Fufuca, sobre o cumprimento pela pasta do art. 5ª da Lei 13.874, de 20 de setembro de 2019, e dos dispositivos do Decreto nº 10.411, de 30 de junho de 2020, relacionados à análise de impacto regulatório (AIR)."}, {"item_id": "P033", "grupo_label": "Par Temático 33 de 100", "ano_a": 2025, "ementa_a": "Solicita informações ao Ministério das Comunicações sobre os serviços de radiodifusão, telecomunicações e politicas de inclusão digital para o município de ASSIS BRASIL, no Estado do ACRE.", "ano_b": 2025, "ementa_b": "Solicita informações ao Ministério das Comunicações sobre os serviços de radiodifusão, telecomunicações e politicas de inclusão digital para o município de CAPIXABA, no Estado do ACRE."}, {"item_id": "P034", "grupo_label": "Par Temático 34 de 100", "ano_a": 2023, "ementa_a": "Requer informações adicionais ao Ministro da Agricultura e Pecuária, Sr.  Carlos Fávaro, sobre a utilização de aeronaves do Comando da Aeronáutica para transporte aéreo nos dias em que especifica, tendo em vista o disposto no art. 6º do Decreto nº 10.267, de 5 de março de 2020.", "ano_b": 2023, "ementa_b": "Requer informações adicionais ao Ministro do Desenvolvimento e Assistência Social, Família e Combate à Fome, Sr. Wellington Dias, sobre a utilização de aeronaves do Comando da Aeronáutica para transporte aéreo nos dias em que especifica, tendo em vista o disposto no art. 6º do Decreto nº 10.267, de 5 de março de 2020."}, {"item_id": "P035", "grupo_label": "Par Temático 35 de 100", "ano_a": 2023, "ementa_a": "Solicita informações ao Excelentíssimo Ministro de Estado do Desenvolvimento e Assistência Social, Família e Combate à Fome, Senhor Wellington Dias, relativo a quantidade de cidadãos atendidos pelo Programa Bolsa Família no município  de Amajari,  estado de  Roraima.", "ano_b": 2023, "ementa_b": "Solicita informações ao Excelentíssimo Ministro de Estado do Desenvolvimento e Assistência Social, Família e Combate à Fome, Senhor Wellington Dias, relativo à quantidade de cidadãos atendidos pelo Programa Bolsa Família no município de Cantá, estado de Roraima."}, {"item_id": "P036", "grupo_label": "Par Temático 36 de 100", "ano_a": 2025, "ementa_a": "Solicita informações ao Ministro de Minas e Energia, informações acerca da rede de distribuição de energia do Município de Carauari, no Estado do Amazonas.", "ano_b": 2025, "ementa_b": "Solicita informações ao Ministro de Minas e Energia, informações acerca da rede de distribuição de energia do Município de Itacoatiara, no Estado do Amazonas."}, {"item_id": "P037", "grupo_label": "Par Temático 37 de 100", "ano_a": 2025, "ementa_a": "Requer do Ministro de Estado da Fazenda, Senhor Fernando Haddad, informações a respeito da greve dos auditores fiscais da Receita Federal e os impactos no comércio brasileiro.", "ano_b": 2025, "ementa_b": "Requer informações adicionais ao Senhor Ministro da Fazenda, por intermédio da Receita Federal do Brasil sobre os impactos da greve da Receita Federal."}, {"item_id": "P038", "grupo_label": "Par Temático 38 de 100", "ano_a": 2023, "ementa_a": "Requer à Ministra de Estado de Saúde, Sra. Nísia Trindade Lima, informações acerca do convênio nº 834267, com o município de Manaus/AM, para construção de unidade de hematologia e hemoterapia, no valor de R$1.300.000,00 (um milhão e trezentos mil reais), que encontra-se em status de paralisado/inacabado pelo Painel Informativo de Acompanhamento de Obras Paralisadas do Tribunal de Contas da União.", "ano_b": 2023, "ementa_b": "Requer ao Ministro da Integração e do Desenvolvimento Regional, Sr. Antônio Waldez Góes da Silva, informações acerca do convênio nº 893947, com o Município de Maués/AM, para pavimentação de ruas e vias do município, no valor de R$ 6.000.000,00 (seis milhões de reais), que encontra-se em status de paralisado/inacabado pelo Painel Informativo de Acompanhamento de Obras Paralisadas do Tribunal de Contas da União."}, {"item_id": "P039", "grupo_label": "Par Temático 39 de 100", "ano_a": 2024, "ementa_a": "Solicita ao Ministro do Desenvolvimento, Indústria, Comércio e Serviços, Sr. Geraldo Alckmin, informações sobre os financiamentos do Banco Nacional de Desenvolvimento Econômico e Social (BNDES) fora do Brasil.", "ano_b": 2025, "ementa_b": "Requerimento de Informação ao Ministro do Desenvolvimento, Indústria, Comércio e Serviços, Sr. Geraldo Jose Rodrigues Alckmin Filho, sobre o financiamento do Banco Nacional de Desenvolvimento Econômico e Social (BNDES) à empresa JBS/SA referentes a 2023 e 2024."}, {"item_id": "P040", "grupo_label": "Par Temático 40 de 100", "ano_a": 2024, "ementa_a": "Requeiro a V. Exª, com base no art. 50 da Constituição Federal, e na forma dos arts. 115 e 116 do Regimento Interno que, ouvida a Mesa, sejam solicitadas informações ao Ministro de Estado da Previdência Social da estimativa de impacto orçamentário e financeiro decorrente da aprovação do Projeto de Decreto Legislativo nº 318, de 2024, que aprova o texto do Acordo de Previdência Social entre a República Federativa do Brasil e a República da Áustria, celebrado em Brasília, em 17 de maio de 2022.", "ano_b": 2024, "ementa_b": "Requeiro a V. Exª, com base no art. 50 da Constituição Federal, e na forma dos arts. 115 e 116 do Regimento Interno que, ouvida a Mesa, sejam solicitadas informações à Ministra de Estado da Saúde sobre a estimativa de impacto orçamentário e financeiro decorrente da aprovação do Projeto de Lei nº 6.085/2023, de autoria da Comissão de Saúde, que “altera a Lei nº 8.080, de 19 de setembro de 1990, para instituir o Subsistema de Atenção às Doenças Raras, no âmbito do Sistema Único de Saúde”."}, {"item_id": "P041", "grupo_label": "Par Temático 41 de 100", "ano_a": 2024, "ementa_a": "Solicita informações ao Ministério da Justiça e Segurança Pública acerca de estatísticas de crimes, inclusive os de natureza ambiental, praticados no âmbito da Cidade de Carauari com o propósito de mapear os diversos tipos de delitos ocorridos em todo o Estado para a formulação de políticas públicas mais assertivas para o combate da violência.", "ano_b": 2024, "ementa_b": "Solicita informações ao Ministério da Justiça e Segurança Pública acerca de estatísticas de crimes, inclusive os de natureza ambiental, praticados no âmbito da Cidade de Ipixuna com o propósito de mapear os diversos tipos de delitos ocorridos em todo o Estado para a formulação de políticas públicas mais assertivas para o combate da violência."}, {"item_id": "P042", "grupo_label": "Par Temático 42 de 100", "ano_a": 2023, "ementa_a": "Requer ao Ministro da Integração e do Desenvolvimento Regional, Sr. Antônio Waldez Góes da Silva, informações acerca do convênio nº 893820, com o Município de Caapiranga/AM, para recapeamento das ruas do município, no valor de R$2.348.659,00 (dois milhões e trezentos e quarenta e oito mil e seiscentos e cinquenta e nove reais), que encontra-se em status de paralisado/inacabado pelo Painel Informativo de Acompanhamento de Obras Paralisadas do Tribunal de Contas da União.", "ano_b": 2023, "ementa_b": "Requer ao Ministro da Agricultura e Pecuária, Sr. Carlos Henrique Baqueta Fávaro , informações acerca do convênio nº 871216, com o Município do Careiro/AM, para a construção de abatedouro, no valor de R$365.714,29 (trezentos e sessenta e cinco mil e setecentos e quatorze reais e vinte e nove centavos), que encontra-se em status de paralisado/inacabado pelo Painel Informativo de Acompanhamento de Obras Paralisadas do Tribunal de Contas da União."}, {"item_id": "P043", "grupo_label": "Par Temático 43 de 100", "ano_a": 2026, "ementa_a": "Requer informações ao Ministro de Estado da Previdência Social, Sr. Wolney Queiroz Maciel, sobre o legado operacional do INSS no Seguro-Desemprego do Pescador Artesanal (Seguro-Defeso), a metodologia das estatísticas históricas, a transferência de bases e processos ao Ministério do Trabalho e Emprego, o tratamento de irregularidades e a atuação da Auditoria-Geral do INSS).", "ano_b": 2026, "ementa_b": "Requer ao Ministro de Estado da Justiça e Segurança Pública informações sobre o plano de patrulhamento, fiscalização de trânsito e ações educativas da Polícia Rodoviária Federal para os trechos de maior acidentalidade com motociclistas nas rodovias BR-324 e BR-116, na Região Metropolitana de Salvador (BA)."}, {"item_id": "P044", "grupo_label": "Par Temático 44 de 100", "ano_a": 2023, "ementa_a": "Requer informações à Ministra da Saúde, Sra. Nísia Trindade, sobre a divulgação da agenda de compromissos públicos de todos os agentes públicos obrigados (APOs) da pasta e de todas as entidades autárquicas e fundacionais a ela vinculadas, em observância do disposto no art. 11 da Lei 12.813/2013.", "ano_b": 2023, "ementa_b": "Requer informações ao Ministro de Minas e Energia, Sr. Alexandre Silveira, sobre a divulgação da agenda de compromissos públicos de todos os agentes públicos obrigados (APOs) da pasta e de todas as entidades autárquicas e fundacionais a ela vinculadas, em observância do disposto no art. 11 da Lei 12.813/2013."}, {"item_id": "P045", "grupo_label": "Par Temático 45 de 100", "ano_a": 2023, "ementa_a": "Requer informações ao Ministério da Educação da Presidência da República acerca da contratação da obra com a identificação de origem de nº1086921, na Escola Municipal Raimundo Gomes, no município de Borba, localizado no Estado do Amazonas,  proveniente de recursos federais, estimada no valor de  R$ 1.792.843,66 (um milhão e setecentos e noventa e dois mil e oitocentos e quarenta e três reais e sessenta e seis centavos),  que encontra-se paralisada/inacabada.", "ano_b": 2023, "ementa_b": "Requer informações ao Ministério da Educação da Presidência da República acerca da contratação da obra com a identificação de origem de nº 29674,  para a Escola Municipal Mariano Vieira de Mendonça,  no município de Autazes, localizado no Estado do Amazonas,  proveniente de recursos federais, estimada no valor de R$ 918.000,10  (novecentos e dezoito mil reais e dez centavos),   que encontra-se paralisada/inacabada."}, {"item_id": "P046", "grupo_label": "Par Temático 46 de 100", "ano_a": 2025, "ementa_a": "Solicita informações ao Ministro de Minas e Energia, acerca do andamento do Programa Luz para Todos, no Município de Apuí, no Estado do Amazonas.", "ano_b": 2025, "ementa_b": "Solicita informações ao Ministro de Minas e Energia, acerca do andamento do Programa Luz para Todos, no Município de Barreirinha, no Estado do Amazonas."}, {"item_id": "P047", "grupo_label": "Par Temático 47 de 100", "ano_a": 2025, "ementa_a": "Requer informações ao Senhor Rui Costa dos Santos, Ministro de Estado da Casa Civil da Presidência da República, acerca da atuação da Sra. Rosângela Lula da Silva na Organização dos Estados Ibero-Americanos – OEI.", "ano_b": 2025, "ementa_b": "Requer informações ao Ministério da Casa Civil da Presidência da República acerca da contratação da Organização dos Estados Ibero-Americanos para a Educação, Ciência e Cultura (OIE), bem como da aquisição de galões de água mineral a preços até 611% superiores aos praticados na Administração Pública, para utilização na 30ª Conferência das Nações Unidas sobre as Mudanças Climáticas (COP30), a ser realizada em Belém (PA)."}, {"item_id": "P048", "grupo_label": "Par Temático 48 de 100", "ano_a": 2026, "ementa_a": "Solicita informações ao Ministério da Saúde acerca da implementação do Programa “Agora Tem Especialistas” no Município de Colares, no Estado do Pará.", "ano_b": 2026, "ementa_b": "Solicita informações ao Ministério da Saúde acerca da implementação do Programa “Agora Tem Especialistas” no Município de Belém, no Estado do Pará."}, {"item_id": "P049", "grupo_label": "Par Temático 49 de 100", "ano_a": 2025, "ementa_a": "Solicita informações ao Ministro de Minas e Energia, acerca do andamento do Programa Luz para Todos, no Município de Anori, no Estado do Amazonas.", "ano_b": 2025, "ementa_b": "Solicita informações ao Ministro de Minas e Energia, acerca do andamento do Programa Luz para Todos, no Município de Uarini, no Estado do Amazonas."}, {"item_id": "P050", "grupo_label": "Par Temático 50 de 100", "ano_a": 2025, "ementa_a": "Solicita informações ao Ministro de Minas e Energia, acerca do andamento do Programa Luz para Todos, no Município de Alvarães, no Estado do Amazonas.", "ano_b": 2025, "ementa_b": "Solicita informações ao Ministro de Minas e Energia, acerca do andamento do Programa Luz para Todos, no Município de Uarini, no Estado do Amazonas."}, {"item_id": "P051", "grupo_label": "Par Temático 51 de 100", "ano_a": 2025, "ementa_a": "Solicita ao Ministério do Planejamento e Orçamento informações, a respeito das falhas operacionais e de controle da Empresa de Tecnologia e Informações da Previdência Social (Dataprev), conforme apontado por relatório recente do Tribunal de Contas da União (TCU), no que tange à ocorrência de fraudes em descontos indevidos de aposentadorias e pensões do Instituto Nacional do Seguro Social (INSS).", "ano_b": 2026, "ementa_b": "Requer informações ao Ministro de Estado da Previdência Social acerca das falhas de segurança identificadas pelo Tribunal de Contas da União no Sistema Único de Informações de Benefícios (Suibe), do Instituto Nacional do Seguro Social (INSS), que resultaram no acesso indevido a dados de segurados."}, {"item_id": "P052", "grupo_label": "Par Temático 52 de 100", "ano_a": 2024, "ementa_a": "Solicita informações ao Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome, acerca das ações para enfrentamento da estiagem que ainda assola o Amazonas, principalmente no Município de Apuí.", "ano_b": 2024, "ementa_b": "Solicita informações ao Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome, acerca das ações para enfrentamento da estiagem que ainda assola o Amazonas, principalmente no Município de Itamarati."}, {"item_id": "P053", "grupo_label": "Par Temático 53 de 100", "ano_a": 2025, "ementa_a": "Solicita informações ao Ministério da Justiça e Segurança Pública, sobre programas e projetos de segurança pública e repasses de recursos para o município de Plácido de Castro, Estado do Acre, no período de 2020 a 2025.", "ano_b": 2025, "ementa_b": "Solicita informações ao Ministério da Justiça e Segurança Pùblica, sobre programas e projetos de segurança pública e repasses de recursos para o município de Xapuri, Estado do Acre, no período de 2020 a 2025."}, {"item_id": "P054", "grupo_label": "Par Temático 54 de 100", "ano_a": 2023, "ementa_a": "Requer que sejam prestadas, pelo Exmo. Sr. Ministro de Estado de Minas e Energia, Alexandre Silveira, informações sobre o atraso nos repasses dos recursos dos royalties de petróleo aos municípios, apontando se são frequentes atrasos deste tipo e quantas vezes ocorreram nos últimos 8 anos, apontando as causas desses atrasos em cada uma das vezes que ocorreram e que medidas foram adotadas para solucionar o problema.", "ano_b": 2023, "ementa_b": "Requer que sejam prestadas, pelo Exmo. Sr. Ministro de Estado da Fazenda, Fernando Haddad, informações sobre o atraso nos repasses dos recursos do Fundo de Participação dos Municípios - FPM, apontando se são frequentes atrasos deste tipo e quantas vezes ocorreram nos últimos 8 anos, apontando as causas desses atrasos em cada uma das vezes que ocorreram e que medidas foram adotadas para solucionar o problema."}, {"item_id": "P055", "grupo_label": "Par Temático 55 de 100", "ano_a": 2026, "ementa_a": "Solicita informações ao Ministério da Saúde acerca da implementação do Programa “Agora Tem Especialistas” no Município de São João de Pirabas, no Estado do Pará.", "ano_b": 2026, "ementa_b": "Solicita informações ao Ministério da Saúde acerca da implementação do Programa “Agora Tem Especialistas” no Município de São João do Araguaia, no Estado do Pará."}, {"item_id": "P056", "grupo_label": "Par Temático 56 de 100", "ano_a": 2023, "ementa_a": "Solicita informações ao Ministro da Defesa, acerca do Projeto Calha Norte, para o Município de Maués, no Estado do Amazonas.", "ano_b": 2023, "ementa_b": "Solicita informações ao Ministro da Defesa, acerca do Projeto Calha Norte, para o Município de Apuí, no Estado do Amazonas."}, {"item_id": "P057", "grupo_label": "Par Temático 57 de 100", "ano_a": 2025, "ementa_a": "Solicita Informações ao Excelentíssimo Ministro da Saúde, Senhor Alexandre Rocha Santos Padilha, sobre a Implantação e Resultados do Programa Brasil Sorridente no Município de Mucajaí, Estado de Roraima (RR).", "ano_b": 2025, "ementa_b": "Solicita Informações ao Excelentíssimo Ministro da Saúde, Senhor Alexandre Rocha Santos Padilha, sobre a Implantação e Resultados do Programa Brasil Sorridente no Município de Amajari, Estado de Roraima (RR)."}, {"item_id": "P058", "grupo_label": "Par Temático 58 de 100", "ano_a": 2025, "ementa_a": "Solicita informações ao Ministro do Esporte, informações acerca da Lei n. 11.438/2006 – Lei de Incentivo ao Esporte (LIE), no Município de Barreirinha, no Estado do Amazonas.", "ano_b": 2025, "ementa_b": "Solicita informações ao Ministro do Esporte, informações acerca da Lei n. 11.438/2006 – Lei de Incentivo ao Esporte (LIE), no Município de Nhamundá, no Estado do Amazonas."}, {"item_id": "P059", "grupo_label": "Par Temático 59 de 100", "ano_a": 2025, "ementa_a": "Requer informações ao Ministro das Relações Exteriores, Embaixador Mauro Vieira, sobre eventuais contatos oficiais ou extraoficiais entre representantes do governo brasileiro e autoridades ou empresas ligadas ao Irã, em razão de reportagens que mencionam negociações de fornecimento de petróleo e propostas de cooperação estratégica entre os dois países.", "ano_b": 2025, "ementa_b": "Requer informações ao Ministro de Minas e Energia, Sr. Alexandre Silveira, sobre eventuais tratativas envolvendo a importação de petróleo iraniano por meio de empresas privadas brasileiras, com possível participação da Petrobras e previsão de construção de refinaria no Maranhão."}, {"item_id": "P060", "grupo_label": "Par Temático 60 de 100", "ano_a": 2023, "ementa_a": "Solicita informações ao Ministro das Comunicações, acerca dos programas Wi-Fi Brasil e Amazônia Conectada para o Município de Jutaí, no Estado do Amazonas.", "ano_b": 2023, "ementa_b": "Solicita informações ao Ministro das Comunicações, acerca dos programas Wi-Fi Brasil e Amazônia Conectada para o Município de Tapauá, no Estado do Amazonas."}, {"item_id": "P061", "grupo_label": "Par Temático 61 de 100", "ano_a": 2024, "ementa_a": "Solicita informações ao Ministro da Integração e Desenvolvimento Regional, que providências o Ministério tem tomado acerca da estiagem no Estado do Amazonas, no Município de Barreirinha, no Estado do Amazonas.", "ano_b": 2024, "ementa_b": "Solicita informações ao Ministro da Integração e Desenvolvimento Regional, que providências o Ministério tem tomado acerca da estiagem no Estado do Amazonas, no Município de Urucurituba, no Estado do Amazonas."}, {"item_id": "P062", "grupo_label": "Par Temático 62 de 100", "ano_a": 2023, "ementa_a": "Requer ao Ministro da Agricultura e Pecuária, Sr. Carlos Henrique Baqueta Fávaro , informações acerca do convênio nº 891201, com o Município de Fonte Boa/AM, para a pavimentação asfáltica do ramal do aeroporto do município, no valor de R$1.719.000,00 (um milhão e setecentos e dezenove mil reais), que encontra-se em status de paralisado/inacabado pelo Painel Informativo de Acompanhamento de Obras Paralisadas do Tribunal de Contas da União.", "ano_b": 2023, "ementa_b": "Requer ao Ministro da Integração e do Desenvolvimento Regional, Sr. Antônio Waldez Góes da Silva, informações acerca do convênio nº 893947, com o Município de Maués/AM, para pavimentação de ruas e vias do município, no valor de R$ 6.000.000,00 (seis milhões de reais), que encontra-se em status de paralisado/inacabado pelo Painel Informativo de Acompanhamento de Obras Paralisadas do Tribunal de Contas da União."}, {"item_id": "P063", "grupo_label": "Par Temático 63 de 100", "ano_a": 2025, "ementa_a": "Requer informações ao Ministro das Minas e Energia, Sr. Alexandre Silveira, sobre os investimentos e participações acionárias das empresas estatais vinculadas à pasta em outras empresas.", "ano_b": 2025, "ementa_b": "Requer informações ao Ministro da Saúde, Sr. Alexandre Padilha, sobre os investimentos e participações acionárias das empresas estatais vinculadas à pasta em outras empresas."}, {"item_id": "P064", "grupo_label": "Par Temático 64 de 100", "ano_a": 2024, "ementa_a": "Solicita informações ao Excelentíssimo Ministro de Estado do Desenvolvimento e Assistência Social, Família e Combate à Fome, Senhor Wellington Dias, relativo ao Programa de Aquisição de Alimentos (PAA) no Estado do Rio Grande do Sul no ano de 2023 e de 2024.", "ano_b": 2024, "ementa_b": "Solicita informações ao Excelentíssimo Ministro de Estado do Desenvolvimento e Assistência Social, Família e Combate à Fome, Senhor Wellington Dias, relativo ao Programa de Aquisição de Alimentos (PAA) no Distrito Federal no ano de 2023 e de 2024."}, {"item_id": "P065", "grupo_label": "Par Temático 65 de 100", "ano_a": 2025, "ementa_a": "Solicita informações ao Ministério do Desenvolvimento Agrário e Agricultura Familiar, acerca do Programa Nacional de Fortalecimento da Agricultura Familiar - PRONAF, quanto às ações realizadas e previstas para o município de XAPURI, no Estado do ACRE.", "ano_b": 2025, "ementa_b": "Solicita informações ao Ministério das Cidades, acerca dos programas e projetos do Novo Programa de Aceleração do Crescimento - PAC realizadas e previstas para o município de Acrelândia, no Estado do ACRE."}, {"item_id": "P066", "grupo_label": "Par Temático 66 de 100", "ano_a": 2025, "ementa_a": "Requer informação ao Ministério da Educação sobre a falta de recursos suficientes para a compra de todos os livros didáticos e literários previstos para serem adquiridos em 2025 pelo PNLD (Programa Nacional do Livro Didático).", "ano_b": 2026, "ementa_b": "Solicita informações ao Sr. Ministro-chefe da casa civil, acerca da coordenação interministerial, das diretrizes estratégicas e das decisões de priorização orçamentária no âmbito da educação básica, especialmente no que se refere aos cortes em políticas estruturantes e à expansão do programa Pé-de-Meia."}, {"item_id": "P067", "grupo_label": "Par Temático 67 de 100", "ano_a": 2025, "ementa_a": "Solicita informações ao Ministro de Estado da Defesa acerca da entrada, permanência e saída de aeronave de carga russa sancionada por autoridade estrangeira em território brasileiro e a relação desse fato com o deslocamento de forças militares norte-americanas para a região do Caribe, próximo à Venezuela.", "ano_b": 2025, "ementa_b": "Requer, nos termos constitucionais e regimentais, o encaminhamento, por meio da Mesa Diretora desta Casa, de pedido de informações ao Ministro de Estado da Defesa, sobre a entrada, permanência e deslocamento em território nacional de aeronave russa alvo de sanções internacionais, que teria realizado rota entre o Brasil, Venezuela e Cuba, diante de indícios de possível transporte de armas e insumos bélicos destinados ao regime de Nicolás Maduro, presidente procurado pela Interpol."}, {"item_id": "P068", "grupo_label": "Par Temático 68 de 100", "ano_a": 2024, "ementa_a": "Solicita informações ao Ministério da Justiça e Segurança Pública acerca de estatísticas de crimes, inclusive os de natureza ambiental, praticados no âmbito da Cidade de Barreirinha com o propósito de mapear os diversos tipos de delitos ocorridos em todo o Estado para a formulação de políticas públicas mais assertivas para o combate da violência.", "ano_b": 2024, "ementa_b": "Solicita informações ao Ministério da Justiça e Segurança Pública acerca de estatísticas de crimes, inclusive os de natureza ambiental, praticados no âmbito da Cidade de Eirunepé com o propósito de mapear os diversos tipos de delitos ocorridos em todo o Estado para a formulação de políticas públicas mais assertivas para o combate da violência."}, {"item_id": "P069", "grupo_label": "Par Temático 69 de 100", "ano_a": 2023, "ementa_a": "Solicita informações ao Sr. Ministro de Estado da Fazenda, Fernando Haddad, a respeito da indicação feita pelo Banco do Brasil do nome do Senhor João Luiz Fukunaga para o cargo de Presidente da Caixa de Previdência dos Funcionários do Banco do Brasil – Previ.", "ano_b": 2023, "ementa_b": "Requer que seja solicitadas informações ao Excelentíssimo Senhor Ministro da Fazenda, Fernando Haddad, informações quanto aos critérios que fundamentaram a indicação do Sr. João Fukunaga, Presidente da Caixa de Previdência dos Funcionários do Banco do Brasil – PREVI, realizada pelo Banco do Brasil."}, {"item_id": "P070", "grupo_label": "Par Temático 70 de 100", "ano_a": 2024, "ementa_a": "Solicita informações ao Ministro das Comunicações sobre o Programa Wi-Fi Brasil para o município de Santa Cruz do Arari, no Estado do Pará.", "ano_b": 2024, "ementa_b": "Solicita informações ao Ministro das Comunicações sobre o Programa Wi-Fi Brasil para o município de Santarém, no Estado do Pará."}, {"item_id": "P071", "grupo_label": "Par Temático 71 de 100", "ano_a": 2025, "ementa_a": "Requer informações ao Ministério da Justiça e Segurança Pública acerca das ações de prevenção, repressão e cooperação internacional voltadas ao combate ao tráfico de drogas realizado por meio do aliciamento e exploração de pessoas em território nacional e em rotas transnacionais.", "ano_b": 2026, "ementa_b": "Solicita informações ao Sr. Ministro da Educação, acerca dos cortes orçamentários em políticas estruturantes da educação básica — notadamente alfabetização, ensino em tempo integral e Programa Nacional do Livro Didático (PNLD) —, bem como dos critérios técnicos e fiscais que fundamentaram a expansão do programa Pé-de-Meia."}, {"item_id": "P072", "grupo_label": "Par Temático 72 de 100", "ano_a": 2026, "ementa_a": "Requer informações ao Ministro da Defesa acerca de posicionamento institucional do Comando do Exército contrário ao reconhecimento de facções criminosas armadas, como PCC e Comando Vermelho, como organizações terroristas.", "ano_b": 2026, "ementa_b": "Requer informações ao Ministro de Estado das Relações Exteriores, Sr. Mauro Vieira, acerca dos fundamentos técnicos, jurídicos e diplomáticos da avaliação do Ministério sobre a classificação do Comando Vermelho e do Primeiro Comando da Capital como organizações terroristas pelos Estados Unidos da América, bem como sobre comunicações diplomáticas, coordenação interministerial e medidas de mitigação de riscos à soberania nacional, a cidadãos brasileiros e a instituições brasileiras."}, {"item_id": "P073", "grupo_label": "Par Temático 73 de 100", "ano_a": 2025, "ementa_a": "Solicita informações ao Ministério do Empreendedorismo, da Microempresa e da Empresa de Pequeno Porte sobre o Programa de apoio ao Microempreendedor Individual – MEI, para o município de FEIJÓ, no Estado do ACRE.", "ano_b": 2025, "ementa_b": "Solicita informações ao Ministério do Empreendedorismo, da Microempresa e da Empresa de Pequeno Porte sobre o Programa de apoio ao Microempreendedor Individual – MEI, para o município de MÂNCIO LIMA, no Estado do ACRE."}, {"item_id": "P074", "grupo_label": "Par Temático 74 de 100", "ano_a": 2025, "ementa_a": "Solicita informações ao Ministério das Cidades, acerca dos programas: SANEAMENTO AMBIENTAL e MOBILIDADE URBANA, previstos para o município de TARAUACÁ, no Estado do ACRE.", "ano_b": 2025, "ementa_b": "Solicita informações ao Ministério das Cidades, acerca dos programas: SANEAMENTO AMBIENTAL e MOBILIDADE URBANA, previstos para o município de JORDÃO, no Estado do ACRE."}, {"item_id": "P075", "grupo_label": "Par Temático 75 de 100", "ano_a": 2025, "ementa_a": "Requer informações ao Ministério da Justiça e Segurança Pública acerca das ações adotadas para investigar os ataques contra a comunidade Ava Guarani na Terra Indígena Yvy Okaju, em Guaíra (PR).", "ano_b": 2025, "ementa_b": "Requer informações ao Ministério dos Direitos Humanos e da Cidadania acerca das medidas emergenciais e estruturais adotadas para garantir a assistência às famílias da comunidade Ava Guarani, em Yvy Okaju, Guaíra (PR)"}, {"item_id": "P076", "grupo_label": "Par Temático 76 de 100", "ano_a": 2025, "ementa_a": "Solicita informações ao Excelentíssimo Ministro da Educação, Senhor Camilo Sobreira de Santana, sobre a Implantação do Programa denominado Escolas Conectadas no Município de Uiramutã, Estado de Roraima.", "ano_b": 2025, "ementa_b": "Solicita informações ao Excelentíssimo Ministro da Educação, Senhor Camilo Sobreira de Santana, sobre a Implantação do Programa denominado Escolas Conectadas no Município de Amajari, Estado do Roraima."}, {"item_id": "P077", "grupo_label": "Par Temático 77 de 100", "ano_a": 2023, "ementa_a": "Solicita informações ao Ministro das Comunicações, acerca dos programas Wi-Fi Brasil e Amazônia Conectada para o Município de Codajás, no Estado do Amazonas.", "ano_b": 2023, "ementa_b": "Solicita informações ao Ministro das Comunicações, acerca dos programas Wi-Fi Brasil e Amazônia Conectada para o Município de Silves, no Estado do Amazonas."}, {"item_id": "P078", "grupo_label": "Par Temático 78 de 100", "ano_a": 2024, "ementa_a": "Solicita informações ao Ministério dos Transportes acerca da disposição orçamentária e execução da recuperação do Porto (IP4) de Amaturá no Estado do Amazonas.", "ano_b": 2024, "ementa_b": "Solicita informações ao Ministério dos Transportes acerca da disposição orçamentária e execução da recuperação do Porto (IP4) de Tonantins no Estado do Amazonas."}, {"item_id": "P079", "grupo_label": "Par Temático 79 de 100", "ano_a": 2025, "ementa_a": "Solicita informações ao Ministério da Justiça e Segurança Pública, sobre programas e projetos de segurança pública e repasses de recursos para o município de Cruzeiro do Sul, Estado do Acre, no período de 2020 a 2025.", "ano_b": 2025, "ementa_b": "Solicita informações ao Ministério da Justiça e Segurança Pública, sobre programas e projetos de segurança pública e repasses de recursos para o município de Epitaciolândia, Estado do Acre, no período de 2020 a 2025."}, {"item_id": "P080", "grupo_label": "Par Temático 80 de 100", "ano_a": 2025, "ementa_a": "Solicita informações ao Ministério da Justiça e Segurança Pública, sobre programas e projetos de segurança pública e repasses de recursos para o município de Brasileia, Estado do Acre, no período de 2020 a 2025.", "ano_b": 2025, "ementa_b": "Solicita informações ao Ministério da Justiça e Segurança Pública, sobre programas e projetos de segurança pública e repasses de recursos para o município de Tarauacá, Estado do Acre, no período de 2020 a 2025."}, {"item_id": "P081", "grupo_label": "Par Temático 81 de 100", "ano_a": 2024, "ementa_a": "Requer informações ao Senhor Ministro de Estado do Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome acerca do Programa Bolsa Família, no Estado do Maranhão, no ano de 2023.", "ano_b": 2024, "ementa_b": "Requer informações ao Senhor Ministro de Estado do Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome acerca do Programa Bolsa Família, no Estado do Amazonas, no ano de 2023."}, {"item_id": "P082", "grupo_label": "Par Temático 82 de 100", "ano_a": 2023, "ementa_a": "Requer ao Ministro da Integração e do Desenvolvimento Regional, Sr. Antônio Waldez Góes da Silva, informações acerca do convênio nº 893044, com o Município de Coari/AM, para a pavimentação asfáltica da estrada Coari-Mamiá, no valor de R$ 29.000.000,00 (vinte e nove milhões de reais), que encontra-se em status de paralisado/inacabado pelo Painel Informativo de Acompanhamento de Obras Paralisadas do Tribunal de Contas da União.", "ano_b": 2023, "ementa_b": "Requer ao Ministro da Integração e do Desenvolvimento Regional, Sr. Antônio Waldez Góes da Silva, informações acerca do convênio nº 893926, com o Município de Guajará/AM, para pavimentação em concreto do município, no valor de R$ 5.000.000,00 (cinco milhões de reais), que encontra-se em status de paralisado/inacabado pelo Painel Informativo de Acompanhamento de Obras Paralisadas do Tribunal de Contas da União."}, {"item_id": "P083", "grupo_label": "Par Temático 83 de 100", "ano_a": 2025, "ementa_a": "Requer informações ao Ministro de Estado de Minas e Energia, sobre as ações afirmativas destinadas aos servidores públicos, portadores de deficiência (PCD), no âmbito desta Pasta e nos demais órgãos subordinados, em atendimento à legislação vigente.", "ano_b": 2025, "ementa_b": "Requer informações ao Ministro de Estado da Educação, sobre as ações afirmativas destinadas aos servidores públicos, portadores de deficiência (PCD), no âmbito desta Pasta e nos demais órgãos subordinados, em atendimento à legislação vigente."}, {"item_id": "P084", "grupo_label": "Par Temático 84 de 100", "ano_a": 2026, "ementa_a": "Requer que sejam prestadas, pelo Exmo. Sr. Ministro de Estado de Minas e Energia, Alexandre Silveira de Oliveira, informações sobre os estudos técnicos do ONS, da EPE e do CMSE que fundamentam eventual antecipação dos contratos do LRCap de 2026, bem como sobre o impacto tarifário, o custo sistêmico e a comparação econômica em relação à contratação competitiva realizada em leilão.", "ano_b": 2026, "ementa_b": "Solicita ao Senhor Ministro de Estado da Fazenda informações acerca dos estudos técnicos, memórias de cálculo, impactos fiscais, econômicos e regulatórios relacionados à retirada da subvenção econômica incidente sobre o óleo diesel, bem como sobre os mecanismos adotados para assegurar a estabilidade dos preços, o abastecimento nacional e a previsibilidade da política fiscal e energética."}, {"item_id": "P085", "grupo_label": "Par Temático 85 de 100", "ano_a": 2024, "ementa_a": "Solicita informações ao Excelentíssimo Ministro de Estado do Desenvolvimento e Assistência Social, Família e Combate à Fome, Senhor Wellington Dias, relativo ao Programa de Aquisição de Alimentos (PAA) no Estado do Minas Gerais no ano de 2023 e de 2024.", "ano_b": 2024, "ementa_b": "Solicita informações ao Excelentíssimo Ministro de Estado do Desenvolvimento e Assistência Social, Família e Combate à Fome, Senhor Wellington Dias, relativo ao Programa de Aquisição de Alimentos (PAA) no Estado do São Paulo no ano de 2023 e de 2024."}, {"item_id": "P086", "grupo_label": "Par Temático 86 de 100", "ano_a": 2023, "ementa_a": "Solicita informações ao Ministro das Comunicações, acerca dos prazos para instalação e funcionamento do sinal do 5G, no Município de Manicoré, nas Comunidades Barro Alto, Agrovila do PA Santo Antônio do Matupi e\nCachoeirinha, no Estado do Amazonas.", "ano_b": 2023, "ementa_b": "Solicita informações ao Ministro das Comunicações, acerca dos prazos para instalação e funcionamento do sinal do 5G, no Município de São Paulo de Olivença, na Comunidade de Santa Rita, no Estado do Amazonas."}, {"item_id": "P087", "grupo_label": "Par Temático 87 de 100", "ano_a": 2025, "ementa_a": "Requer, nos termos constitucionais e regimentais, o encaminhamento, por meio da Mesa Diretora desta Casa, de pedido de informações ao Ministro das Relações Exteriores, em relação à justificativa oficial do asilo diplomático concedido pelo governo brasileiro à ex-primeira-dama peruana, Senhora Nadine Heredia.", "ano_b": 2025, "ementa_b": "Requer informações ao Senhor Ricardo Lewandowski, Ministro de Estado da Justiça e Segurança Pública, sobre a concessão de asilo diplomático à senhora Nadine Heredia, ex-Primeira-Dama do Peru."}, {"item_id": "P088", "grupo_label": "Par Temático 88 de 100", "ano_a": 2023, "ementa_a": "Requer informações ao Ministério das Cidades a respeito da falta de banheiros privativos no Estado do Maranhão, que conforme dados do Instituto Trata Brasil, está entre as cinco piores do país, bem como das medidas que este Ministério tem adotado para cessar a problemática da escassez de saneamento básico.", "ano_b": 2023, "ementa_b": "Requer informações ao Ministério das Cidades a respeito da falta de banheiros privativos no Estado do Pará, bem como quais medidas que este Ministério tem adotado para cessar a problemática da escassez de saneamento básico."}, {"item_id": "P089", "grupo_label": "Par Temático 89 de 100", "ano_a": 2025, "ementa_a": "Solicita informações ao Ministério da Agricultura e Pecuária, acerca do Plano Safra previsto para o município de CRUZEIRO DO SUL, no Estado do ACRE.", "ano_b": 2025, "ementa_b": "Solicita informações ao Ministério da Agricultura e Pecuária, acerca do Plano Safra previsto para o município de EPITACIOLÂNDIA, no Estado do ACRE."}, {"item_id": "P090", "grupo_label": "Par Temático 90 de 100", "ano_a": 2023, "ementa_a": "Requer que sejam solicitadas ao Senhor Ministro das Relações Exteriores, informações sobre os integrantes, custos e eventuais presentes decorrentes da Comitiva para China, ocorrida em abril de 2023.", "ano_b": 2025, "ementa_b": "Requer que sejam solicitadas ao Senhor Ministro das Relações Exteriores, informações sobre os integrantes, custos e eventuais presentes recebidos decorrentes da viagem da Primeira Dama ao Japão, ocorrida em 17 de março de 2025."}, {"item_id": "P091", "grupo_label": "Par Temático 91 de 100", "ano_a": 2023, "ementa_a": "Solicita informações ao Ministro das\nComunicações, acerca dos prazos para\ninstalação e funcionamento do sinal do\n5G, no Município de Codajás, na\nComunidade do Murituba, no Estado\ndo Amazonas.", "ano_b": 2023, "ementa_b": "Solicita informações ao Ministro das Comunicações, acerca dos prazos para instalação e funcionamento do sinal do 5G, no Município de Nhamundá, nas Comunidades de Cutipanã, Santa Maria do Mamoriacá e Comunidade Juruá, no Estado do Amazonas."}, {"item_id": "P092", "grupo_label": "Par Temático 92 de 100", "ano_a": 2025, "ementa_a": "Solicita ao Ministro de Estado da Casa Civil da Presidência da República informações sobre os gastos relacionados à participação da primeira-dama, Rosângela Lula da Silva, na reunião do Fundo Internacional de Desenvolvimento Agrícola (FIDA), realizada em Roma, Itália, entre os dias 10 e 12 de fevereiro de 2025.", "ano_b": 2025, "ementa_b": "Requer informações ao Senhor José Wellington Barroso de Araújo Dias, Ministro de Estado do Desenvolvimento e Assistência Social, Família e Combate à Fome, sobre a participação da comitiva brasileira na reunião da Aliança Global de Combate à Fome e à Pobreza, em Roma - Itália, incluindo detalhes sobre a composição da delegação, custos previstos, benefícios esperados para a sociedade brasileira e justificativas para a participação da Primeira-Dama, Senhora Rosângela Lula da Silva."}, {"item_id": "P093", "grupo_label": "Par Temático 93 de 100", "ano_a": 2025, "ementa_a": "Solicita informações ao Sr. Ministro-chefe da casa civil, a respeito do contrato formalizado pelo governo federal com a Embratur para garantir mais de 6 mil leitos em navios de cruzeiro durante a 30ª Conferência das Nações Unidas sobre Mudanças Climáticas (COP30), prevista para acontecer em novembro deste ano, na cidade de Belém (PA).", "ano_b": 2025, "ementa_b": "Requer informações ao Ministro da Casa Civil, Rui Costa, sobre o Acordo firmado entre o Executivo e a Organização dos Estados Ibero-Americanas (OEI), no valor de R$ 478,3 milhões, para a organização da COP30."}, {"item_id": "P094", "grupo_label": "Par Temático 94 de 100", "ano_a": 2025, "ementa_a": "Requer informações ao Sr. Ministro de Estado do Esporte, quanto ao seu cartão de vacina e dos secretários executivos e secretários nacionais, vinculados à pasta.", "ano_b": 2025, "ementa_b": "Solicita informações ao Sr. Ministro da Saúde, quanto ao seu cartão de vacina e dos secretários executivos e secretários nacionais, vinculados à pasta."}, {"item_id": "P095", "grupo_label": "Par Temático 95 de 100", "ano_a": 2023, "ementa_a": "Solicita informações ao Ministro das\nComunicações, acerca dos prazos para\ninstalação e funcionamento do sinal do\n5G, no Município de Careiro, nas\ncomunidades de Purupuru, Vila do\nTilheiro, Vila Samaúma e Araça, no\nEstado do Amazonas.", "ano_b": 2023, "ementa_b": "Solicita informações ao Ministro das Comunicações, acerca dos prazos para instalação e funcionamento do sinal do 5G, no Município de Manicoré, nas Comunidades Barro Alto, Agrovila do PA Santo Antônio do Matupi e\nCachoeirinha, no Estado do Amazonas."}, {"item_id": "P096", "grupo_label": "Par Temático 96 de 100", "ano_a": 2024, "ementa_a": "Requer seja solicitada ao Senhor Ministro da Justiça e Segurança Pública a estimativa do impacto orçamentário e financeiro decorrente do PL nº 10.742/2018.", "ano_b": 2024, "ementa_b": "Requer seja solicitada ao Senhor Ministro de Ministro da Fazenda a estimativa do impacto orçamentário e financeiro decorrente do PL nº 10.742/2018."}, {"item_id": "P097", "grupo_label": "Par Temático 97 de 100", "ano_a": 2023, "ementa_a": "Requer informações ao Ministério da Educação da Presidência da República acerca da contratação da obra com a identificação de origem de nº 1086897,  para a Escola Municipal Comunidade Barreira do Uará,  no município de Juruá localizado no Estado do Amazonas,  proveniente de recursos federais, estimada no valor de R$ 222.440,15 (duzentos e vinte e dois mil e quatrocentos e quarenta reais e quinze centavos),   que encontra-se paralisada/inacabada.", "ano_b": 2023, "ementa_b": "Requer informações ao Ministério da Educação da Presidência da República acerca da contratação da obra com a identificação de origem de nº 5702, para construção de 06 salas no Espaço Educativo Urbano II, no município de Benjamin Constant, localizado no Estado do Amazonas,  proveniente de recursos federais, estimada no valor de R$ 1.887.956,65 (um milhão e oitocentos e oitenta e sete mil e novecentos e cinquenta e seis reais e sessenta e cinco centavos),  que encontra-se paralisada/inacabada."}, {"item_id": "P098", "grupo_label": "Par Temático 98 de 100", "ano_a": 2023, "ementa_a": "Requer informações adicionais à Ministra da Cultura, Sra. Margareth Menezes, sobre a utilização de aeronaves do Comando da Aeronáutica para transporte aéreo nos dias em que especifica, tendo em vista o disposto no art. 6º do Decreto nº 10.267, de 5 de março de 2020.", "ano_b": 2023, "ementa_b": "Requer informações adicionais ao Ministro de Minas e Energia, Sr. Alexandre Silveira, sobre a utilização de aeronaves do Comando da Aeronáutica para transporte aéreo nos dias em que especifica, tendo em vista o disposto no art. 6º do Decreto nº 10.267, de 5 de março de 2020."}, {"item_id": "P099", "grupo_label": "Par Temático 99 de 100", "ano_a": 2025, "ementa_a": "Requer que sejam prestadas, pela Senhora Ministra de Estado da Mulher, Márcia Lopes, informações sobre a efetivação de ações programáticas previstas para o Eixo Orientador III do Programa Nacional de Direitos Humanos – PNDH-3, aprovado pelo Decreto nº 7.307, de 21 de dezembro de 2009.", "ano_b": 2025, "ementa_b": "Requer que sejam prestadas, pelo Senhor Ministro de Estado da Educação, Camilo Santana, informações sobre a efetivação de ações programáticas previstas para o Eixo Orientador III do Programa Nacional de Direitos Humanos – PNDH-3, aprovado pelo Decreto nº 7.307, de 21 de dezembro de 2009."}, {"item_id": "P100", "grupo_label": "Par Temático 100 de 100", "ano_a": 2025, "ementa_a": "Solicita informações ao Ministro da Comunicações, acerca do Programa Norte Conectado para o Município de Humaitá, no Estado do Amazonas.", "ano_b": 2025, "ementa_b": "Solicita informações ao Ministro da Comunicações, acerca do Programa Norte Conectado para o Município de Nova Olinda do Norte, no Estado do Amazonas."}]}</script>
+  <script>
+    (() => {
+      const STORAGE_KEY = "s3_precisao_100_v1";
+      const PREFIXO_ARQ = "resp_02_precisao_100";
+      const PAYLOAD = JSON.parse(document.getElementById('dados-formulario').textContent);
+
+      const elAval = document.getElementById('input-avaliador');
+      const elArea = document.getElementById('area-item');
+      const elProg = document.getElementById('barra-progresso');
+      const elCont = document.getElementById('contador-progresso');
+      const elIdx = document.getElementById('indice-atual');
+      const elStatus = document.getElementById('status-msg');
+      const elImportFile = document.getElementById('input-importar-arquivo');
+
+      let estado = { avaliador: '', respostas: {}, indice: 0 };
+      try {
+        const salvo = localStorage.getItem(STORAGE_KEY);
+        if (salvo) estado = Object.assign(estado, JSON.parse(salvo));
+      } catch (_) {}
+      elAval.value = estado.avaliador || '';
+
+      function salvar(msg) {
+        estado.avaliador = elAval.value.trim();
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(estado)); } catch (_) {}
+        atualizarProgresso();
+        if (msg) { elStatus.textContent = msg; }
+      }
+
+      function el(tag, attrs, text) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) {
+            if (k === 'className') node.className = v;
+            else node.setAttribute(k, v);
+          }
+        }
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      
+      function itemCompleto(it) { return estado.respostas[it.item_id] !== undefined; }
+      function atualizarProgresso() {
+        const done = PAYLOAD.itens.filter(itemCompleto).length;
+        elProg.max = PAYLOAD.itens.length;
+        elProg.value = done;
+        elCont.textContent = `${done} / ${PAYLOAD.itens.length} respondidos`;
+      }
+      function renderizar() {
+        const it = PAYLOAD.itens[estado.indice];
+        elIdx.textContent = `Item ${estado.indice + 1} de ${PAYLOAD.itens.length} (${it.item_id})`;
+        elArea.textContent = '';
+
+        const card = el('section', { className: 'card' });
+        card.appendChild(el('h2', null, it.grupo_label));
+
+        const boxA = el('div', { className: 'doc-box' });
+        boxA.appendChild(el('span', { className: 'doc-tag' }, `Requerimento A (${it.ano_a})`));
+        boxA.appendChild(el('p', { className: 'doc-text' }, it.ementa_a));
+        card.appendChild(boxA);
+
+        const boxB = el('div', { className: 'doc-box' });
+        boxB.appendChild(el('span', { className: 'doc-tag' }, `Requerimento B (${it.ano_b})`));
+        boxB.appendChild(el('p', { className: 'doc-text' }, it.ementa_b));
+        card.appendChild(boxB);
+
+        const fs = el('fieldset');
+        fs.appendChild(el('legend', null, 'Estes dois requerimentos pertencem ao mesmo tema?'));
+        const row = el('div', { className: 'radio-row' });
+        const atual = estado.respostas[it.item_id];
+        const opcoes = [
+          [0, '0 — Não relacionado (FP)'],
+          [1, '1 — Parcialmente relacionado'],
+          [2, '2 — Mesmo tema (VP estrito)'],
+        ];
+        for (const [val, txt] of opcoes) {
+          const rid = `opt-${it.item_id}-${val}`;
+          const lbl = el('label', { className: 'radio-opt', for: rid });
+          const inp = el('input', { type: 'radio', id: rid, name: `resp-${it.item_id}`, value: String(val) });
+          if (atual === val) inp.checked = true;
+          inp.addEventListener('change', () => {
+            estado.respostas[it.item_id] = val;
+            salvar(`Salvo ${it.item_id} = ${val}`);
+          });
+          lbl.appendChild(inp);
+          lbl.appendChild(document.createTextNode(txt));
+          row.appendChild(lbl);
+        }
+        fs.appendChild(row);
+        card.appendChild(fs);
+        elArea.appendChild(card);
+      }
+      document.addEventListener('keydown', (e) => {
+        if (document.activeElement === elAval || e.isComposing) return;
+        const it = PAYLOAD.itens[estado.indice];
+        if (e.key === '0' || e.key === '1' || e.key === '2') {
+          estado.respostas[it.item_id] = Number(e.key);
+          if (estado.indice < PAYLOAD.itens.length - 1) estado.indice++;
+          salvar(`Salvo ${it.item_id} = ${e.key}`);
+          renderizar();
+        } else if (e.key === 'ArrowRight' && estado.indice < PAYLOAD.itens.length - 1) {
+          estado.indice++; salvar(); renderizar();
+        } else if (e.key === 'ArrowLeft' && estado.indice > 0) {
+          estado.indice--; salvar(); renderizar();
+        }
+      });
+    
+
+      elAval.addEventListener('input', () => salvar('Avaliador salvo.'));
+      document.getElementById('btn-anterior').addEventListener('click', () => {
+        if (estado.indice > 0) { estado.indice--; salvar(); renderizar(); }
+      });
+      document.getElementById('btn-proximo').addEventListener('click', () => {
+        if (estado.indice < PAYLOAD.itens.length - 1) { estado.indice++; salvar(); renderizar(); }
+      });
+      document.getElementById('btn-proximo-pendente').addEventListener('click', () => {
+        const prox = PAYLOAD.itens.findIndex((it) => !itemCompleto(it));
+        if (prox >= 0) { estado.indice = prox; salvar(); renderizar(); }
+        else { elStatus.textContent = 'Todos os itens já foram preenchidos!'; }
+      });
+      document.getElementById('btn-exportar').addEventListener('click', () => {
+        const aval = (elAval.value.trim() || 'sem_nome').replace(/[^a-zA-Z0-9_-]/g, '_');
+        const out = {
+          tarefa: PAYLOAD.tarefa,
+          seed: PAYLOAD.seed,
+          avaliador: elAval.value.trim() || 'sem_nome',
+          exportado_em_utc: new Date().toISOString(),
+          total_itens: PAYLOAD.itens.length,
+          respondidos: PAYLOAD.itens.filter(itemCompleto).length,
+          respostas: estado.respostas,
+        };
+        const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${PREFIXO_ARQ}_${aval}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        salvar(`Exportado ${a.download} (${out.respondidos}/${out.total_itens}).`);
+      });
+      document.getElementById('btn-importar').addEventListener('click', () => elImportFile.click());
+      elImportFile.addEventListener('change', (ev) => {
+        const arq = ev.target.files[0];
+        if (!arq) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imp = JSON.parse(reader.result);
+            if (imp.respostas) estado.respostas = imp.respostas;
+            if (imp.avaliador) { estado.avaliador = imp.avaliador; elAval.value = imp.avaliador; }
+            salvar('Backup importado com sucesso.');
+            renderizar();
+          } catch (_) { elStatus.textContent = 'Erro ao ler JSON importado.'; }
+        };
+        reader.readAsText(arq);
+      });
+
+      atualizarProgresso();
+      renderizar();
+    })();
+  </script>
+</body>
+</html>
