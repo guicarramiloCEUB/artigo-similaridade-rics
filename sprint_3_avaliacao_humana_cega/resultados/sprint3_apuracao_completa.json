@@ -1,0 +1,219 @@
+{
+  "apurado_em_utc": "2026-12-18T16:28:38.610168+00:00",
+  "exp1b_trec_pooling": {
+    "concordancia": {
+      "n_avaliadores": 1,
+      "kappa_nominal": null,
+      "kappa_ponderado": null,
+      "desacordos": []
+    },
+    "sistemas": {
+      "S0_mBERT": {
+        "ndcg5": 0.7577,
+        "ndcg10": 0.6532,
+        "p5_estrita": 0.5333,
+        "p5_ampla": 0.6733,
+        "mrr_amplo": 0.865,
+        "ap_amplo": 0.4715
+      },
+      "S0_Legal_v0": {
+        "ndcg5": 0.6549,
+        "ndcg10": 0.5812,
+        "p5_estrita": 0.5,
+        "p5_ampla": 0.6,
+        "mrr_amplo": 0.7467,
+        "ap_amplo": 0.4127
+      },
+      "S1_Hibrido_v1": {
+        "ndcg5": 0.7868,
+        "ndcg10": 0.7164,
+        "p5_estrita": 0.58,
+        "p5_ampla": 0.7267,
+        "mrr_amplo": 0.85,
+        "ap_amplo": 0.5323
+      },
+      "S2_Assunto_Denso": {
+        "ndcg5": 0.6501,
+        "ndcg10": 0.5858,
+        "p5_estrita": 0.5133,
+        "p5_ampla": 0.6,
+        "mrr_amplo": 0.7444,
+        "ap_amplo": 0.4146
+      },
+      "S2_Assunto_Lin": {
+        "ndcg5": 0.8425,
+        "ndcg10": 0.7592,
+        "p5_estrita": 0.6,
+        "p5_ampla": 0.76,
+        "mrr_amplo": 0.8778,
+        "ap_amplo": 0.5916
+      },
+      "S2_Assunto_RRF": {
+        "ndcg5": 0.7416,
+        "ndcg10": 0.7115,
+        "p5_estrita": 0.5467,
+        "p5_ampla": 0.6933,
+        "mrr_amplo": 0.8206,
+        "ap_amplo": 0.5442
+      }
+    },
+    "wilcoxon_ndcg5": {
+      "mBERT_vs_v0": 0.03924327615032667,
+      "v0_vs_v1": 0.009632975772588674,
+      "v1_vs_v2_lin": 0.1730709208049953,
+      "v1_vs_v2_rrf": 0.08686008151624075,
+      "v2_denso_vs_v2_rrf": 0.0014737808438751421
+    }
+  },
+  "exp4a_precisao_100": {
+    "concordancia": {
+      "n_avaliadores": 1,
+      "kappa_nominal": null,
+      "kappa_ponderado": null,
+      "desacordos": []
+    },
+    "global": {
+      "n": 100,
+      "precisao_estrita": {
+        "acertos": 71,
+        "p": 0.71,
+        "ic95": [
+          0.6146,
+          0.7899
+        ]
+      },
+      "precisao_ampla": {
+        "acertos": 81,
+        "p": 0.81,
+        "ic95": [
+          0.7222,
+          0.8749
+        ]
+      }
+    },
+    "por_faixa_cosseno": {
+      "faixa_1": {
+        "n": 20,
+        "precisao_estrita": {
+          "p": 1.0,
+          "ic95": [
+            0.8389,
+            1.0
+          ]
+        },
+        "precisao_ampla": {
+          "p": 1.0,
+          "ic95": [
+            0.8389,
+            1.0
+          ]
+        }
+      },
+      "faixa_2": {
+        "n": 20,
+        "precisao_estrita": {
+          "p": 0.8,
+          "ic95": [
+            0.584,
+            0.9193
+          ]
+        },
+        "precisao_ampla": {
+          "p": 0.95,
+          "ic95": [
+            0.7639,
+            0.9911
+          ]
+        }
+      },
+      "faixa_3": {
+        "n": 20,
+        "precisao_estrita": {
+          "p": 0.8,
+          "ic95": [
+            0.584,
+            0.9193
+          ]
+        },
+        "precisao_ampla": {
+          "p": 0.85,
+          "ic95": [
+            0.6396,
+            0.9476
+          ]
+        }
+      },
+      "faixa_4": {
+        "n": 20,
+        "precisao_estrita": {
+          "p": 0.7,
+          "ic95": [
+            0.481,
+            0.8545
+          ]
+        },
+        "precisao_ampla": {
+          "p": 0.75,
+          "ic95": [
+            0.5313,
+            0.8881
+          ]
+        }
+      },
+      "faixa_5": {
+        "n": 20,
+        "precisao_estrita": {
+          "p": 0.25,
+          "ic95": [
+            0.1119,
+            0.4687
+          ]
+        },
+        "precisao_ampla": {
+          "p": 0.5,
+          "ic95": [
+            0.2993,
+            0.7007
+          ]
+        }
+      }
+    }
+  },
+  "exp2_colisao_18": {
+    "n_avaliadores": 1,
+    "kappa_nominal": null,
+    "desacordos": [],
+    "contagens_av1": {
+      "colisao_confirmada": 13,
+      "misto_parcial": 4,
+      "grupo_valido": 1
+    },
+    "taxa_confirmacao_wilson": {
+      "p": 0.7222,
+      "ic95": [
+        0.4913,
+        0.875
+      ]
+    }
+  },
+  "exp4b_rotulagem_40": {
+    "n_avaliadores": 1,
+    "kappa_preferencia": null,
+    "preferencia_av1": {
+      "v2.1": 26,
+      "v1": 5,
+      "empate": 9,
+      "p_binomial": 0.00019219517707824707
+    },
+    "fidelidade_1_5": {
+      "media_v1": 3.08,
+      "media_v21": 3.25,
+      "wilcoxon_p": 0.2830637395822625
+    },
+    "legibilidade_1_5": {
+      "media_v1": 1.9,
+      "media_v21": 2.75,
+      "wilcoxon_p": 1.3430956532856181e-06
+    }
+  }
+}

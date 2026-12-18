@@ -154,3 +154,38 @@
   - `gabarito_cego_seed19372.json` (arquivo secreto — **não abrir antes do término das avaliações**)
 - **Auditoria automatizada de cegamento:** **100% aprovada (`0` vazamentos)** — nenhum HTML contém nomes de modelos, versões, scores de cosseno/RRF, faixas ou origem de A/B; contagens de itens e payloads JSON validados (`438`, `100`, `18`, `40`).
 - **Próximo passo:** Preenchimento independente dos 4 formulários por 2 avaliadores, gravação dos JSONs exportados em `sprint_3_avaliacao_humana_cega/resultados/` e execução de `02_apurar_avaliacao_humana.py`.
+
+### 2. Apuração Preliminar — 1º Avaliador (`gui`, `596/596` itens — `2026-12-18`)
+- **Arquivos validados em `sprint_3_avaliacao_humana_cega/resultados/`:** `resp_01_trec_pooling_gui.json` (`438/438`), `resp_02_precisao_100_gui.json` (`100/100`), `resp_03_colisao_18_gui.json` (`18/18`), `resp_04_rotulagem_40_gui.json` (`40/40`).
+- **Execução (`02_apurar_avaliacao_humana.py`):** resultados salvos em `sprint3_apuracao_completa.json` (aguardando 2º avaliador para cálculo do Kappa de Cohen $\kappa$ e sessão de consenso).
+- **Exp. 1B (*TREC Pooling*, 30 queries × top-5):**
+  - `S0_mBERT`: `nDCG@5 = 0,7577` · `P@5 Est = 53,3%` · `P@5 Amp = 67,3%` · `MRR = 0,8650`
+  - `S0_Legal_v0`: `nDCG@5 = 0,6549` (`p = 0,039` pior que mBERT!) · `P@5 Est = 50,0%` · `P@5 Amp = 60,0%` · `MRR = 0,7467`
+  - `S1_Hibrido_v1`: `nDCG@5 = 0,7868` (`p = 0,0096` vs `v0`) · `P@5 Est = 58,0%` · `P@5 Amp = 72,7%` · `MRR = 0,8500`
+  - `S2_Assunto_Denso`: `nDCG@5 = 0,6501` · `P@5 Est = 51,3%` · `P@5 Amp = 60,0%` · `MRR = 0,7444`
+  - **`S2_Assunto_Lin` (vencedor global):** **`nDCG@5 = 0,8425`** · **`P@5 Est = 60,0%`** · **`P@5 Amp = 76,0%`** · **`MRR = 0,8778`** (`p = 0,0012` vs `v0`, `p = 0,0035` vs `v2-Denso`, `p = 0,0277` vs `v2-RRF`, `p = 0,0747` vs `mBERT`)
+  - `S2_Assunto_RRF`: `nDCG@5 = 0,7416` · `P@5 Est = 54,7%` · `P@5 Amp = 69,3%` · `MRR = 0,8206`
+- **Exp. 4A (Precisão Temática Estratificada, `n = 100`):**
+  - Global estratificada: Estrita = **`71,0%`** (`IC95: [61,5%, 79,0%]`) · Ampla = **`81,0%`** (`IC95: [72,2%, 87,5%]`).
+  - Curva monotônica por faixa de cosseno: F1 `[0,984–1,000]` `100%/100%` · F2 `[0,975–0,983]` `80%/95%` · F3 `[0,960–0,975]` `80%/85%` · F4 `[0,901–0,950]` `70%/75%` · F5 `[0,769–0,892]` `25%/50%`.
+  - Arestas diretas (`n = 44`): **`84,1%`** estrita / **`88,6%`** ampla vs. pares transitivos (`n = 56`): `60,7%` / `75,0%`. Acima de `cos >= 0,90` (F1–F4, `n = 80`): **`82,5%`** estrita / **`88,8%`** ampla.
+- **Exp. 2 (Auditoria `COLISAO_FORMULA`, `n = 18/18`):** `13/18` (`72,2%`, `IC95: [49,1%, 87,5%]`) colisão confirmada, `4/18` (`22,2%`) misto/parcial, `1/18` (`5,6%`) grupo válido (falso positivo puro).
+- **Exp. 4B (Rotulagem A/B `v1` vs `v2.1`, `n = 40`):**
+  - Preferência cega: **`v2.1` `26/40` (`65,0%`)** vs. `v1` `5/40` (`12,5%`) vs. empate `9/40` (`22,5%`) — sem empates: `26 vs 5` (`83,9%`, binomial exato **`p = 0,00019`**).
+  - Legibilidade (1–5): `v1 = 1,90` → **`v2.1 = 2,75`** (`+0,85`, Wilcoxon **`p = 1,34 × 10⁻⁶`**).
+  - Fidelidade (1–5): `v1 = 3,08` → **`v2.1 = 3,25`** (`+0,17`, Wilcoxon `p = 0,283`).
+
+---
+
+## Sprint 4 — Figuras Científicas e Redação Final (LASDiGov 2027 / SBC)
+
+### 1. Geração das 6 Figuras em Alta Resolução (`01_gerar_figuras.py` — `2026-12-18`)
+- **Script criado:** `sprint_4_figuras_e_artigo_final/scripts/01_gerar_figuras.py` (paleta Okabe-Ito amigável a daltônicos, leitura direta dos JSONs/arrays congelados, saída dupla `.png` 300 DPI + `.pdf` vetorial para LaTeX SBC).
+- **Figuras geradas e inspecionadas visualmente em `sprint_4_figuras_e_artigo_final/figuras/`:**
+  1. `fig1_anisotropia_kde` (`.png` / `.pdf`) — KDE de cosseno em `10.000` pares aleatórios (`mBERT` vs. `v0` vs. `v2`).
+  2. `fig2_trec_1n_sistemas` (`.png` / `.pdf`) — Exp. 1B (*TREC Pooling*, 6 sistemas: `nDCG@5`, `P@5 Ampla`, `P@5 Estrita`).
+  3. `fig3_penhasco_rrf` (`.png` / `.pdf`) — Exp. 3 (Transição de fase do "Penhasco do RRF" e zona morta invariante `(1/61, 2/80]`).
+  4. `fig4_precisao_faixas_cosseno` (`.png` / `.pdf`) — Exp. 4A (Precisão estrita/ampla ± IC 95% de Wilson nas 5 faixas de cosseno).
+  5. `fig5_rotulagem_ab_e_estabilidade` (`.png` / `.pdf`) — Exp. 4B & Degrau 4 (Preferência A/B, Legibilidade/Fidelidade e Estabilidade temporal `-63%`).
+  6. `fig6_escalabilidade_entropia_ram` (`.png` / `.pdf`) — Exp. 5B (Pico de RAM RSS: Matriz densa vs. Streaming por chunks de `1.000`).
+- **Nota:** Figuras 2, 4 e 5 serão regeneradas automaticamente com 1 comando após a entrada do 2º avaliador (consenso + Kappa).

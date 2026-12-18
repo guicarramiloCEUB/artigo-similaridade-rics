@@ -1,0 +1,28 @@
+{
+  "tarefa": "exp2_colisao_formula_18",
+  "seed": 19372,
+  "avaliador": "gui",
+  "exportado_em_utc": "2026-12-18T15:58:26.900Z",
+  "total_itens": 18,
+  "respondidos": 18,
+  "respostas": {
+    "C01": "colisao_confirmada",
+    "C02": "colisao_confirmada",
+    "C03": "colisao_confirmada",
+    "C04": "colisao_confirmada",
+    "C05": "colisao_confirmada",
+    "C06": "colisao_confirmada",
+    "C07": "colisao_confirmada",
+    "C08": "colisao_confirmada",
+    "C09": "colisao_confirmada",
+    "C10": "misto_parcial",
+    "C11": "colisao_confirmada",
+    "C12": "colisao_confirmada",
+    "C13": "colisao_confirmada",
+    "C14": "misto_parcial",
+    "C15": "misto_parcial",
+    "C16": "grupo_valido",
+    "C17": "colisao_confirmada",
+    "C18": "misto_parcial"
+  }
+}

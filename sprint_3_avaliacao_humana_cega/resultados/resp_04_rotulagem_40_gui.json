@@ -1,0 +1,290 @@
+{
+  "tarefa": "exp4b_rotulagem_ab_40",
+  "seed": 19372,
+  "avaliador": "gui",
+  "exportado_em_utc": "2026-12-18T16:27:41.581Z",
+  "total_itens": 40,
+  "respondidos": 40,
+  "respostas": {
+    "R01": {
+      "fid_b": 1,
+      "preferencia": "A",
+      "fid_a": 3,
+      "leg_a": 2,
+      "leg_b": 3
+    },
+    "R02": {
+      "fid_b": 4,
+      "leg_b": 4,
+      "fid_a": 3,
+      "leg_a": 3,
+      "preferencia": "B"
+    },
+    "R03": {
+      "fid_a": 2,
+      "fid_b": 3,
+      "leg_b": 2,
+      "leg_a": 1,
+      "preferencia": "B"
+    },
+    "R04": {
+      "fid_a": 4,
+      "leg_a": 3,
+      "leg_b": 2,
+      "fid_b": 3,
+      "preferencia": "A"
+    },
+    "R05": {
+      "fid_a": 4,
+      "fid_b": 3,
+      "leg_b": 2,
+      "leg_a": 4,
+      "preferencia": "A"
+    },
+    "R06": {
+      "fid_b": 3,
+      "fid_a": 3,
+      "leg_a": 2,
+      "leg_b": 2,
+      "preferencia": "empate"
+    },
+    "R07": {
+      "fid_a": 4,
+      "leg_a": 3,
+      "fid_b": 4,
+      "leg_b": 2,
+      "preferencia": "A"
+    },
+    "R08": {
+      "fid_b": 3,
+      "fid_a": 3,
+      "leg_b": 2,
+      "leg_a": 2,
+      "preferencia": "empate"
+    },
+    "R09": {
+      "fid_a": 5,
+      "leg_a": 5,
+      "fid_b": 4,
+      "leg_b": 3,
+      "preferencia": "A"
+    },
+    "R10": {
+      "fid_a": 3,
+      "leg_a": 3,
+      "fid_b": 3,
+      "leg_b": 2,
+      "preferencia": "A"
+    },
+    "R11": {
+      "fid_a": 2,
+      "leg_a": 3,
+      "fid_b": 4,
+      "leg_b": 2,
+      "preferencia": "B"
+    },
+    "R12": {
+      "fid_a": 2,
+      "leg_a": 2,
+      "fid_b": 4,
+      "leg_b": 3,
+      "preferencia": "B"
+    },
+    "R13": {
+      "fid_b": 4,
+      "leg_b": 3,
+      "fid_a": 4,
+      "leg_a": 2,
+      "preferencia": "B"
+    },
+    "R14": {
+      "fid_a": 3,
+      "fid_b": 2,
+      "leg_b": 2,
+      "leg_a": 2,
+      "preferencia": "A"
+    },
+    "R15": {
+      "fid_a": 4,
+      "leg_a": 2,
+      "fid_b": 4,
+      "leg_b": 4,
+      "preferencia": "B"
+    },
+    "R16": {
+      "fid_a": 4,
+      "leg_a": 3,
+      "fid_b": 4,
+      "leg_b": 2,
+      "preferencia": "A"
+    },
+    "R17": {
+      "fid_a": 4,
+      "fid_b": 3,
+      "leg_a": 3,
+      "leg_b": 2,
+      "preferencia": "A"
+    },
+    "R18": {
+      "fid_b": 2,
+      "fid_a": 4,
+      "leg_a": 2,
+      "preferencia": "A",
+      "leg_b": 2
+    },
+    "R19": {
+      "fid_a": 3,
+      "leg_a": 1,
+      "fid_b": 3,
+      "leg_b": 2,
+      "preferencia": "B"
+    },
+    "R20": {
+      "fid_b": 2,
+      "fid_a": 2,
+      "leg_a": 1,
+      "leg_b": 2,
+      "preferencia": "empate"
+    },
+    "R21": {
+      "fid_b": 2,
+      "fid_a": 3,
+      "leg_a": 3,
+      "leg_b": 1,
+      "preferencia": "A"
+    },
+    "R22": {
+      "fid_b": 2,
+      "fid_a": 2,
+      "leg_b": 1,
+      "leg_a": 1,
+      "preferencia": "empate"
+    },
+    "R23": {
+      "fid_b": 2,
+      "fid_a": 1,
+      "leg_a": 1,
+      "leg_b": 1,
+      "preferencia": "empate"
+    },
+    "R24": {
+      "fid_b": 3,
+      "fid_a": 5,
+      "leg_a": 4,
+      "leg_b": 3,
+      "preferencia": "A"
+    },
+    "R25": {
+      "fid_b": 4,
+      "fid_a": 3,
+      "leg_a": 2,
+      "leg_b": 3,
+      "preferencia": "B"
+    },
+    "R26": {
+      "fid_b": 4,
+      "leg_b": 4,
+      "fid_a": 4,
+      "leg_a": 3,
+      "preferencia": "B"
+    },
+    "R27": {
+      "fid_b": 3,
+      "fid_a": 3,
+      "leg_b": 1,
+      "leg_a": 2,
+      "preferencia": "empate"
+    },
+    "R28": {
+      "fid_a": 3,
+      "fid_b": 3,
+      "leg_b": 2,
+      "leg_a": 2,
+      "preferencia": "empate"
+    },
+    "R29": {
+      "fid_a": 5,
+      "leg_a": 4,
+      "fid_b": 4,
+      "leg_b": 3,
+      "preferencia": "A"
+    },
+    "R30": {
+      "fid_b": 3,
+      "fid_a": 3,
+      "leg_b": 2,
+      "leg_a": 1,
+      "preferencia": "empate"
+    },
+    "R31": {
+      "leg_a": 2,
+      "fid_a": 4,
+      "fid_b": 3,
+      "leg_b": 2,
+      "preferencia": "A"
+    },
+    "R32": {
+      "fid_b": 4,
+      "leg_b": 3,
+      "fid_a": 4,
+      "leg_a": 2,
+      "preferencia": "B"
+    },
+    "R33": {
+      "fid_b": 2,
+      "fid_a": 2,
+      "leg_a": 2,
+      "leg_b": 1,
+      "preferencia": "A"
+    },
+    "R34": {
+      "fid_a": 3,
+      "leg_a": 3,
+      "fid_b": 3,
+      "leg_b": 1,
+      "preferencia": "A"
+    },
+    "R35": {
+      "fid_a": 4,
+      "leg_a": 3,
+      "fid_b": 4,
+      "leg_b": 2,
+      "preferencia": "A"
+    },
+    "R36": {
+      "fid_b": 2,
+      "leg_b": 3,
+      "fid_a": 2,
+      "leg_a": 1,
+      "preferencia": "B"
+    },
+    "R37": {
+      "fid_a": 4,
+      "fid_b": 3,
+      "leg_b": 3,
+      "leg_a": 3,
+      "preferencia": "A"
+    },
+    "R38": {
+      "fid_a": 4,
+      "fid_b": 4,
+      "leg_b": 2,
+      "leg_a": 3,
+      "preferencia": "A"
+    },
+    "R39": {
+      "fid_a": 2,
+      "fid_b": 2,
+      "leg_b": 2,
+      "leg_a": 2,
+      "preferencia": "empate"
+    },
+    "R40": {
+      "fid_a": 3,
+      "leg_a": 3,
+      "fid_b": 3,
+      "leg_b": 2,
+      "preferencia": "A"
+    }
+  }
+}
