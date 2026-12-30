@@ -1,0 +1,125 @@
+{
+  "gerado_em_utc": "2026-12-30T17:00:57.525286+00:00",
+  "entrada": "ric_processados_validos.jsonl",
+  "estatisticas": {
+    "total_rics": 17384,
+    "cobertura_prefixo_qtd": 16673,
+    "cobertura_prefixo_pct": 95.91,
+    "cobertura_destinatario_qtd": 16221,
+    "cobertura_destinatario_pct": 93.31,
+    "keywords_vazias_qtd": 26,
+    "media_chars_ementa": 233.05,
+    "media_chars_prefixo": 76.58,
+    "media_chars_assunto": 148.31,
+    "media_chars_keywords": 89.58,
+    "tempo_total_textual_segundos": 8.43,
+    "entropia": {
+      "percentil_entropia": 99.5,
+      "chunk_size": 1000,
+      "n_vocabulario": 15181,
+      "limiar_entropia": 75.673361,
+      "qtd_stopwords": 76,
+      "top_20_entropia": [
+        {
+          "termo": "informações",
+          "entropia": 2686.1248
+        },
+        {
+          "termo": "ministro",
+          "entropia": 1600.3693
+        },
+        {
+          "termo": "solicita",
+          "entropia": 1554.4991
+        },
+        {
+          "termo": "município",
+          "entropia": 1257.2632
+        },
+        {
+          "termo": "requer",
+          "entropia": 1149.1013
+        },
+        {
+          "termo": "programa",
+          "entropia": 887.921
+        },
+        {
+          "termo": "nacional",
+          "entropia": 792.3163
+        },
+        {
+          "termo": "ministério",
+          "entropia": 673.3528
+        },
+        {
+          "termo": "aquisição",
+          "entropia": 623.0771
+        },
+        {
+          "termo": "alimentos",
+          "entropia": 601.2152
+        },
+        {
+          "termo": "paa",
+          "entropia": 594.6566
+        },
+        {
+          "termo": "repassou",
+          "entropia": 592.2355
+        },
+        {
+          "termo": "desenvolvimento",
+          "entropia": 580.9932
+        },
+        {
+          "termo": "ministra",
+          "entropia": 554.0668
+        },
+        {
+          "termo": "povos",
+          "entropia": 492.6369
+        },
+        {
+          "termo": "amazonas",
+          "entropia": 454.7932
+        },
+        {
+          "termo": "agricultura",
+          "entropia": 450.6862
+        },
+        {
+          "termo": "indígenas",
+          "entropia": 423.4705
+        },
+        {
+          "termo": "familiar",
+          "entropia": 403.9637
+        },
+        {
+          "termo": "agrário",
+          "entropia": 396.51
+        }
+      ]
+    }
+  },
+  "arquivos_textuais": {
+    "snapshot_publico_enriquecido.jsonl": {
+      "bytes": 14728881,
+      "sha256": "43de32178319dee74cbffb6269fb70513247449628749a5532dd606a00d38231"
+    },
+    "snapshot_publico_enriquecido.csv": {
+      "bytes": 11318098,
+      "sha256": "22ec79975aa9c681fe00368a4b9a63a89d93ce1df4157578fc129943806c1c3f"
+    },
+    "ids_publicos.npy": {
+      "bytes": 139200,
+      "sha256": "136fd606ce3df6bed4ff78aeb500a0f30e8d4b83dae81a4f697df7afee50fa25"
+    },
+    "stopwords_entropia_publico.json": {
+      "bytes": 2972,
+      "sha256": "14e93d48ca86058ae8f240fd7a276fd4f4fee472cd71a6aa83834361086a6212"
+    }
+  },
+  "embeddings": {}
+}

@@ -1,0 +1,29 @@
+[project]
+name = "artigo-similaridade-rics"
+version = "0.1.0"
+description = "Ambiente reproduzível e independente para os experimentos do artigo sobre busca híbrida, agrupamento temático e rotulagem de RICs."
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "matplotlib>=3.10.0",
+    "networkx>=3.4.0",
+    "numpy>=2.2.0",
+    "pandas>=2.2.0",
+    "psycopg[binary]>=3.2.0",
+    "pt-core-news-md",
+    "python-dotenv>=1.0.1",
+    "scikit-learn>=1.6.0",
+    "scipy>=1.15.0",
+    "sentence-transformers>=5.0.0",
+    "spacy>=3.8.0",
+    "torch>=2.6.0",
+]
+
+[tool.uv.sources]
+pt-core-news-md = { url = "https://github.com/explosion/spacy-models/releases/download/pt_core_news_md-3.8.0/pt_core_news_md-3.8.0-py3-none-any.whl" }
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

@@ -1,0 +1,170 @@
+{
+  "gerado_em_utc": "2026-12-30T17:00:57.508719+00:00",
+  "meta": {
+    "percentil_entropia": 99.5,
+    "chunk_size": 1000,
+    "n_vocabulario": 15181,
+    "limiar_entropia": 75.673361,
+    "qtd_stopwords": 76,
+    "top_20_entropia": [
+      {
+        "termo": "informações",
+        "entropia": 2686.1248
+      },
+      {
+        "termo": "ministro",
+        "entropia": 1600.3693
+      },
+      {
+        "termo": "solicita",
+        "entropia": 1554.4991
+      },
+      {
+        "termo": "município",
+        "entropia": 1257.2632
+      },
+      {
+        "termo": "requer",
+        "entropia": 1149.1013
+      },
+      {
+        "termo": "programa",
+        "entropia": 887.921
+      },
+      {
+        "termo": "nacional",
+        "entropia": 792.3163
+      },
+      {
+        "termo": "ministério",
+        "entropia": 673.3528
+      },
+      {
+        "termo": "aquisição",
+        "entropia": 623.0771
+      },
+      {
+        "termo": "alimentos",
+        "entropia": 601.2152
+      },
+      {
+        "termo": "paa",
+        "entropia": 594.6566
+      },
+      {
+        "termo": "repassou",
+        "entropia": 592.2355
+      },
+      {
+        "termo": "desenvolvimento",
+        "entropia": 580.9932
+      },
+      {
+        "termo": "ministra",
+        "entropia": 554.0668
+      },
+      {
+        "termo": "povos",
+        "entropia": 492.6369
+      },
+      {
+        "termo": "amazonas",
+        "entropia": 454.7932
+      },
+      {
+        "termo": "agricultura",
+        "entropia": 450.6862
+      },
+      {
+        "termo": "indígenas",
+        "entropia": 423.4705
+      },
+      {
+        "termo": "familiar",
+        "entropia": 403.9637
+      },
+      {
+        "termo": "agrário",
+        "entropia": 396.51
+      }
+    ]
+  },
+  "stopwords": [
+    "informações",
+    "ministro",
+    "solicita",
+    "município",
+    "requer",
+    "programa",
+    "nacional",
+    "ministério",
+    "aquisição",
+    "alimentos",
+    "paa",
+    "repassou",
+    "desenvolvimento",
+    "ministra",
+    "povos",
+    "amazonas",
+    "agricultura",
+    "indígenas",
+    "familiar",
+    "agrário",
+    "senhor",
+    "saúde",
+    "abastecimento",
+    "companhia",
+    "conab",
+    "sr",
+    "minas",
+    "educação",
+    "respeito",
+    "fundação",
+    "indigenas",
+    "brasil",
+    "nº",
+    "excelentíssimo",
+    "pará",
+    "pública",
+    "segurança",
+    "energia",
+    "federal",
+    "comunicações",
+    "social",
+    "justiça",
+    "bahia",
+    "gerais",
+    "adotadas",
+    "ações",
+    "2023",
+    "medidas",
+    "senhora",
+    "casa",
+    "políticas",
+    "fazenda",
+    "sejam",
+    "providências",
+    "civil",
+    "lei",
+    "públicas",
+    "amazônia",
+    "rio",
+    "república",
+    "sra",
+    "informação",
+    "governo",
+    "2024",
+    "ambiente",
+    "combate",
+    "cultura",
+    "mudança",
+    "defesa",
+    "clima",
+    "serviços",
+    "recursos",
+    "goiás",
+    "mato",
+    "estiagem",
+    "grosso"
+  ]
+}

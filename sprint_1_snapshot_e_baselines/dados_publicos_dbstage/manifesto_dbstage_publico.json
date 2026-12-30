@@ -1,0 +1,126 @@
+{
+  "gerado_em_utc": "2026-12-30T16:41:21.680552+00:00",
+  "fonte": "dbstage.dadosric.ric_processados (APIs públicas Câmara dos Deputados e Senado Federal)",
+  "total_bruto": 17394,
+  "excluidos_ric_valido": 10,
+  "total_validos_dedup": 17384,
+  "duplicatas_chave_natural_removidas": 0,
+  "distribuicao_por_ano": {
+    "2023": 3529,
+    "2024": 5001,
+    "2025": 8615,
+    "2026": 239
+  },
+  "distribuicao_por_origem_tipo": {
+    "câmara (RIC)": 16380,
+    "senado (RQS)": 628,
+    "senado (REQ)": 350,
+    "congresso nacional (REQ)": 26
+  },
+  "excluidos_detalhe": [
+    {
+      "id": 887568,
+      "ric_id": 2602919,
+      "origem": "câmara",
+      "num_ric": "206",
+      "ano_ric": "2026",
+      "sigla_tipo_ric": "RIC",
+      "descricao_situacao": null
+    },
+    {
+      "id": 887569,
+      "ric_id": 2602921,
+      "origem": "câmara",
+      "num_ric": "207",
+      "ano_ric": "2026",
+      "sigla_tipo_ric": "RIC",
+      "descricao_situacao": null
+    },
+    {
+      "id": 887570,
+      "ric_id": 2602932,
+      "origem": "câmara",
+      "num_ric": "208",
+      "ano_ric": "2026",
+      "sigla_tipo_ric": "RIC",
+      "descricao_situacao": null
+    },
+    {
+      "id": 887571,
+      "ric_id": 2602940,
+      "origem": "câmara",
+      "num_ric": "209",
+      "ano_ric": "2026",
+      "sigla_tipo_ric": "RIC",
+      "descricao_situacao": null
+    },
+    {
+      "id": 887572,
+      "ric_id": 2602952,
+      "origem": "câmara",
+      "num_ric": "210",
+      "ano_ric": "2026",
+      "sigla_tipo_ric": "RIC",
+      "descricao_situacao": null
+    },
+    {
+      "id": 887573,
+      "ric_id": 2602958,
+      "origem": "câmara",
+      "num_ric": "211",
+      "ano_ric": "2026",
+      "sigla_tipo_ric": "RIC",
+      "descricao_situacao": null
+    },
+    {
+      "id": 887574,
+      "ric_id": 2602959,
+      "origem": "câmara",
+      "num_ric": "212",
+      "ano_ric": "2026",
+      "sigla_tipo_ric": "RIC",
+      "descricao_situacao": null
+    },
+    {
+      "id": 887575,
+      "ric_id": 2602963,
+      "origem": "câmara",
+      "num_ric": "213",
+      "ano_ric": "2026",
+      "sigla_tipo_ric": "RIC",
+      "descricao_situacao": null
+    },
+    {
+      "id": 887576,
+      "ric_id": 2602964,
+      "origem": "câmara",
+      "num_ric": "214",
+      "ano_ric": "2026",
+      "sigla_tipo_ric": "RIC",
+      "descricao_situacao": null
+    },
+    {
+      "id": 887577,
+      "ric_id": 2602965,
+      "origem": "câmara",
+      "num_ric": "215",
+      "ano_ric": "2026",
+      "sigla_tipo_ric": "RIC",
+      "descricao_situacao": null
+    }
+  ],
+  "arquivos": {
+    "ric_processados_bruto.jsonl.gz": {
+      "bytes": 1390130,
+      "sha256": "ed9797002249d8a0ed03710e53bfd40545bd4ecbca8d3e89a375c911a3b4abe0"
+    },
+    "ric_processados_validos.jsonl": {
+      "bytes": 19475745,
+      "sha256": "d8384882c8f35cede38473cb278588ebf64e44b46bd3a8bd0c0946e413bbc396"
+    },
+    "ric_processados_validos.csv": {
+      "bytes": 8065586,
+      "sha256": "ca647a644a1ef16943d48a85716b4b00bf6f2b6ca99cf2e990951e70d01c0083"
+    }
+  }
+}
